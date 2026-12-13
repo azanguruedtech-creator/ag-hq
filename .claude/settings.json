@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(ssh:*)",
+      "Bash(scp:*)",
+      "Bash(curl:*)",
+      "Bash(git push:*)",
+      "mcp__meta-ads__ads_activate_entity",
+      "mcp__meta-ads__ads_update_entity",
+      "mcp__meta-ads__ads_create_campaign",
+      "mcp__meta-ads__ads_create_ad_set",
+      "mcp__meta-ads__ads_create_ad",
+      "mcp__meta-ads__ads_boost_ig_post",
+      "mcp__meta-ads__ads_duplicate_entity",
+      "mcp__meta-ads__ads_create_custom_audience",
+      "mcp__meta-ads__ads_update_custom_audience",
+      "mcp__meta-ads__ads_delete_custom_audience",
+      "mcp__meta-ads__ads_permission_set_asset_permissions"
+    ]
+  }
+}
