@@ -1,7 +1,7 @@
 {
- "state": "idle",
- "progress": 0,
- "task": "Daily brief not run yet",
- "needs": "Run /hq-week or ask for today's brief",
- "updated": "2026-12-14"
+ "state": "done",
+ "progress": 100,
+ "task": "Office day 15 Dec: brief written",
+ "needs": "Owner decisions in out/brief/2026-12-15.md",
+ "updated": "2026-12-15"
 }

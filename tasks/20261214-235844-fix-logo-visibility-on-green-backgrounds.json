@@ -2,22 +2,37 @@
  "id": "20261214-235844-fix-logo-visibility-on-green-backgrounds",
  "title": "Fix logo visibility on green backgrounds in thumbs + carousel",
  "from": "content-strategist",
- "to": "image-studio",
- "status": "open",
+ "to": "guardian",
+ "status": "done",
  "priority": "high",
  "brief": "Put the logo on a light badge on green backgrounds in thumbnails and carousel, re-run tools/brand_check.py, then move to review for guardian.",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/image/thumb-2026-12-15.png"
+ ],
  "needs_owner": null,
  "due": null,
  "created": "2026-12-14T23:58:44+05:30",
- "updated": "2026-12-14T23:58:44+05:30",
+ "updated": "2026-12-15T02:10:13+05:30",
  "history": [
   {
    "at": "2026-12-14T23:58:44+05:30",
    "by": "content-strategist",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-15T02:10:13+05:30",
+   "by": "image-studio",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-15T02:30:00+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. PASS, see out/guardian/2026-12-15-logo.md"
   }
- ]
+ ],
+ "maker": "image-studio"
 }
