@@ -73,7 +73,7 @@ main{max-width:1150px;margin:0 auto;padding:16px}h2{font-size:18px;margin:22px 0
 code{background:#eef3f0;padding:0 4px;border-radius:4px}.doc{background:#fff;border:1px solid #dce6e0;border-radius:12px;padding:16px 20px}"""
 
 def page(title, body, extra=""):
-    return f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{e(title)}</title><style>{CSS}{APPCSS}</style><header><h1>{e(title)}</h1><p>AzanGuru HQ · private · built {datetime.datetime.now().strftime("%d %b %Y %H:%M")}</p></header><main>{body}</main>{extra}</html>'
+    return f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b3b2e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AG HQ"><title>{e(title)}</title><style>{CSS}{APPCSS}</style><header><h1>{e(title)}</h1><p>AzanGuru HQ · private · built {datetime.datetime.now().strftime("%d %b %Y %H:%M")}</p></header><main>{body}</main>{extra}</html>'
 
 def main():
     if SITE.exists(): shutil.rmtree(SITE)
@@ -134,6 +134,8 @@ def main():
     desk_data.sort(key=lambda d: order_.get(d["state"], 9))
     blob = json.dumps({"desks": desk_data, "needs": [re.sub(r"[*`]", "", a) for a in appr], "log": [re.sub(r"[*`]", "", a) for a in acts], "tasks": tasks}).replace("<", "\\u003c")
     shutil.copy(ROOT / "tools/site_assets/app.js", SITE / "app.js")
+    for fn in ("manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"):
+        if (ROOT / "tools/site_assets" / fn).exists(): shutil.copy(ROOT / "tools/site_assets" / fn, SITE / fn)
     extra = f'<script type="application/json" id="hqdata">{blob}</script><script src="app.js"></script>'
     body = (LIVE + f'<h2>Needs your decision ({len(appr)})</h2><div id="needs"></div>'
             '<div id="tasks"></div>'

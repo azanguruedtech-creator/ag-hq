@@ -57,6 +57,20 @@ for ( $i = 94; $i >= 0; $i-- ) {
 		'learners' => (int) $wpdb->get_var( $q( "SELECT COUNT(DISTINCT user_id) FROM {$p}ag_journey_activity_sessions WHERE started_at_utc>=%s AND started_at_utc<%s", $from, $to ) ),
 	);
 }
+
+// Small period filters for the "more numbers" tiles: today, yesterday, last 7 and 30 days (IST). Unique counts are per period.
+$periods = array();
+foreach ( array( 'today' => array( 0, 0 ), 'yesterday' => array( 1, 1 ), '7d' => array( 6, 0 ), '30d' => array( 29, 0 ) ) as $k => $r ) {
+	list( $pf ) = $day( $r[0] );
+	list( , $pt ) = $day( $r[1] );
+	$a = $wpdb->get_row( $q( "SELECT COUNT(*) requests, COUNT(DISTINCT user_id) users, ROUND(COALESCE(SUM(estimated_cost_usd),0),2) cost_usd FROM {$p}ag_ai_usage WHERE created_at>=%s AND created_at<%s", $pf, $pt ), ARRAY_A );
+	$sh = $wpdb->get_row( $q( "SELECT COUNT(*) views, COUNT(DISTINCT viewer_hash) viewers FROM {$p}ag_shorts_views WHERE viewed_at>=%s AND viewed_at<%s", $pf, $pt ), ARRAY_A );
+	$periods[ $k ] = array(
+		'ai'         => array_map( 'floatval', (array) $a ),
+		'shorts'     => array_map( 'intval', (array) $sh ),
+		'fp_started' => (int) $wpdb->get_var( $q( "SELECT COUNT(*) FROM {$p}ag_fp_passes WHERE started_at>=%s AND started_at<%s", $pf, $pt ) ),
+	);
+}
 list( $from7 ) = $day( 6 );
 $learning = $wpdb->get_results( $q( "SELECT activity_type type, COUNT(DISTINCT user_id) users, ROUND(SUM(verified_seconds)/3600,1) hours FROM {$p}ag_journey_activity_sessions WHERE started_at_utc>=%s GROUP BY 1 ORDER BY 3 DESC", $from7 ), ARRAY_A );
 $shorts   = $wpdb->get_row( $q( "SELECT COUNT(*) views, COUNT(DISTINCT viewer_hash) viewers, ROUND(SUM(watched_seconds)/3600,1) hours FROM {$p}ag_shorts_views WHERE viewed_at>=%s", $from7 ), ARRAY_A );
@@ -89,6 +103,7 @@ $out = array(
 	'ai_7d'        => $ai,
 	'auth401_24h'  => $auth401,
 	'retention_7d' => $retention,
+	'periods'      => $periods,
 	'alerts'       => $alerts,
 );
 echo wp_json_encode( $out );

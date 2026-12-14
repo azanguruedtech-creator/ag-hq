@@ -131,7 +131,7 @@ function chart(host,rows,spec){
  var cur=-1;
  function show(i){if(i<0||i>=n)return;cur=i;var r=rows[i];cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('opacity',.5);tip.replaceChildren(h('b',null,r.day));
   spec.series.forEach(function(s){tip.append(h('div',null,s.label+': '+(r[s.key]==null?'–':s.fmt(r[s.key]))))});tip.append(h('u',null,'Tap for day details'));
-  tip.style.display='block';var tw=tip.offsetWidth,left=X(i)+12;if(left+tw>W)left=X(i)-tw-12;tip.style.left=Math.max(0,left)+'px';tip.style.top='4px'}
+  tip.style.display='block';var tw=tip.offsetWidth,left=X(i)+12;if(left+tw>W)left=X(i)-tw-12;tip.style.left=Math.max(0,Math.min(left,W-tw))+'px';tip.style.top='4px'}
  function pos(e){var b=svg.getBoundingClientRect();var i=Math.floor(((e.clientX-b.left)/b.width*W-m.l)/step);return Math.max(0,Math.min(n-1,i))}
  svg.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')show(pos(e))});
  svg.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){tip.style.display='none';cross.setAttribute('opacity',0)}});
@@ -173,13 +173,25 @@ function renderCamps(){var el=$('camps');if(!el)return;el.replaceChildren();
  el.append(h('div',{class:'small',style:'margin-bottom:6px'},'Campaign numbers: last '+win+' days (closest available to your selection)'),h('div',{class:'card wrap'},tb),h('div',{class:'small',style:'margin-top:4px'},'Laal rows: sabse kharab cost per purchase (Meta ke purchases par based).'+(S.gst?' Spend incl. 18% GST.':'')))}
 
 /* ---------- other numbers ---------- */
+var OPS={today:'Today',yesterday:'Yesterday','7d':'7 days','30d':'30 days'};
+var OP=(function(){try{var v=localStorage.getItem('hq_op');return OPS[v]?v:'7d'}catch(e){return '7d'}})();
 function renderOther(){var el=$('other');if(!el)return;el.replaceChildren();var d=S.metrics;if(!d)return;
- var s=d.series||[],w=s.slice(-7);
- var items=[['Last 7 days revenue',inr(sum(w,'revenue')),sum(w,'orders')+' orders'],['Unfinished (7d)',num(sum(w,'pending')),'checkouts'],['Failed (7d)',num(sum(w,'failed')),'payments'],['Signups (7d)',num(sum(w,'signups')),''],
-  ['Shorts views (7d)',d.shorts_7d?num(d.shorts_7d.views):'–',d.shorts_7d?num(d.shorts_7d.viewers)+' viewers':''],['Free Pass active',d.free_pass?num(d.free_pass.active):'–',d.free_pass?num(d.free_pass.started_7d)+' started 7d':''],
-  ['AG AI requests (last 7 days)',d.ai_7d?num(d.ai_7d.requests):'–',d.ai_7d?((d.ai_7d.users!=null?num(d.ai_7d.users)+' learners · ':'')+'AI cost ≈ ₹'+Math.round(d.ai_7d.cost_usd*90)+' ($'+d.ai_7d.cost_usd+')'):'',{title:'AG AI requests',what:'Bada number: pichhle 7 din me app ke AG AI se kitni baar sawaal poochha gaya. Neeche: kitne alag-alag learners ne AI use kiya, aur kul kharcha.',how:'Server ki ag_ai_usage table: har request ki ginti, aur har request ka andaazan kharcha jod kar. Rupaye ≈ \u20b990 per $ maan kar.',why:'Learners AI kitna use kar rahe hain, aur uska kharcha kitna hai.',todo:'Kharcha achanak badhe to Finance desk ko task do.'}],['Login errors (last 24 hours)',num((d.auth401_24h||[]).reduce(function(a,r){return a+Number(r.n)},0)),'session expired / login needed',{title:'Login errors',what:'Pichhle 24 ghante me app ki kitni requests "login dobara chahiye" (401) par atki.',how:'Server ki 401 log table ki ginti.',why:'Zyada hone par learner pay ya padh nahi pata.',todo:'500 se upar ho to tech check karwayein (AUTH_401 runbook).'}]];
- var g=h('div',{class:'tiles'});items.forEach(function(i){g.append(tile('',i[0],i[1],i[2],i[3]||{title:i[0],what:'Server ke 30-minute metrics se ek number.',how:'Pichhle 7 din (ya 24 ghante) ka jod.',why:'Business ki health ka chhota signal.',todo:'Achanak badlav dikhe to Data Analyst desk ko task do.'}))});
- el.append(g);
+ var t=todayStr(),f,e=t;if(OP==='today')f=t;else if(OP==='yesterday'){f=e=addDays(t,-1)}else f=addDays(t,OP==='7d'?-6:-29);
+ var w=(d.series||[]).filter(function(r){return r.day>=f&&r.day<=e}),pl=OPS[OP],P=(d.periods&&d.periods[OP])||(OP==='7d'?{ai:d.ai_7d,shorts:d.shorts_7d,fp_started:d.free_pass&&d.free_pass.started_7d}:null)||{};
+ var seg=h('div',{class:'seg',role:'group','aria-label':'Period'});Object.keys(OPS).forEach(function(k){seg.append(h('button',{'aria-pressed':String(OP===k),on:{click:function(){OP=k;try{localStorage.setItem('hq_op',k)}catch(x){}renderOther()}}},OPS[k]))});
+ el.append(h('div',{class:'toolbar'},seg));
+ var G=function(title,what,how,why,todo){return {title:title,what:what,how:how,why:why,todo:todo}};
+ var ai=P.ai,sh=P.shorts,fp=d.free_pass;
+ var items=[['Revenue ('+pl+')',inr(sum(w,'revenue')),num(sum(w,'orders'))+' orders',G('Revenue','Is period me hamare paid orders ka total paisa.','Server ke paid orders ka jod.','Yeh asli kamai hai.','Kam lage to alerts aur unfinished checkouts dekho.')],
+  ['Unfinished checkouts ('+pl+')',num(sum(w,'pending')),'paid nahi hue',G('Unfinished checkouts','Jinhone checkout shuru kiya par paise nahi diye.','Is period ke unpaid orders ki ginti.','Yeh log kharidne ke paas the.','Reminder ya follow-up ka plan banao.')],
+  ['Failed payments ('+pl+')',num(sum(w,'failed')),'payments',G('Failed payments','Jinka payment fail ho gaya.','Is period ke failed orders ki ginti.','Zyada ho to payment me dikkat ho sakti hai.','Tech team ko batao, khud payment test mat karo.')],
+  ['Signups ('+pl+')',num(sum(w,'signups')),'',G('Signups','Naye register hue log.','Is period ke naye accounts.','Aage chalke paid learners ban sakte hain.','Signup zyada par orders kam ho to funnel dekho.')],
+  ['AG AI questions ('+pl+')',ai?num(ai.requests):'–',ai?((ai.users!=null?num(ai.users)+' learners · ':'')+'≈ ₹'+Math.round(Number(ai.cost_usd||0)*90)):'',G('AG AI questions','App ke AG AI se kitni baar sawaal poochha gaya.','Server ki AI usage ginti. Kharcha dollar ko ₹90 maan kar.','Dikhata hai learners AI use kar rahe hain aur kharcha kitna hai.','Kharcha achanak badhe to Finance desk ko task do.')],
+  ['Shorts views ('+pl+')',sh?num(sh.views):'–',sh?num(sh.viewers)+' viewers':'',G('Shorts views','Shorts videos kitni baar dekhe gaye.','Server ki Shorts views ginti; viewers = alag alag log.','Shorts se log app tak aate hain.','Views gire to naye Shorts banwao.')],
+  ['Free Pass started ('+pl+')',P.fp_started!=null?num(P.fp_started):'–','',G('Free Pass started','Is period me kitno ne Free Pass shuru kiya.','Server ke Free Pass records.','Free Pass se paid learner bante hain.','Kam ho to offer ka popup dekho.')],
+  ['Free Pass active',fp?num(fp.active):'–','right now',G('Free Pass active','Abhi kitne logon ka Free Pass chal raha hai.','Abhi ki ginti, period se alag.','Inhe paid me badalna hai.','Khatam hone se pehle reminder bhejne ka socho.')],
+  ['Login errors (24 hours)',num((d.auth401_24h||[]).reduce(function(a,r){return a+Number(r.n)},0)),'login needed',G('Login errors','Pichhle 24 ghante me kitni baar app ko "login dobara karo" mila.','Server ki 401 ginti. Is chip se alag.','Zyada hone par learner pay ya padh nahi pata.','500 se upar ho to tech check karwayein.')]];
+ var g=h('div',{class:'tiles'});items.forEach(function(i){g.append(tile('',i[0],i[1],i[2],i[3]))});el.append(g);
  if((d.learning_7d||[]).length){var tb=h('table');d.learning_7d.forEach(function(r){var tr=tb.insertRow();tr.insertCell().textContent=r.type;tr.insertCell().textContent=r.users+' learners';tr.insertCell().textContent=r.hours+' hrs'});el.append(h('div',{class:'card wrap',style:'margin-top:10px'},h('div',{class:'small'},'Learning, last 7 days'),tb))}}
 
 /* ---------- desks / needs / tasks ---------- */
