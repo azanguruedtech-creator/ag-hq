@@ -13,15 +13,28 @@ FOLDER = {"chief-of-staff": "brief", "data-analyst": "data", "trend-scout": "tre
           "video-studio": "video", "image-studio": "image", "social-publisher": "social", "seo-blog": "seo",
           "performance-marketing": "ads", "lifecycle-crm": "crm", "teaching-quality": "teaching", "support-insights": "support",
           "finance": "finance", "investor-readiness": "investor", "linkedin-brand": "linkedin", "guardian": "guardian"}
-LIVE = """<h2>Live business (updates every 30 min)</h2><div id="live" class="small">Loading…</div>
+LIVE = """<h2>Live business</h2><div id="now" class="small">Loading…</div><div class="kpis" id="nk" style="margin-top:8px"></div>
+<div id="live" class="small" style="margin-top:12px"></div>
 <div id="alerts"></div><div class="kpis" id="lk"></div>
+<script>
+(function(){const $=id=>document.getElementById(id), inr=v=>'₹'+Number(v).toLocaleString('en-IN');
+ function tile(el,k,v){const c=document.createElement('div');c.className='card';const a=document.createElement('div');a.className='small';a.textContent=k;const b=document.createElement('div');b.className='big';b.style.fontSize='20px';b.textContent=v;c.append(a,b);el.append(c)}
+ function load(){fetch('data/live.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  const t=d.today,y=d.yesterday,el=$('nk');el.replaceChildren();
+  $('now').textContent='Live · updated '+new Date(d.generated_at).toLocaleTimeString('en-IN')+' (refreshes every minute)';
+  tile(el,'Today revenue',inr(t.revenue)+' · '+t.orders+' orders');tile(el,'Today unfinished / failed',t.pending+' / '+t.failed);
+  tile(el,'Today signups',t.signups);tile(el,'Yesterday',inr(y.revenue)+' · '+y.orders+' orders');
+  if(d.last_paid)tile(el,'Last paid order',new Date(d.last_paid.at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+' · '+inr(d.last_paid.amount));
+ }).catch(()=>{$('now').textContent='Live data not available yet.'})}
+ load();setInterval(load,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});})();
+</script>
 <div class="card" style="margin-top:12px"><div class="small">Revenue per day, last 35 days (IST)</div><div id="bars" style="display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:8px"></div></div>
 <div class="grid" style="margin-top:12px"><div class="card" id="learn"></div><div class="card" id="other"></div></div>
 <script>
 fetch('data/metrics.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  const $=id=>document.getElementById(id), inr=v=>'₹'+Number(v).toLocaleString('en-IN'), s=d.series, t=s[s.length-1], y=s[s.length-2];
  const w=s.slice(-7), sum=k=>w.reduce((a,r)=>a+r[k],0);
- $('live').textContent='Data as of '+new Date(d.generated_at).toLocaleString('en-IN');
+ $('live').textContent='Trends below: data as of '+new Date(d.generated_at).toLocaleString('en-IN')+' (every 30 min)';
  const al=$('alerts'); d.alerts.forEach(a=>{const c=document.createElement('div');c.className='card needs';c.style.marginBottom='8px';c.textContent='⚠ '+a;al.append(c)});
  [['Today revenue',inr(t.revenue)+' · '+t.orders+' orders'],['Yesterday',inr(y.revenue)+' · '+y.orders+' orders'],['Last 7 days',inr(sum('revenue'))+' · '+sum('orders')+' orders'],
   ['Unfinished checkouts (7d)',sum('pending')],['Failed payments (7d)',sum('failed')],['Signups (7d)',sum('signups')],['Learners yesterday',y.learners]].forEach(([k,v])=>{

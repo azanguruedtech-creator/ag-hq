@@ -1,7 +1,7 @@
 <?php
 /**
  * AG HQ data collector. Read-only: SELECT queries only, totals only, no personal data.
- * Run: wp eval-file collect.php [--alert]   (prints JSON on stdout; with --alert also emails alerts)
+ * Run: wp eval-file collect.php [alert|live]   (prints JSON on stdout; with --alert also emails alerts)
  * Cron runs it as agprod; root writes the output to /var/www/ag_hq/htdocs/data/metrics.json.
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -16,6 +16,31 @@ $day = static function ( int $ago ) use ( $now, $utc ) {
 };
 $paid = "status IN ('wc-completed','wc-processing') AND type='shop_order'";
 $q = static function ( $sql, ...$a ) use ( $wpdb ) { return $a ? $wpdb->prepare( $sql, ...$a ) : $sql; };
+
+// --live: small, fast snapshot for the page (every minute): today + yesterday, last paid order time/amount.
+if ( array_intersect( array( 'live', '--live' ), (array) ( $args ?? array() ) ) ) {
+	$rows = array();
+	foreach ( array( 0, 1 ) as $i ) {
+		list( $from, $to, $label ) = $day( $i );
+		$o = $wpdb->get_row( $q( "SELECT COUNT(*) n, COALESCE(SUM(total_amount),0) r FROM {$p}wc_orders WHERE $paid AND date_created_gmt>=%s AND date_created_gmt<%s", $from, $to ) );
+		$rows[] = array(
+			'day'     => $label,
+			'orders'  => (int) $o->n,
+			'revenue' => (int) round( $o->r ),
+			'pending' => (int) $wpdb->get_var( $q( "SELECT COUNT(*) FROM {$p}wc_orders WHERE type='shop_order' AND status='wc-pending' AND date_created_gmt>=%s AND date_created_gmt<%s", $from, $to ) ),
+			'failed'  => (int) $wpdb->get_var( $q( "SELECT COUNT(*) FROM {$p}wc_orders WHERE type='shop_order' AND status='wc-failed' AND date_created_gmt>=%s AND date_created_gmt<%s", $from, $to ) ),
+			'signups' => (int) $wpdb->get_var( $q( "SELECT COUNT(*) FROM {$wpdb->users} WHERE user_registered>=%s AND user_registered<%s", $from, $to ) ),
+		);
+	}
+	$last = $wpdb->get_row( "SELECT date_created_gmt t, total_amount r FROM {$p}wc_orders WHERE $paid ORDER BY date_created_gmt DESC LIMIT 1" );
+	echo wp_json_encode( array(
+		'generated_at' => $now->format( DATE_ATOM ),
+		'today'        => $rows[0],
+		'yesterday'    => $rows[1],
+		'last_paid'    => $last ? array( 'at' => ( new DateTimeImmutable( $last->t, $utc ) )->setTimezone( $ist )->format( DATE_ATOM ), 'amount' => (int) round( $last->r ) ) : null,
+	) );
+	return;
+}
 
 // Daily series, last 35 IST days.
 $series = array();
@@ -68,7 +93,7 @@ $out = array(
 );
 echo wp_json_encode( $out );
 
-if ( in_array( '--alert', (array) ( $args ?? array() ), true ) && $alerts ) {
+if ( array_intersect( array( 'alert', '--alert' ), (array) ( $args ?? array() ) ) && $alerts ) {
 	$to = get_option( 'ag_hq_alert_email', get_option( 'admin_email' ) );
 	wp_mail( $to, 'AzanGuru HQ alert ' . $now->format( 'd M' ), "Alerts:\n- " . implode( "\n- ", $alerts ) . "\n\nhttps://hq.azanguru.com" );
 }
