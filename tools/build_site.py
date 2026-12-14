@@ -134,7 +134,7 @@ def main():
     desk_data.sort(key=lambda d: order_.get(d["state"], 9))
     blob = json.dumps({"desks": desk_data, "needs": [re.sub(r"[*`]", "", a) for a in appr], "log": [re.sub(r"[*`]", "", a) for a in acts], "tasks": tasks}).replace("<", "\\u003c")
     shutil.copy(ROOT / "tools/site_assets/app.js", SITE / "app.js")
-    for fn in ("manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"):
+    for fn in ("manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "login.html"):
         if (ROOT / "tools/site_assets" / fn).exists(): shutil.copy(ROOT / "tools/site_assets" / fn, SITE / fn)
     extra = f'<script type="application/json" id="hqdata">{blob}</script><script src="app.js"></script>'
     body = (LIVE + f'<h2>Needs your decision ({len(appr)})</h2><div id="needs"></div>'
