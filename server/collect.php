@@ -42,9 +42,9 @@ if ( array_intersect( array( 'live', '--live' ), (array) ( $args ?? array() ) ) 
 	return;
 }
 
-// Daily series, last 35 IST days.
+// Daily series, last 95 IST days.
 $series = array();
-for ( $i = 34; $i >= 0; $i-- ) {
+for ( $i = 94; $i >= 0; $i-- ) {
 	list( $from, $to, $label ) = $day( $i );
 	$o = $wpdb->get_row( $q( "SELECT COUNT(*) n, COALESCE(SUM(total_amount),0) r FROM {$p}wc_orders WHERE $paid AND date_created_gmt>=%s AND date_created_gmt<%s", $from, $to ) );
 	$series[] = array(

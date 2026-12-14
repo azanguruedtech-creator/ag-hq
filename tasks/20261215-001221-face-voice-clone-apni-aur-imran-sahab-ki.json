@@ -1,0 +1,27 @@
+{
+ "id": "20261215-001221-face-voice-clone-apni-aur-imran-sahab-ki",
+ "title": "Face + voice clone: apni aur Imran sahab ki original video do",
+ "from": "video-studio",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "high",
+ "brief": "Har shakhs: 2-5 min camera se baat (vertical, chehra-kandhe, khidki ki roshni, saada deewar, shant kamra, mic paas). 5-10 min normal Hinglish teaching lines padhein (Quran tilawat nahi). Shuru me consent line bolein. Poori checklist: docs/research/avatar-voice-vendors.md",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "video",
+  "question": "Apni aur Imran sahab ki original video upload karein (alag-alag)",
+  "options": []
+ },
+ "due": null,
+ "created": "2026-12-15T00:12:21+05:30",
+ "updated": "2026-12-15T00:12:21+05:30",
+ "history": [
+  {
+   "at": "2026-12-15T00:12:21+05:30",
+   "by": "video-studio",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

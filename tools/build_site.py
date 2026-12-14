@@ -14,7 +14,7 @@ FOLDER = {"chief-of-staff": "brief", "data-analyst": "data", "trend-scout": "tre
           "performance-marketing": "ads", "lifecycle-crm": "crm", "teaching-quality": "teaching", "support-insights": "support",
           "finance": "finance", "investor-readiness": "investor", "linkedin-brand": "linkedin", "guardian": "guardian"}
 LIVE = """<div id="money"></div><div id="givework"></div><div id="sent"></div><div id="alerts" style="margin-top:12px"></div>
-<h2>Charts</h2><div class="toolbar"><div class="seg" id="range" role="group" aria-label="Range"></div><span class="upd">Tap a bar or point for values; tap again for the day's details.</span></div>
+<h2>Charts</h2><div class="toolbar"><span class="upd">Period is set at the top. Tap a bar or point for values; tap again for the day's details.</span></div>
 <div class="card chartcard" id="ch1"></div><div class="card chartcard" id="ch2"></div><div class="card chartcard" id="ch3"></div>
 <div id="camps" style="margin-top:12px"></div>
 <h2>More numbers</h2><div id="other"></div>"""

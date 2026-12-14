@@ -1,0 +1,31 @@
+{
+ "id": "20261215-001221-clone-pilot-approve-elevenlabs-heygen-rs",
+ "title": "Clone pilot approve: ElevenLabs + HeyGen (~Rs 5,600/mahina, pehle 1-min pilot)",
+ "from": "video-studio",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "high",
+ "brief": "Sabse sasta kaam karne wala setup. Prices blogs se, vendor se confirm nahi. Aap khud kharidenge; HQ kabhi payment nahi karta. Spending cap vendor par lagayein.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Pilot ke liye haan?",
+  "options": [
+   "approve",
+   "change",
+   "reject"
+  ]
+ },
+ "due": null,
+ "created": "2026-12-15T00:12:21+05:30",
+ "updated": "2026-12-15T00:12:21+05:30",
+ "history": [
+  {
+   "at": "2026-12-15T00:12:21+05:30",
+   "by": "video-studio",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

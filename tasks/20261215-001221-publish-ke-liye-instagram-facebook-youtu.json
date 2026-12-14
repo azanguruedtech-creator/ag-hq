@@ -1,0 +1,30 @@
+{
+ "id": "20261215-001221-publish-ke-liye-instagram-facebook-youtu",
+ "title": "Publish ke liye: Instagram/Facebook + YouTube connect karna",
+ "from": "social-publisher",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "high",
+ "brief": "Bina connection main sirf ready-to-post queue bana sakta hoon. Steps: docs/CONNECTIONS_SETUP.md (step 3, 5, 7). Token kabhi chat/inbox me na likhein; Claude ke saath ek-ek karke karenge.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Claude ke saath connection setup shuru karein?",
+  "options": [
+   "approve",
+   "reject"
+  ]
+ },
+ "due": null,
+ "created": "2026-12-15T00:12:21+05:30",
+ "updated": "2026-12-15T00:12:21+05:30",
+ "history": [
+  {
+   "at": "2026-12-15T00:12:21+05:30",
+   "by": "social-publisher",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}
