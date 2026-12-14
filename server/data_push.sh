@@ -1,7 +1,7 @@
 #!/bin/bash
 # AG HQ: push business totals and the founder's phone answers/tasks to the private
-# GitHub repo ag-hq-data, so the cloud AI office can read them. Cron, hourly at :40 UTC
-# (= :10 IST, just before the :15 IST office runs). Only the server writes ag-hq-data.
+# GitHub repo ag-hq-data, so the cloud AI office can read them. Cron, hourly at :10 IST
+# (server clock is IST), just before the :15 IST office runs. Only the server writes ag-hq-data.
 # What goes: data/{metrics,live,ads}.json (totals only, no learner personal data) and
 # inbox/{answers,tasks}/*.json (text). Uploaded media stays on the server.
 # Off switch: remove /etc/ag-hq/sync.enabled
