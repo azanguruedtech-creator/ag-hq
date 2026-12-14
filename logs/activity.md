@@ -1,3 +1,11 @@
 # Activity log
 2026-12-14 | trend-scout, content-strategist, guardian | out/trends/2026-12-14.md, out/content/2026-12-15-week.md, out/guardian/2026-12-14.md | blocked: India Rajab committee date, Google Trends India, competitor ads, own analytics
 - 2026-12-14 opus-review: content week checked; Quran offline line corrected for the download-once app; Live Class claims match knowledge hub.
+2026-12-14 | performance-marketing | out/ads/health-2026-12-14.md | read-only Meta health check (acct 28976220638679550); 3 proposals in inbox; ad-level creative data not pulled
+- 2026-12-14 opus: weekly metrics sheet in brain/data/metrics-2026-12-14.md
+- 2026-12-14 image-studio: 5 carousel slides (20 Dec) + 3 thumbnails (15/17/21 Dec) in out/image/, drafts, no faces/Arabic.
+2026-12-14 | seo-blog | out/seo/opportunities-2026-12-14.md, blog-1.md, blog-2.md | drafts only; OpenSEO credits exhausted (3 left), used Search Console data only; blogs need scholar check + word-count expansion
+- 2026-12-14 video-studio: video 1 (Ramadan taiyari) draft rendered, 34s, text+music, no cedar voice (no TTS access); out/video/2026-12-15-ramadan-taiyari/
+- 2026-12-14 lifecycle-crm: checkout-recovery research + proposal in out/crm/2026-12-14-checkout-recovery.md (draft, read-only).
+2026-12-14 finance-investor | out/finance/2026-12-14-money.md, out/investor/2026-12-update-draft.md | DRAFT money check and investor update from metrics + ads files only; CAC/LTV inputs listed as missing; 4-week revenue sum mismatch flagged (223,850 vs 224,073)
+- 2026-12-14 opus: corrected 4-week revenue total; verified live recovery flows in crm file
