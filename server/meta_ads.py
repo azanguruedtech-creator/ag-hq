@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """AG HQ: read-only Meta ads collector -> data/ads.json (same shape as the dashboard expects).
 
-Not deployed yet: waits for the owner's Meta read token (ads_read only).
+Runs hourly on the server (server/ag-hq.cron). Only reads.
 Token is read from a root-only file and sent in a header, never in the URL or logs.
-Only GET requests. If anything fails, the old ads.json is left untouched.
+The token also has posting scopes for later; this script makes only GET requests. If anything fails, the old ads.json is left untouched.
 NOTE: purchase/trial action types must be compared with Ads Manager on the first real run.
 """
 import json, os, sys, urllib.parse, urllib.request

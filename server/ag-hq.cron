@@ -8,3 +8,5 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 # GitHub sync (off switch: /etc/ag-hq/sync.enabled). Pull office work + rebuild site; push totals/answers.
 */10 * * * * root nice -n 10 /usr/local/lib/ag-hq/sync.sh >>/var/log/ag-hq.log 2>&1
 10 * * * * root nice -n 10 /usr/local/lib/ag-hq/data_push.sh >>/var/log/ag-hq.log 2>&1
+# Meta ads (read-only) hourly at :05 IST; off switch: rm /etc/ag-hq/meta.token and this line
+5 * * * * root test -f /etc/ag-hq/meta.token && flock -n /run/ag-hq-ads.lock nice -n 10 python3 /usr/local/lib/ag-hq/meta_ads.py >>/var/log/ag-hq.log 2>&1
