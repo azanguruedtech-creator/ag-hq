@@ -11,7 +11,7 @@ GREEN, GOLD, CREAM, WHITE = (10, 61, 46, 255), (212, 175, 55, 255), (250, 245, 2
 FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"]
 FONT = next(f for f in FONTS if os.path.exists(f))
 tmp = tempfile.mkdtemp()
-SPEED = float(os.environ.get("AG_SPEED", "1.12"))  # voice and lips sped up together
+SPEED = float(os.environ.get("AG_SPEED", "1.0"))  # voice and lips sped up together
 ZOOM = 1.22                                        # punch-in on every second sentence
 segs = [{"start": s["start"] / SPEED, "end": s["end"] / SPEED} for s in segs]
 end = segs[-1]["end"]; END_CARD = 3.0; total = end + END_CARD
