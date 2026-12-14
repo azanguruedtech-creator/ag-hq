@@ -10,3 +10,4 @@
 2026-12-14 finance-investor | out/finance/2026-12-14-money.md, out/investor/2026-12-update-draft.md | DRAFT money check and investor update from metrics + ads files only; CAC/LTV inputs listed as missing; 4-week revenue sum mismatch flagged (223,850 vs 224,073)
 - 2026-12-14 opus: corrected 4-week revenue total; verified live recovery flows in crm file
 - 2026-12-14 opus: hq.azanguru.com live (HTTPS + password); office view with 16 desks; tools/publish_hq.sh publishes
+- 2026-12-14 opus: server collector live (every 30 min, 09:00 IST email alerts); live panel on hq site

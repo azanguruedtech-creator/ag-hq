@@ -1,0 +1,5 @@
+# AzanGuru HQ: read-only data collector (totals only). Off switch: delete this file.
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+*/30 * * * * root flock -n /run/ag-hq.lock nice -n 10 /usr/local/lib/ag-hq/run.sh >>/var/log/ag-hq.log 2>&1
+30 3 * * * root flock -w 600 /run/ag-hq.lock nice -n 10 /usr/local/lib/ag-hq/run.sh --alert >>/var/log/ag-hq.log 2>&1

@@ -13,6 +13,26 @@ FOLDER = {"chief-of-staff": "brief", "data-analyst": "data", "trend-scout": "tre
           "video-studio": "video", "image-studio": "image", "social-publisher": "social", "seo-blog": "seo",
           "performance-marketing": "ads", "lifecycle-crm": "crm", "teaching-quality": "teaching", "support-insights": "support",
           "finance": "finance", "investor-readiness": "investor", "linkedin-brand": "linkedin", "guardian": "guardian"}
+LIVE = """<h2>Live business (updates every 30 min)</h2><div id="live" class="small">Loading…</div>
+<div id="alerts"></div><div class="kpis" id="lk"></div>
+<div class="card" style="margin-top:12px"><div class="small">Revenue per day, last 35 days (IST)</div><div id="bars" style="display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:8px"></div></div>
+<div class="grid" style="margin-top:12px"><div class="card" id="learn"></div><div class="card" id="other"></div></div>
+<script>
+fetch('data/metrics.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ const $=id=>document.getElementById(id), inr=v=>'₹'+Number(v).toLocaleString('en-IN'), s=d.series, t=s[s.length-1], y=s[s.length-2];
+ const w=s.slice(-7), sum=k=>w.reduce((a,r)=>a+r[k],0);
+ $('live').textContent='Data as of '+new Date(d.generated_at).toLocaleString('en-IN');
+ const al=$('alerts'); d.alerts.forEach(a=>{const c=document.createElement('div');c.className='card needs';c.style.marginBottom='8px';c.textContent='⚠ '+a;al.append(c)});
+ [['Today revenue',inr(t.revenue)+' · '+t.orders+' orders'],['Yesterday',inr(y.revenue)+' · '+y.orders+' orders'],['Last 7 days',inr(sum('revenue'))+' · '+sum('orders')+' orders'],
+  ['Unfinished checkouts (7d)',sum('pending')],['Failed payments (7d)',sum('failed')],['Signups (7d)',sum('signups')],['Learners yesterday',y.learners]].forEach(([k,v])=>{
+  const c=document.createElement('div');c.className='card';const a=document.createElement('div');a.className='small';a.textContent=k;const b=document.createElement('div');b.className='big';b.style.fontSize='20px';b.textContent=v;c.append(a,b);$('lk').append(c)});
+ const mx=Math.max(...s.map(r=>r.revenue),1); s.forEach(r=>{const b=document.createElement('div');b.style.flex='1';b.style.background='#1f8a5b';b.style.borderRadius='2px 2px 0 0';b.style.height=Math.max(2,r.revenue/mx*110)+'px';b.title=r.day+': '+inr(r.revenue)+', '+r.orders+' orders';$('bars').append(b)});
+ const table=(el,title,rows)=>{const h=document.createElement('div');h.className='small';h.textContent=title;const tb=document.createElement('table');rows.forEach(r=>{const tr=tb.insertRow();r.forEach(c=>tr.insertCell().textContent=c)});el.append(h,tb)};
+ table($('learn'),'Learning, last 7 days (learners / hours)',d.learning_7d.map(r=>[r.type,r.users,r.hours]));
+ table($('other'),'Other, last 7 days',[['Shorts views / viewers',d.shorts_7d.views+' / '+d.shorts_7d.viewers],['Free Pass active',d.free_pass.active],['AG AI requests / cost','' +d.ai_7d.requests+' / $'+d.ai_7d.cost_usd],
+  ['Login errors 24h',d.auth401_24h.reduce((a,r)=>a+Number(r.n),0)],...d.retention_7d.map(r=>['Push sent: '+r.flow,r.n])]);
+}).catch(()=>{document.getElementById('live').textContent='Live data not available yet.'});
+</script>"""
 LABEL = {"working": "Working", "done": "Done", "waiting": "Needs you", "idle": "Not started"}
 e = html.escape
 
@@ -110,7 +130,7 @@ def main():
     mlinks = " · ".join(f'<a href="docs/data-{f.stem}.html">{e(f.stem)}</a>' for f in sorted(metrics.glob("*.md")))
     for f in sorted(metrics.glob("*.md")):
         (SITE / "docs" / f"data-{f.stem}.html").write_text(page(f.stem, f'<p><a href="../index.html">← Office</a></p><div class="doc">{md(f.read_text())}</div>'))
-    body = (f'<div class="kpis">{kp}</div>'
+    body = (LIVE + f'<h2>Desks</h2><div class="kpis">{kp}</div>'
             f'<h2>Needs your decision ({len(appr)})</h2><div class="card"><ul class="feed">' + "".join(f"<li>{inline(a)}</li>" for a in appr) + "</ul></div>"
             '<h2>The office: 16 desks</h2><div class="grid">' + "".join(sorted(desks, key=lambda d: order.get(re.search(r'pill (\w+)', d).group(1), 9))) + "</div>"
             '<h2>Today\'s work log</h2><div class="card"><ul class="feed">' + "".join(f"<li>{inline(a)}</li>" for a in acts) + "</ul></div>"
