@@ -11,3 +11,4 @@
 - 2026-12-14 opus: corrected 4-week revenue total; verified live recovery flows in crm file
 - 2026-12-14 opus: hq.azanguru.com live (HTTPS + password); office view with 16 desks; tools/publish_hq.sh publishes
 - 2026-12-14 opus: server collector live (every 30 min, 09:00 IST email alerts); live panel on hq site
+- 2026-12-15 sonnet: brand kit + tools/brand_check.py added; thumbs/carousel regenerated with cream badge logo (all PASS)

@@ -1,0 +1,73 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    448,
+    270,
+    184,
+    226
+   ],
+   "text": "3",
+   "fg": "#e2b860",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    177,
+    630,
+    726,
+    68
+   ],
+   "text": "Kahan se shuru",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    390,
+    722,
+    299,
+    73
+   ],
+   "text": "karein",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    199,
+    833,
+    681,
+    47
+   ],
+   "text": "Shuru se, step by step course.",
+   "fg": "#e8eee0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    451,
+    1240,
+    177,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#e2b860",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    956,
+    1253,
+    54,
+    36
+   ],
+   "text": "4/5",
+   "fg": "#96b9a0"
+  }
+ ]
+}

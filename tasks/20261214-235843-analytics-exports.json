@@ -1,0 +1,27 @@
+{
+ "id": "20261214-235843-analytics-exports",
+ "title": "Analytics exports",
+ "from": "data-analyst",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Data analyst and SEO need Search Console data; strategist needs Shorts/Reels analytics",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "file",
+  "question": "Upload Search Console export and Shorts/Reels analytics export",
+  "options": []
+ },
+ "due": null,
+ "created": "2026-12-14T23:58:43+05:30",
+ "updated": "2026-12-14T23:58:43+05:30",
+ "history": [
+  {
+   "at": "2026-12-14T23:58:43+05:30",
+   "by": "data-analyst",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

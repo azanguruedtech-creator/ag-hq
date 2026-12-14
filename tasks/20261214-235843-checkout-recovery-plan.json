@@ -1,0 +1,33 @@
+{
+ "id": "20261214-235843-checkout-recovery-plan",
+ "title": "Checkout recovery plan",
+ "from": "lifecycle-crm",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Decision on live-state check, WhatsApp template, legacy flow, holdout",
+ "inputs": [
+  "out/crm/2026-12-14-checkout-recovery.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Checkout recovery plan (384 pending orders): approve? See out/crm/2026-12-14-checkout-recovery.md",
+  "options": [
+   "Approve",
+   "Change",
+   "Reject"
+  ]
+ },
+ "due": null,
+ "created": "2026-12-14T23:58:43+05:30",
+ "updated": "2026-12-14T23:58:43+05:30",
+ "history": [
+  {
+   "at": "2026-12-14T23:58:43+05:30",
+   "by": "lifecycle-crm",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

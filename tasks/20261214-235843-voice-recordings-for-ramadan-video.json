@@ -1,0 +1,27 @@
+{
+ "id": "20261214-235843-voice-recordings-for-ramadan-video",
+ "title": "Voice recordings for Ramadan video",
+ "from": "video-studio",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Video made without voice, waiting for owner recording",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "voice",
+  "question": "Record the voice-over for the Ramadan video (script in out/video)",
+  "options": []
+ },
+ "due": null,
+ "created": "2026-12-14T23:58:43+05:30",
+ "updated": "2026-12-14T23:58:43+05:30",
+ "history": [
+  {
+   "at": "2026-12-14T23:58:43+05:30",
+   "by": "video-studio",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

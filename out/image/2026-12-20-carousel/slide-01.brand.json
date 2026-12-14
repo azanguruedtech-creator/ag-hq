@@ -1,0 +1,80 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    169,
+    520,
+    741,
+    80
+   ],
+   "text": "Quran seekhne",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    251,
+    624,
+    578,
+    76
+   ],
+   "text": "mein 3 aam",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    261,
+    724,
+    558,
+    76
+   ],
+   "text": "rukawatein",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    371,
+    838,
+    337,
+    48
+   ],
+   "text": "Swipe karein  >",
+   "fg": "#e2b860",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    451,
+    1240,
+    177,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#e2b860",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    967,
+    1253,
+    43,
+    36
+   ],
+   "text": "1/5",
+   "fg": "#96b9a0"
+  }
+ ],
+ "logo": [
+  410,
+  159,
+  260,
+  223
+ ],
+ "logo_badge": true
+}

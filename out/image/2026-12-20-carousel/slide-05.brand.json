@@ -1,0 +1,59 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    168,
+    520,
+    744,
+    100
+   ],
+   "text": "Aaj shuru kijiye",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    382,
+    730,
+    316,
+    50
+   ],
+   "text": "Join Course",
+   "fg": "#041e16",
+   "bg": "#e2b860"
+  },
+  {
+   "box": [
+    451,
+    1240,
+    177,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#e2b860",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    956,
+    1253,
+    54,
+    36
+   ],
+   "text": "5/5",
+   "fg": "#96b9a0"
+  }
+ ],
+ "logo": [
+  410,
+  159,
+  260,
+  223
+ ],
+ "logo_badge": true,
+ "cta": "Join Course"
+}

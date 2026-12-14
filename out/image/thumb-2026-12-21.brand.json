@@ -1,0 +1,82 @@
+{
+ "canvas": [
+  1080,
+  1920
+ ],
+ "texts": [
+  {
+   "box": [
+    136,
+    735,
+    808,
+    82
+   ],
+   "text": "Live Class kaise",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    160,
+    845,
+    759,
+    82
+   ],
+   "text": "kaam karti hai",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    112,
+    965,
+    855,
+    50
+   ],
+   "text": "Teacher ke saath, 2, 3 ya 5 din hafte",
+   "fg": "#e8eee0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    479,
+    1035,
+    121,
+    37
+   ],
+   "text": "mein",
+   "fg": "#e8eee0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    382,
+    1530,
+    316,
+    50
+   ],
+   "text": "Join Course",
+   "fg": "#041e16",
+   "bg": "#e2b860"
+  },
+  {
+   "box": [
+    451,
+    1635,
+    177,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#e2b860",
+   "bg_sample": "auto"
+  }
+ ],
+ "logo": [
+  375,
+  289,
+  330,
+  283
+ ],
+ "logo_badge": true,
+ "cta": "Join Course"
+}

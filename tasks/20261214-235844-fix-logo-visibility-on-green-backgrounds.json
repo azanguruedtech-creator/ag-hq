@@ -1,0 +1,23 @@
+{
+ "id": "20261214-235844-fix-logo-visibility-on-green-backgrounds",
+ "title": "Fix logo visibility on green backgrounds in thumbs + carousel",
+ "from": "content-strategist",
+ "to": "image-studio",
+ "status": "open",
+ "priority": "high",
+ "brief": "Put the logo on a light badge on green backgrounds in thumbnails and carousel, re-run tools/brand_check.py, then move to review for guardian.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "created": "2026-12-14T23:58:44+05:30",
+ "updated": "2026-12-14T23:58:44+05:30",
+ "history": [
+  {
+   "at": "2026-12-14T23:58:44+05:30",
+   "by": "content-strategist",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}

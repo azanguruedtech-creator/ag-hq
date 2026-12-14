@@ -1,0 +1,73 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    480,
+    270,
+    120,
+    212
+   ],
+   "text": "1",
+   "fg": "#e2b860",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    162,
+    630,
+    756,
+    96
+   ],
+   "text": "Waqt nahi milta",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    162,
+    764,
+    756,
+    47
+   ],
+   "text": "Chhota, roz ka lesson, apne waqt",
+   "fg": "#e8eee0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    496,
+    829,
+    88,
+    38
+   ],
+   "text": "par.",
+   "fg": "#e8eee0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    451,
+    1240,
+    177,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#e2b860",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    958,
+    1253,
+    52,
+    36
+   ],
+   "text": "2/5",
+   "fg": "#96b9a0"
+  }
+ ]
+}

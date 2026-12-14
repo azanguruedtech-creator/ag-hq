@@ -1,0 +1,30 @@
+{
+ "id": "20261214-235843-allow-trends-ad-library-check",
+ "title": "Allow Trends / Ad Library check",
+ "from": "trend-scout",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Trend scout needs permission",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "OK to check Google Trends and Meta Ad Library competitors next run?",
+  "options": [
+   "Yes",
+   "No"
+  ]
+ },
+ "due": null,
+ "created": "2026-12-14T23:58:43+05:30",
+ "updated": "2026-12-14T23:58:43+05:30",
+ "history": [
+  {
+   "at": "2026-12-14T23:58:43+05:30",
+   "by": "trend-scout",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

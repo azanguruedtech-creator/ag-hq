@@ -1,0 +1,82 @@
+{
+ "canvas": [
+  1080,
+  1920
+ ],
+ "texts": [
+  {
+   "box": [
+    215,
+    735,
+    650,
+    76
+   ],
+   "text": "Ramadan se",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    150,
+    839,
+    780,
+    108
+   ],
+   "text": "pehle: Quran ki",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    369,
+    975,
+    342,
+    108
+   ],
+   "text": "taiyari",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    238,
+    1121,
+    603,
+    50
+   ],
+   "text": "Ramadan ki taiyari aaj se",
+   "fg": "#e8eee0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    382,
+    1530,
+    316,
+    50
+   ],
+   "text": "Join Course",
+   "fg": "#041e16",
+   "bg": "#e2b860"
+  },
+  {
+   "box": [
+    451,
+    1635,
+    177,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#e2b860",
+   "bg_sample": "auto"
+  }
+ ],
+ "logo": [
+  375,
+  289,
+  330,
+  283
+ ],
+ "logo_badge": true,
+ "cta": "Join Course"
+}

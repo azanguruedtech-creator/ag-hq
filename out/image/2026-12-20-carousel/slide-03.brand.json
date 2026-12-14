@@ -1,0 +1,73 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    455,
+    270,
+    170,
+    218
+   ],
+   "text": "2",
+   "fg": "#e2b860",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    194,
+    630,
+    692,
+    73
+   ],
+   "text": "Sharm aati hai",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    219,
+    741,
+    641,
+    48
+   ],
+   "text": "Ghar par, apni privacy mein",
+   "fg": "#e8eee0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    436,
+    807,
+    208,
+    36
+   ],
+   "text": "seekhein.",
+   "fg": "#e8eee0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    451,
+    1240,
+    177,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#e2b860",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    957,
+    1253,
+    53,
+    36
+   ],
+   "text": "3/5",
+   "fg": "#96b9a0"
+  }
+ ]
+}

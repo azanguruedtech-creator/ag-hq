@@ -13,39 +13,11 @@ FOLDER = {"chief-of-staff": "brief", "data-analyst": "data", "trend-scout": "tre
           "video-studio": "video", "image-studio": "image", "social-publisher": "social", "seo-blog": "seo",
           "performance-marketing": "ads", "lifecycle-crm": "crm", "teaching-quality": "teaching", "support-insights": "support",
           "finance": "finance", "investor-readiness": "investor", "linkedin-brand": "linkedin", "guardian": "guardian"}
-LIVE = """<h2>Live business</h2><div id="now" class="small">Loading…</div><div class="kpis" id="nk" style="margin-top:8px"></div>
-<div id="live" class="small" style="margin-top:12px"></div>
-<div id="alerts"></div><div class="kpis" id="lk"></div>
-<script>
-(function(){const $=id=>document.getElementById(id), inr=v=>'₹'+Number(v).toLocaleString('en-IN');
- function tile(el,k,v){const c=document.createElement('div');c.className='card';const a=document.createElement('div');a.className='small';a.textContent=k;const b=document.createElement('div');b.className='big';b.style.fontSize='20px';b.textContent=v;c.append(a,b);el.append(c)}
- function load(){fetch('data/live.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
-  const t=d.today,y=d.yesterday,el=$('nk');el.replaceChildren();
-  $('now').textContent='Live · updated '+new Date(d.generated_at).toLocaleTimeString('en-IN')+' (refreshes every minute)';
-  tile(el,'Today revenue',inr(t.revenue)+' · '+t.orders+' orders');tile(el,'Today unfinished / failed',t.pending+' / '+t.failed);
-  tile(el,'Today signups',t.signups);tile(el,'Yesterday',inr(y.revenue)+' · '+y.orders+' orders');
-  if(d.last_paid)tile(el,'Last paid order',new Date(d.last_paid.at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+' · '+inr(d.last_paid.amount));
- }).catch(()=>{$('now').textContent='Live data not available yet.'})}
- load();setInterval(load,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});})();
-</script>
-<div class="card" style="margin-top:12px"><div class="small">Revenue per day, last 35 days (IST)</div><div id="bars" style="display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:8px"></div></div>
-<div class="grid" style="margin-top:12px"><div class="card" id="learn"></div><div class="card" id="other"></div></div>
-<script>
-fetch('data/metrics.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
- const $=id=>document.getElementById(id), inr=v=>'₹'+Number(v).toLocaleString('en-IN'), s=d.series, t=s[s.length-1], y=s[s.length-2];
- const w=s.slice(-7), sum=k=>w.reduce((a,r)=>a+r[k],0);
- $('live').textContent='Trends below: data as of '+new Date(d.generated_at).toLocaleString('en-IN')+' (every 30 min)';
- const al=$('alerts'); d.alerts.forEach(a=>{const c=document.createElement('div');c.className='card needs';c.style.marginBottom='8px';c.textContent='⚠ '+a;al.append(c)});
- [['Today revenue',inr(t.revenue)+' · '+t.orders+' orders'],['Yesterday',inr(y.revenue)+' · '+y.orders+' orders'],['Last 7 days',inr(sum('revenue'))+' · '+sum('orders')+' orders'],
-  ['Unfinished checkouts (7d)',sum('pending')],['Failed payments (7d)',sum('failed')],['Signups (7d)',sum('signups')],['Learners yesterday',y.learners]].forEach(([k,v])=>{
-  const c=document.createElement('div');c.className='card';const a=document.createElement('div');a.className='small';a.textContent=k;const b=document.createElement('div');b.className='big';b.style.fontSize='20px';b.textContent=v;c.append(a,b);$('lk').append(c)});
- const mx=Math.max(...s.map(r=>r.revenue),1); s.forEach(r=>{const b=document.createElement('div');b.style.flex='1';b.style.background='#1f8a5b';b.style.borderRadius='2px 2px 0 0';b.style.height=Math.max(2,r.revenue/mx*110)+'px';b.title=r.day+': '+inr(r.revenue)+', '+r.orders+' orders';$('bars').append(b)});
- const table=(el,title,rows)=>{const h=document.createElement('div');h.className='small';h.textContent=title;const tb=document.createElement('table');rows.forEach(r=>{const tr=tb.insertRow();r.forEach(c=>tr.insertCell().textContent=c)});el.append(h,tb)};
- table($('learn'),'Learning, last 7 days (learners / hours)',d.learning_7d.map(r=>[r.type,r.users,r.hours]));
- table($('other'),'Other, last 7 days',[['Shorts views / viewers',d.shorts_7d.views+' / '+d.shorts_7d.viewers],['Free Pass active',d.free_pass.active],['AG AI requests / cost','' +d.ai_7d.requests+' / $'+d.ai_7d.cost_usd],
-  ['Login errors 24h',d.auth401_24h.reduce((a,r)=>a+Number(r.n),0)],...d.retention_7d.map(r=>['Push sent: '+r.flow,r.n])]);
-}).catch(()=>{document.getElementById('live').textContent='Live data not available yet.'});
-</script>"""
+LIVE = """<div id="money"></div><div id="alerts" style="margin-top:12px"></div>
+<h2>Charts</h2><div class="toolbar"><div class="seg" id="range" role="group" aria-label="Range"></div><span class="upd">Tap a bar or point for values; tap again for the day's details.</span></div>
+<div class="card chartcard" id="ch1"></div><div class="card chartcard" id="ch2"></div><div class="card chartcard" id="ch3"></div>
+<div id="camps" style="margin-top:12px"></div>
+<h2>More numbers</h2><div id="other"></div>"""
 LABEL = {"working": "Working", "done": "Done", "waiting": "Needs you", "idle": "Not started"}
 e = html.escape
 
@@ -84,6 +56,7 @@ def md(text):
     if lst: out.append("</ul>")
     return "\n".join(out)
 
+APPCSS = (ROOT / "tools/site_assets/app.css").read_text()
 CSS = """body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f4f7f5;color:#13231c}
 header{background:#0b3b2e;color:#fff;padding:16px 20px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#cfe5da;font-size:14px}
 main{max-width:1150px;margin:0 auto;padding:16px}h2{font-size:18px;margin:22px 0 10px}
@@ -99,8 +72,8 @@ main{max-width:1150px;margin:0 auto;padding:16px}h2{font-size:18px;margin:22px 0
 .feed li{margin:6px 0;font-size:14px}img.thumb{width:100%;border-radius:8px;border:1px solid #dce6e0}video{width:100%;max-width:360px;border-radius:8px}
 code{background:#eef3f0;padding:0 4px;border-radius:4px}.doc{background:#fff;border:1px solid #dce6e0;border-radius:12px;padding:16px 20px}"""
 
-def page(title, body):
-    return f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{e(title)}</title><style>{CSS}</style><header><h1>{e(title)}</h1><p>AzanGuru HQ · private · built {datetime.datetime.now().strftime("%d %b %Y %H:%M")}</p></header><main>{body}</main></html>'
+def page(title, body, extra=""):
+    return f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{e(title)}</title><style>{CSS}{APPCSS}</style><header><h1>{e(title)}</h1><p>AzanGuru HQ · private · built {datetime.datetime.now().strftime("%d %b %Y %H:%M")}</p></header><main>{body}</main>{extra}</html>'
 
 def main():
     if SITE.exists(): shutil.rmtree(SITE)
@@ -135,7 +108,8 @@ def main():
         counts[st] = counts.get(st, 0) + 1
     kp = "".join(f'<div class="card"><div class="small">{LABEL[k]}</div><div class="big">{counts.get(k, 0)}</div></div>' for k in ("working", "waiting", "done", "idle"))
     appr = [l[2:] for l in (ROOT / "approvals/inbox.md").read_text().splitlines() if l.startswith("- ")]
-    acts = [l[2:] for l in (ROOT / "logs/activity.md").read_text().splitlines() if l.startswith("- ")][::-1][:30]
+    acts_all = [l[2:] for l in (ROOT / "logs/activity.md").read_text().splitlines() if l.startswith("- ")][::-1]
+    acts = acts_all[:30]
     gallery = "".join((f'<div class="card"><video controls preload="metadata" src="{u}"></video></div>' if u.endswith(".mp4")
                        else f'<div class="card"><a href="{u}"><img class="thumb" loading="lazy" src="{u}" alt=""></a></div>')
                       for k in ("video", "image") for u in media.get(k, []))
@@ -143,14 +117,32 @@ def main():
     mlinks = " · ".join(f'<a href="docs/data-{f.stem}.html">{e(f.stem)}</a>' for f in sorted(metrics.glob("*.md")))
     for f in sorted(metrics.glob("*.md")):
         (SITE / "docs" / f"data-{f.stem}.html").write_text(page(f.stem, f'<p><a href="../index.html">← Office</a></p><div class="doc">{md(f.read_text())}</div>'))
-    body = (LIVE + f'<h2>Desks</h2><div class="kpis">{kp}</div>'
-            f'<h2>Needs your decision ({len(appr)})</h2><div class="card"><ul class="feed">' + "".join(f"<li>{inline(a)}</li>" for a in appr) + "</ul></div>"
-            '<h2>The office: 16 desks</h2><div class="grid">' + "".join(sorted(desks, key=lambda d: order.get(re.search(r'pill (\w+)', d).group(1), 9))) + "</div>"
-            '<h2>Today\'s work log</h2><div class="card"><ul class="feed">' + "".join(f"<li>{inline(a)}</li>" for a in acts) + "</ul></div>"
+    tasks = []
+    for f in sorted((ROOT / "tasks").glob("*.json")) if (ROOT / "tasks").is_dir() else []:
+        try: tasks.append(json.loads(f.read_text()))
+        except Exception: pass
+    desk_data = []
+    for key, name in NAMES.items():
+        p = ROOT / "status" / f"{key}.json"
+        s_ = json.loads(p.read_text()) if p.exists() else {}
+        needles = (key, name.lower(), key.replace("-", " "))
+        lg = [re.sub(r"[*`]", "", l) for l in acts_all if any(n in l.lower() for n in needles)][:8]
+        desk_data.append({"key": key, "name": name, "state": s_.get("state", "idle"), "progress": int(s_.get("progress", 0) or 0),
+                          "task": s_.get("task", ""), "needs": s_.get("needs", ""), "updated": s_.get("updated", ""),
+                          "docs": [[t, u] for t, u in docs.get(FOLDER[key], [])], "log": lg})
+    order_ = {"waiting": 0, "working": 1, "done": 2, "idle": 3}
+    desk_data.sort(key=lambda d: order_.get(d["state"], 9))
+    blob = json.dumps({"desks": desk_data, "needs": [re.sub(r"[*`]", "", a) for a in appr], "log": [re.sub(r"[*`]", "", a) for a in acts], "tasks": tasks}).replace("<", "\\u003c")
+    shutil.copy(ROOT / "tools/site_assets/app.js", SITE / "app.js")
+    extra = f'<script type="application/json" id="hqdata">{blob}</script><script src="app.js"></script>'
+    body = (LIVE + f'<h2>Needs your decision ({len(appr)})</h2><div id="needs"></div>'
+            '<div id="tasks"></div>'
+            '<h2>The office: 16 desks</h2><div class="grid" id="desks"></div>'
+            '<h2>Today\'s work log</h2><div class="card" id="worklog"></div>'
             f'<h2>Made by the studios</h2><div class="grid">{gallery}</div>'
             f'<h2>Numbers</h2><div class="card small">{mlinks}</div>'
             '<h2>How to give work</h2><div class="card small"><p>Open the ag-hq folder in Claude Code and type <code>/hq-week</code>, or ask Claude: "HQ: &lt;desk&gt; se ye kaam karwao". Approve items by telling Claude yes/no; nothing is published or sent without you.</p></div>')
-    (SITE / "index.html").write_text(page("AzanGuru HQ · Office", body))
+    (SITE / "index.html").write_text(page("AzanGuru HQ · Office", body, extra))
     print("built", sum(1 for _ in SITE.rglob("*") if _.is_file()), "files")
 
 main()

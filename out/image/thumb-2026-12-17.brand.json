@@ -1,0 +1,82 @@
+{
+ "canvas": [
+  1080,
+  1920
+ ],
+ "texts": [
+  {
+   "box": [
+    88,
+    735,
+    903,
+    87
+   ],
+   "text": "Read Quran: Para",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    121,
+    850,
+    838,
+    82
+   ],
+   "text": "Index aur offline",
+   "fg": "#faf3e0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    146,
+    970,
+    787,
+    44
+   ],
+   "text": "Para Index, bookmarks aur offline",
+   "fg": "#e8eee0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    447,
+    1034,
+    186,
+    50
+   ],
+   "text": "reading",
+   "fg": "#e8eee0",
+   "bg_sample": "auto"
+  },
+  {
+   "box": [
+    295,
+    1530,
+    489,
+    50
+   ],
+   "text": "Download the App",
+   "fg": "#041e16",
+   "bg": "#e2b860"
+  },
+  {
+   "box": [
+    451,
+    1635,
+    177,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#e2b860",
+   "bg_sample": "auto"
+  }
+ ],
+ "logo": [
+  375,
+  289,
+  330,
+  283
+ ],
+ "logo_badge": true,
+ "cta": "Download the App"
+}

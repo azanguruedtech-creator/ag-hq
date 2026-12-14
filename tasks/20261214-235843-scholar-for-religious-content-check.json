@@ -1,0 +1,27 @@
+{
+ "id": "20261214-235843-scholar-for-religious-content-check",
+ "title": "Scholar for religious content check",
+ "from": "seo-blog",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Religious content needs scholar review before publishing",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "text",
+  "question": "Scholar name/contact for Huruf-e-Madda, Shab-e-Miraj and Shab-e-Barat checks?",
+  "options": []
+ },
+ "due": null,
+ "created": "2026-12-14T23:58:43+05:30",
+ "updated": "2026-12-14T23:58:43+05:30",
+ "history": [
+  {
+   "at": "2026-12-14T23:58:43+05:30",
+   "by": "seo-blog",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

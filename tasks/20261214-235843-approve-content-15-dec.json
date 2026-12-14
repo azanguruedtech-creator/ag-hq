@@ -1,0 +1,33 @@
+{
+ "id": "20261214-235843-approve-content-15-dec",
+ "title": "Approve content 15 Dec",
+ "from": "content-strategist",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "high",
+ "brief": "See out/content/2026-12-15-week.md",
+ "inputs": [
+  "out/content/2026-12-15-week.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Weekly content 15 Dec approve?",
+  "options": [
+   "Approve",
+   "Change",
+   "Reject"
+  ]
+ },
+ "due": "2026-12-15",
+ "created": "2026-12-14T23:58:43+05:30",
+ "updated": "2026-12-14T23:58:43+05:30",
+ "history": [
+  {
+   "at": "2026-12-14T23:58:43+05:30",
+   "by": "content-strategist",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}
