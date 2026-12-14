@@ -167,23 +167,72 @@ function deskDlg(d){var n=[h('div',{class:'val'},LBL[d.state]||d.state),h('div',
  openDlg(d.name,n)}
 function renderDesks(){var el=$('desks');if(!el)return;(HQ.desks||[]).forEach(function(d){el.append(h('button',{class:'cardbtn desk-btn',on:{click:function(){deskDlg(d)}}},
   h('div',{class:'top',style:'display:flex;justify-content:space-between;gap:8px'},h('b',null,d.name),h('span',{class:'pill '+d.state},LBL[d.state]||d.state)),h('div',{class:'bar'},h('i',{style:'width:'+(+d.progress||0)+'%'})),h('div',{class:'small'},d.task||''),d.needs?h('div',{class:'needs'},'Needs: '+d.needs):null))})}
-function answerArea(){return h('div',null,h('h4',null,'Answer from phone — coming soon'),h('div',{class:'btns'},['Approve','Change','Reject','Upload','Record'].map(function(b){return h('button',{disabled:'disabled'},b)})),h('div',{class:'small'},'Abhi phone se jawab nahi diya ja sakta. Claude Code mein ya Chief of Staff ko batao: yes/no.'))}
-function needDlg(q,extra){openDlg('Needs you',[h('div',{class:'val'},q)].concat(extra||[],[answerArea()]))}
+/* ---------- inbox (phone -> office) ---------- */
+var ANSWERED={};
+function loadRecent(){fetch('api/inbox?action=recent',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  if(!d||!d.ok)return;S.recent=d.items||[];ANSWERED={};S.recent.forEach(function(i){if(i.kind==='answers'&&i.task_id)ANSWERED[i.task_id]=true});renderSent();markAnswered()}).catch(function(){})}
+function markAnswered(){document.querySelectorAll('[data-need]').forEach(function(b){var done=!!ANSWERED[b.getAttribute('data-need')];b.classList.toggle('answered',done);var t=b.querySelector('.ans');if(t)t.textContent=done?'Answered ✓ ':''})}
+function renderSent(){var el=$('sent');if(!el)return;el.replaceChildren();var r=(S.recent||[]).slice(0,10);if(!r.length)return;
+ var u=h('ul',{class:'feed'});r.forEach(function(i){u.append(h('li',null,(i.kind==='tasks'?'Task: ':'Answer: ')+(i.title||i.task_id||i.id)+(i.choice?' ('+i.choice+')':'')+' · '+(i.at?new Date(i.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'')+' · '+(i.picked_up?'picked up':'waiting for office')))});
+ el.append(h('div',{class:'card',style:'margin-top:12px'},h('div',{class:'small'},'Sent from phone (last 10)'),u))}
+function xhrSend(action,fd,bar,done){var x=new XMLHttpRequest();x.open('POST','api/inbox?action='+action);x.setRequestHeader('X-AG-HQ','1');x.withCredentials=true;
+ x.upload.onprogress=function(e){if(e.lengthComputable&&bar)bar.value=Math.round(e.loaded/e.total*100)};
+ x.onload=function(){var d=null;try{d=JSON.parse(x.responseText)}catch(e){}done(d&&d.ok?null:((d&&d.error)||('Server error '+x.status)),d)};
+ x.onerror=function(){done('Network error. Dobara try karo.')};x.send(fd)}
+function recorder(onFile){var box=h('div',{class:'rec'}),st=h('div',{class:'small'},'Mic se record karo ya audio upload karo.'),btn=h('button',{type:'button',class:'primary big'},'Record'),stop=h('button',{type:'button',style:'display:none'},'Stop'),prev=h('audio',{controls:'controls',style:'display:none;width:100%'});
+ var mr=null,chunks=[],tm=null,t0=0,stream=null;
+ function tick(){var s=Math.floor((Date.now()-t0)/1000);st.textContent='Recording… '+Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+ btn.addEventListener('click',function(){if(!navigator.mediaDevices||!window.MediaRecorder){st.textContent='Is browser mein recording nahi chalti. "Upload audio" use karo.';return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){stream=s;var mt=['audio/webm','audio/mp4','audio/ogg'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];mr=mt?new MediaRecorder(s,{mimeType:mt}):new MediaRecorder(s);chunks=[];
+   mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+   mr.onstop=function(){clearInterval(tm);stream.getTracks().forEach(function(t){t.stop()});var type=mr.mimeType||'audio/webm',ext=type.indexOf('mp4')>=0?'m4a':type.indexOf('ogg')>=0?'ogg':'webm';var blob=new Blob(chunks,{type:type});prev.src=URL.createObjectURL(blob);prev.style.display='block';stop.style.display='none';btn.style.display='';btn.textContent='Record again';st.textContent='Recorded. Preview suno, phir Send dabao.';onFile(new File([blob],'voice-note.'+ext,{type:type}))};
+   mr.start();t0=Date.now();tm=setInterval(tick,500);tick();btn.style.display='none';stop.style.display=''}).catch(function(){st.textContent='Mic permission nahi mili. Browser settings mein allow karo, ya audio upload karo.'})});
+ stop.addEventListener('click',function(){if(mr&&mr.state!=='inactive')mr.stop()});
+ var up=h('input',{type:'file',accept:'audio/*'});up.addEventListener('change',function(){if(up.files[0]){onFile(up.files[0]);st.textContent='Selected: '+up.files[0].name}});
+ box.append(st,h('div',{class:'btns'},btn,stop),prev,h('label',{class:'small'},'Upload audio: ',up));return box}
+/* kind: yesno|text|voice|video|file ; fields = extra form data fn */
+function answerForm(taskId,kind,afterOk,mode){
+ mode=mode||'answer';var file=null,choice='',text=h('textarea',{rows:'3',placeholder:kind==='yesno'?'Optional note':'Yahan likho',style:'width:100%;box-sizing:border-box'}),
+  msg=h('div',{class:'small',role:'status'}),bar=h('progress',{max:'100',value:'0',style:'width:100%;display:none'}),send=h('button',{type:'button',class:'primary'},'Send'),root=h('div',null,h('h4',null,'Your answer'));
+ function go(c){choice=c;if(kind==='text'&&!text.value.trim()&&!file){msg.textContent='Kuch likho ya file chuno.';return}
+  if(kind!=='yesno'&&kind!=='text'&&!file&&!text.value.trim()){msg.textContent='Pehle file/recording chuno.';return}
+  var fd=new FormData();fd.append('task_id',taskId);fd.append('choice',c);fd.append('text',text.value.slice(0,8000));if(file)fd.append('file',file,file.name);
+  root.querySelectorAll('button').forEach(function(b){b.disabled=true});bar.style.display=file?'block':'none';msg.textContent='Sending…';
+  xhrSend('answer',fd,bar,function(err){if(err){msg.textContent='Error: '+err;root.querySelectorAll('button').forEach(function(b){b.disabled=false});return}
+   msg.textContent='Received ✓ — office next run me uthayega';ANSWERED[taskId]=true;markAnswered();loadRecent();if(afterOk)afterOk()})}
+ if(kind==='yesno'){root.append(h('div',{class:'btns act'},[['Approve','approve'],['Change','change'],['Reject','reject']].map(function(p){return h('button',{type:'button',class:'primary',on:{click:function(){go(p[1])}}},p[0])})),text)}
+ else{if(kind==='voice')root.append(recorder(function(f){file=f}));
+  else if(kind==='video'||kind==='file'){var fi=h('input',{type:'file',accept:kind==='video'?'video/*':'.webm,.ogg,.mp3,.m4a,.wav,.aac,.mp4,.mov,.jpg,.jpeg,.png,.webp,.heic,.pdf'});fi.addEventListener('change',function(){file=fi.files[0]||null});root.append(fi)}
+  root.append(text,h('div',{class:'btns act'},send));send.addEventListener('click',function(){go('')})}
+ root.append(bar,msg);return root}
+function answerArea(taskId,kind){return answerForm(taskId,kind||'yesno')}
+function needKey(q,i){var s=0;for(var k=0;k<q.length;k++)s=(s*31+q.charCodeAt(k))|0;return 'need-'+i+'-'+(s>>>0).toString(16)}
+function needKind(q){return /voice|record|audio/i.test(q)?'voice':/video/i.test(q)?'video':/upload|file|photo|logo|image/i.test(q)?'file':/approve|yes|no\?|ok\?/i.test(q)?'yesno':'text'}
+function needDlg(q,key){openDlg('Needs you',[h('div',{class:'val'},q),h('dl',null,h('dt',null,'Kya karein'),h('dd',null,'Neeche se jawab bhejo. Office apne agle run mein ise utha lega. Kuch publish ya send nahi hota jab tak aap haan na bolo.')),answerArea(key,needKind(q))])}
+function giveWork(){var desks=[['chief-of-staff','Chief of Staff decides']].concat((HQ.desks||[]).filter(function(d){return d.key!=='chief-of-staff'}).map(function(d){return [d.key,d.name]}));
+ var sel=h('select',{style:'width:100%'},desks.map(function(d){return h('option',{value:d[0]},d[1])})),title=h('input',{type:'text',maxlength:'200',placeholder:'Title (chhota)',style:'width:100%;box-sizing:border-box'}),
+  text=h('textarea',{rows:'4',placeholder:'Details: kya karwana hai',style:'width:100%;box-sizing:border-box'}),pr=h('select',null,[['normal','Normal'],['high','High'],['low','Low']].map(function(p){return h('option',{value:p[0]},p[1])})),
+  file=null,fi=h('input',{type:'file',accept:'.webm,.ogg,.mp3,.m4a,.wav,.aac,.mp4,.mov,.jpg,.jpeg,.png,.webp,.heic,.pdf'}),msg=h('div',{class:'small',role:'status'}),bar=h('progress',{max:'100',value:'0',style:'width:100%;display:none'}),send=h('button',{type:'button',class:'primary'},'Send to office');
+ fi.addEventListener('change',function(){file=fi.files[0]||null});
+ send.addEventListener('click',function(){if(!title.value.trim()){msg.textContent='Title likho.';return}var fd=new FormData();fd.append('to',sel.value);fd.append('title',title.value.trim());fd.append('text',text.value.slice(0,8000));fd.append('priority',pr.value);if(file)fd.append('file',file,file.name);
+  send.disabled=true;bar.style.display=file?'block':'none';msg.textContent='Sending…';xhrSend('task',fd,bar,function(err){if(err){msg.textContent='Error: '+err;send.disabled=false;return}msg.textContent='Received ✓ — office next run me uthayega';loadRecent()})});
+ openDlg('Give work',[h('dl',null,h('dt',null,'Kya hai'),h('dd',null,'Office ko naya kaam do. Kisi desk ko chuno, ya Chief of Staff ko decide karne do.')),h('div',null,'Desk'),sel,h('div',{style:'margin-top:8px'},'Title'),title,h('div',{style:'margin-top:8px'},'Details'),text,h('div',{style:'margin-top:8px'},'Priority'),pr,h('div',{style:'margin-top:8px'},'Optional file'),fi,h('div',{style:'margin-top:8px'},'Or record a voice note'),recorder(function(f){file=f}),h('div',{class:'btns act',style:'margin-top:10px'},send),bar,msg])}
 function renderNeeds(){var el=$('needs');if(!el)return;if(!(HQ.needs||[]).length){el.append(h('div',{class:'empty'},'Abhi koi decision pending nahi.'));return}
- HQ.needs.forEach(function(q){el.append(h('button',{class:'alert',on:{click:function(){needDlg(q)}}},q))})}
+ HQ.needs.forEach(function(q,i){var k=needKey(q,i);el.append(h('button',{class:'alert','data-need':k,on:{click:function(){needDlg(q,k)}}},h('b',{class:'ans'}),q))})}
 var COLS=['open','doing','review','needs-owner','blocked','done'];
 function taskDlg(t){var dl=h('dl');[['From → To',(t.from||'?')+' → '+(t.to||'?')],['Status',t.status],['Priority',t.priority],['Due',t.due],['Brief',t.brief],['Inputs',(t.inputs||[]).join(', ')],['Outputs',(t.outputs||[]).join(', ')],['Created',t.created],['Updated',t.updated]].forEach(function(p){if(p[1])dl.append(h('dt',null,p[0]),h('dd',null,p[1]))});
- var n=[dl];if(t.needs_owner&&t.needs_owner.question){n.push(h('div',{class:'val'},'Owner se: '+t.needs_owner.question+((t.needs_owner.options||[]).length?' ['+t.needs_owner.options.join(' / ')+']':'')),answerArea())}
+ var n=[dl];if(t.needs_owner&&t.needs_owner.question){n.push(h('div',{class:'val'},'Owner se: '+t.needs_owner.question+((t.needs_owner.options||[]).length?' ['+t.needs_owner.options.join(' / ')+']':'')),answerArea(t.id,t.needs_owner.type))}
  if((t.history||[]).length){var u=h('ul',{class:'feed'});t.history.forEach(function(x){u.append(h('li',null,typeof x==='string'?x:JSON.stringify(x)))});n.push(h('h4',null,'History'),u)}
  openDlg(t.title||t.id,n)}
 function renderTasks(){var el=$('tasks');if(!el)return;var T=HQ.tasks||[];if(!T.length)return;el.append(h('h2',null,'Task board ('+T.length+')'));var cols=h('div',{class:'cols'});
- COLS.forEach(function(c){var items=T.filter(function(t){return t.status===c});if(!items.length&&c!=='open'&&c!=='doing'&&c!=='done')return;var col=h('div',{class:'col'},h('h4',null,c+' ('+items.length+')'));items.forEach(function(t){col.append(h('button',{class:'cardbtn',on:{click:function(){taskDlg(t)}}},h('b',null,t.title||t.id),h('div',{class:'small'},(t.to||'?')+(t.priority?' · '+t.priority:''))))});cols.append(col)});el.append(cols)}
+ COLS.forEach(function(c){var items=T.filter(function(t){return t.status===c});if(!items.length&&c!=='open'&&c!=='doing'&&c!=='done')return;var col=h('div',{class:'col'},h('h4',null,c+' ('+items.length+')'));items.forEach(function(t){col.append(h('button',{class:'cardbtn',on:{click:function(){taskDlg(t)}}},h('b',null,(ANSWERED[t.id]?'Answered ✓ ':'')+(t.title||t.id)),h('div',{class:'small'},(t.to||'?')+(t.priority?' · '+t.priority:''))))});cols.append(col)});el.append(cols)}
 function renderLog(){var el=$('worklog');if(!el)return;var u=h('ul',{class:'feed'});(HQ.log||[]).forEach(function(l){u.append(h('li',null,l))});el.append(u)}
 
 /* ---------- boot ---------- */
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDlg()});
 document.querySelectorAll('[data-info]').forEach(function(b){b.addEventListener('click',function(){explain(EX[b.getAttribute('data-info')])})});
-renderDesks();renderNeeds();renderTasks();renderLog();
+var gw=$('givework');if(gw)gw.append(h('button',{class:'primary giveb',on:{click:giveWork}},'Give work'));
+renderDesks();renderNeeds();loadRecent();renderTasks();renderLog();
 var rb=$('range');if(rb){[7,14,35].forEach(function(r){rb.append(h('button',{'aria-pressed':String(r===S.range),on:{click:function(){S.range=r;Array.prototype.forEach.call(rb.children,function(b,i){b.setAttribute('aria-pressed',String([7,14,35][i]===r))});renderCharts()}}},r+'d'))})}
 renderAll();loadLive();loadSlow();
 setInterval(loadLive,60000);setInterval(loadSlow,300000);
