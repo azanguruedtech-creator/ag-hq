@@ -1,9 +1,14 @@
 """Builds the private HQ website (site/) from status/, logs/, approvals/ and out/."""
-import html, json, re, shutil, datetime
+import html, json, os, re, shutil, datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
+# AGHQ_ROOT: folder with the data (out/, status/, tasks/...). The builder code and
+# site_assets always come from next to this file (on the server: a trusted copy,
+# never code pulled from GitHub). AGHQ_SITE: where to write the site.
+ROOT = Path(os.environ.get("AGHQ_ROOT") or Path(__file__).resolve().parent.parent)
+ASSETS = Path(__file__).resolve().parent / "site_assets"
+SITE = Path(os.environ.get("AGHQ_SITE") or ROOT / "site")
+BULLET = re.compile(r"^\s*([-*]|\d+\.)\s")
 NAMES = {"chief-of-staff": "Chief of Staff", "data-analyst": "Data Analyst", "trend-scout": "Trend Scout",
          "content-strategist": "Content Strategist", "video-studio": "Video Studio", "image-studio": "Image Studio",
          "social-publisher": "Social Publisher", "seo-blog": "SEO & Blog", "performance-marketing": "Ads (Meta)",
@@ -49,14 +54,14 @@ def md(text):
             n = len(m.group(1)) + 1; out.append(f"<h{n}>{inline(m.group(2))}</h{n}>")
         elif re.match(r"^\s*([-*]|\d+\.)\s", line):
             if not lst: out.append("<ul>"); lst = True
-            out.append(f"<li>{inline(re.sub(r'^\s*([-*]|\d+\.)\s', '', line))}</li>")
+            out.append("<li>" + inline(BULLET.sub("", line)) + "</li>")
         elif line.strip():
             out.append(f"<p>{inline(line)}</p>")
     flush()
     if lst: out.append("</ul>")
     return "\n".join(out)
 
-APPCSS = (ROOT / "tools/site_assets/app.css").read_text()
+APPCSS = (ASSETS / "app.css").read_text()
 CSS = """body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f4f7f5;color:#13231c}
 header{background:#0b3b2e;color:#fff;padding:16px 20px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#cfe5da;font-size:14px}
 main{max-width:1150px;margin:0 auto;padding:16px}h2{font-size:18px;margin:22px 0 10px}
@@ -133,9 +138,9 @@ def main():
     order_ = {"waiting": 0, "working": 1, "done": 2, "idle": 3}
     desk_data.sort(key=lambda d: order_.get(d["state"], 9))
     blob = json.dumps({"desks": desk_data, "needs": [re.sub(r"[*`]", "", a) for a in appr], "log": [re.sub(r"[*`]", "", a) for a in acts], "tasks": tasks}).replace("<", "\\u003c")
-    shutil.copy(ROOT / "tools/site_assets/app.js", SITE / "app.js")
+    shutil.copy(ASSETS / "app.js", SITE / "app.js")
     for fn in ("manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "login.html"):
-        if (ROOT / "tools/site_assets" / fn).exists(): shutil.copy(ROOT / "tools/site_assets" / fn, SITE / fn)
+        if (ASSETS / fn).exists(): shutil.copy(ASSETS / fn, SITE / fn)
     extra = f'<script type="application/json" id="hqdata">{blob}</script><script src="app.js"></script>'
     body = (LIVE + f'<h2>Needs your decision ({len(appr)})</h2><div id="needs"></div>'
             '<div id="tasks"></div>'
