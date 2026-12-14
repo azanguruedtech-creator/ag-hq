@@ -1,0 +1,7 @@
+{
+ "state": "idle",
+ "progress": 0,
+ "task": "Will prepare posting queue after approvals",
+ "needs": "Content approval",
+ "updated": "2026-12-14"
+}

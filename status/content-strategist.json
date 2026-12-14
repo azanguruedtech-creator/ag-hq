@@ -1,0 +1,7 @@
+{
+ "state": "waiting",
+ "progress": 90,
+ "task": "7-day calendar 15-21 Dec with scripts",
+ "needs": "Your yes/no on 15, 17, 21 Dec",
+ "updated": "2026-12-14"
+}
