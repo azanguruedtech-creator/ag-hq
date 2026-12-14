@@ -11,6 +11,9 @@ GREEN, GOLD, CREAM, WHITE = (10, 61, 46, 255), (212, 175, 55, 255), (250, 245, 2
 FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"]
 FONT = next(f for f in FONTS if os.path.exists(f))
 tmp = tempfile.mkdtemp()
+SPEED = float(os.environ.get("AG_SPEED", "1.12"))  # voice and lips sped up together
+ZOOM = 1.22                                        # punch-in on every second sentence
+segs = [{"start": s["start"] / SPEED, "end": s["end"] / SPEED} for s in segs]
 end = segs[-1]["end"]; END_CARD = 3.0; total = end + END_CARD
 
 
@@ -41,9 +44,16 @@ img, d, p = layer("hook.png")
 box(d, edit["hook"], 420, 76, GREEN, CREAM, 16)
 img.save(p); overlays.append((p, 0, min(3.0, end)))
 for i, (s, c) in enumerate(zip(segs, edit["captions"])):
-    img, d, p = layer(f"cap{i}.png")
-    box(d, c, 1450, 58, WHITE, (10, 61, 46, 225), 24)
-    img.save(p); overlays.append((p, s["start"], s["end"]))
+    words = c.split()
+    n = max(1, -(-len(words) // 3))  # about 3 words on screen at a time
+    size = -(-len(words) // n)
+    chunks = [" ".join(words[k:k + size]) for k in range(0, len(words), size)]
+    t, span = s["start"], s["end"] - s["start"]
+    for j, chunk in enumerate(chunks):
+        dur = span * len(chunk) / sum(map(len, chunks))
+        img, d, p = layer(f"cap{i}_{j}.png")
+        box(d, chunk, 1430, 72, WHITE if j % 2 == 0 else GOLD, (10, 61, 46, 235), 20)
+        img.save(p); overlays.append((p, t, t + dur)); t += dur
 img = Image.new("RGBA", (W, H), GREEN); d = ImageDraw.Draw(img); p = os.path.join(tmp, "end.png")
 big = Image.open(logo_f).convert("RGBA"); big.thumbnail((520, 520))
 img.alpha_composite(big, ((W - big.width) // 2, 380))
@@ -55,10 +65,14 @@ img.save(p); overlays.append((p, end, total))
 cmd = ["ffmpeg", "-y", "-stream_loop", "-1", "-i", video, "-i", audio]
 for o in overlays:
     cmd += ["-i", o[0]]
-chain = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=25[v0]"
+zoomed = "+".join(f"between(t,{s['start']:.3f},{s['end']:.3f})" for s in segs[1::2]) or "0"
+zw, zh = int(W * ZOOM) // 2 * 2, int(H * ZOOM) // 2 * 2
+chain = (f"[0:v]setpts=PTS/{SPEED},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=25,split[wide][b];"
+         f"[b]scale={zw}:{zh},crop={W}:{H}:{(zw - W) // 2}:{int((zh - H) * 0.32)}[tight];"
+         f"[wide][tight]overlay=0:0:enable='{zoomed}'[v0]")
 for i, (_, a, b) in enumerate(overlays):
     chain += f";[v{i}][{i + 2}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[v{i + 1}]"
-chain += f";[1:a]apad,loudnorm=I=-16:TP=-1.5[a]"
+chain += f";[1:a]atempo={SPEED},apad,loudnorm=I=-16:TP=-1.5[a]"
 cmd += ["-filter_complex", chain, "-map", f"[v{len(overlays)}]", "-map", "[a]", "-t", f"{total:.2f}",
         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000", out]
 r = subprocess.run(cmd, capture_output=True, text=True)
