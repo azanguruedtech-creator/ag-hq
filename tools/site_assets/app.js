@@ -1,10 +1,10 @@
 (function(){
 'use strict';
 var HQ=JSON.parse(document.getElementById('hqdata').textContent||'{}');
-var S={live:null,metrics:null,ads:null,adsMissing:false,period:'today',range:35,sort:{k:'cpp_7d',dir:1},stamp:{}};
+var S={gst:(function(){try{return localStorage.getItem('hq_gst')!=='0'}catch(e){return true}})(),live:null,metrics:null,ads:null,adsMissing:false,period:'today',range:35,sort:{k:'cpp_7d',dir:1},stamp:{}};
 var $=function(id){return document.getElementById(id)};
 function h(tag,attrs){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==='class')e.className=attrs[k];else if(k==='on')for(var ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else e.setAttribute(k,attrs[k])}
- for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+ (function add(list){for(var i=0;i<list.length;i++){var c=list[i];if(c==null||c===false)continue;if(Array.isArray(c)){add(c);continue}e.append(c.nodeType?c:document.createTextNode(String(c)))}})(Array.prototype.slice.call(arguments,2));return e}
 function inr(v){return v==null||isNaN(v)?'–':'₹'+Math.round(Number(v)).toLocaleString('en-IN')}
 function num(v){return v==null||isNaN(v)?'–':Number(v).toLocaleString('en-IN')}
 function x2(v){return v==null||!isFinite(v)?'–':(Math.round(v*100)/100).toFixed(2)+'x'}
@@ -33,12 +33,14 @@ var EX={
  last:{title:'Last paid order',what:'Sabse recent paid order ka time aur amount.',how:'Server ke live data se, har minute.',why:'Bahut der se koi order na aaye to checkout ya payment mein dikkat ho sakti hai.',todo:'Din mein 3-4 ghante se zyada gap ho to checkout test karwao (khud payment mat karo, team ko batao).'},
  pend:{title:'Unfinished / Failed checkouts (aaj)',what:'Jinhone checkout shuru kiya par paise nahi diye (unfinished), aur jinka payment fail hua (failed).',how:'Aaj ke orders jo paid nahi hue, status ke hisaab se ginti.',why:'Yeh log kharidne ke bahut paas the. Recover karna sabse sasta hai.',todo:'Failed bahut ho to Razorpay/payment issue check karwao; unfinished ko reminder bhejne ka plan banao.'},
  signups:{title:'Aaj ke signups',what:'Aaj kitne naye log register hue.',how:'Aaj bane naye accounts ki ginti.',why:'Signups aage chalke paid learners ban sakte hain.',todo:'Signup tez par orders kam ho to follow-up/trial ka funnel dekho.'},
- c_rev:{title:'Revenue vs Ad spend (roz)',what:'Har din hari patti = hamari kamai, sunehri line = ad spend. Dono ₹ mein ek hi scale par.',how:'Revenue: hamare paid orders. Spend: Meta ads.json.',why:'Patti line se upar rahe to ads se kamai ho rahi hai.',todo:'Jis din line patti ke upar gayi, us din ke campaign aur creative dekho. Din par tap karke detail kholo.'},
- c_ord:{title:'Orders aur Cost per purchase',what:'Upar: roz ke paid orders. Neeche: roz ka blended cost per purchase (spend ÷ orders).',how:'Orders: hamare server. CPP: Meta spend ÷ hamare orders.',why:'Orders badhein aur CPP gire to ads accha chal rahe hain.',todo:'CPP achanak upar jaye to us din ki spend aur orders dekho.'},
- c_sig:{title:'Signups aur Learners',what:'Upar: roz ke naye signups. Neeche: us din kitne learners ne app/site use kiya.',how:'Hamare server ke metrics (30 min mein refresh).',why:'Growth aur engagement ek saath dikhta hai.',todo:'Signup badhe par learners na badhein to onboarding sudharo.'},
- camp:{title:'Campaigns table',what:'Har Meta campaign ka spend, purchases aur cost per purchase (7 aur 30 din).',how:'Meta se; purchases Meta ke attribution ke hisaab se hain.',why:'Sabse mehnge campaign yahin pakde jaate hain. Laal rows sabse kharab CPP wale hain.',todo:'Laal rows par creative/audience badlo ya pause karo (pehle Ads desk se baat karo). Header par tap karke sort karo.'}
+ c_rev:{title:'Revenue vs Ad spend (per day)',what:'Har din hari patti = hamari kamai, sunehri line = ad spend. Dono ₹ mein ek hi scale par.',how:'Revenue: hamare paid orders. Spend: Meta ads.json.',why:'Patti line se upar rahe to ads se kamai ho rahi hai.',todo:'Jis din line patti ke upar gayi, us din ke campaign aur creative dekho. Din par tap karke detail kholo.'},
+ c_ord:{title:'Orders and Cost per purchase (per day)',what:'Upar: roz ke paid orders. Neeche: roz ka blended cost per purchase (spend ÷ orders).',how:'Orders: hamare server. CPP: Meta spend ÷ hamare orders.',why:'Orders badhein aur CPP gire to ads accha chal rahe hain.',todo:'CPP achanak upar jaye to us din ki spend aur orders dekho.'},
+ c_sig:{title:'Signups and Learners (per day)',what:'Upar: roz ke naye signups. Neeche: us din kitne learners ne app/site use kiya.',how:'Hamare server ke metrics (30 min mein refresh).',why:'Growth aur engagement ek saath dikhta hai.',todo:'Signup badhe par learners na badhein to onboarding sudharo.'},
+ gst:{title:'Ad spend: With / Without GST',what:'Meta ke spend number mein GST shamil hota hai ya nahi, yeh switch tay karta hai.',how:'With GST = Meta ka spend x 1.18. Without GST = Meta ka asli number.',why:"Meta 'Amount spent' me GST shamil nahi hota; India me Meta 18% GST upar se lagata hai. Asli kitna paisa gaya = With GST.",todo:'Agar ad account par GSTIN hai to CA se poochein, 18% input credit mil sakta hai. Exact paid amount: Meta Billing & payments ke invoice me. Revenue ke numbers par is switch ka asar nahi hota.'},
+ camp:{title:'Campaigns',what:'Har Meta campaign ka spend, purchases aur cost per purchase (7 aur 30 din).',how:'Meta se; purchases Meta ke attribution ke hisaab se hain.',why:'Sabse mehnge campaign yahin pakde jaate hain. Laal rows sabse kharab CPP wale hain.',todo:'Laal rows par creative/audience badlo ya pause karo (pehle Ads desk se baat karo). Header par tap karke sort karo.'}
 };
-var PERIODS={today:'Aaj',7:'7 din',30:'30 din'};
+var PERIODS={today:'Today',yesterday:'Yesterday',7:'Last 7 days',30:'Last 30 days'};
+var GSTK=1.18;function gm(){return S.gst?GSTK:1}
 
 /* ---------- fetch ---------- */
 function getJ(u){return fetch(u+'?'+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
@@ -50,30 +52,33 @@ function renderStamp(){var t=$('stamp');if(!t)return;var p=[];if(S.stamp.live)p.
 
 /* ---------- data helpers ---------- */
 function merged(){var m=S.metrics&&S.metrics.series||[];var ad={};((S.ads&&S.ads.days)||[]).forEach(function(r){ad[r.day]=r});
- return m.map(function(r){var a=ad[r.day]||null;var sp=a?Number(a.spend):null;return {day:r.day,orders:r.orders,revenue:r.revenue,pending:r.pending,failed:r.failed,signups:r.signups,learners:r.learners,spend:sp,mpurch:a?Number(a.purchases):null,clicks:a?a.clicks:null,impr:a?a.impressions:null,trials:a?a.trials:null,cpp:a&&r.orders>0?sp/r.orders:null,hasAd:!!a}})}
-function periodRows(){var m=merged();if(S.period==='today'){var day=S.live&&S.live.today&&S.live.today.day;var r=m.filter(function(x){return x.day===day})[0];return r?[r]:[]}return m.slice(-Number(S.period))}
+ return m.map(function(r){var a=ad[r.day]||null;var sp=a?Number(a.spend)*gm():null;return {day:r.day,orders:r.orders,revenue:r.revenue,pending:r.pending,failed:r.failed,signups:r.signups,learners:r.learners,spend:sp,mpurch:a?Number(a.purchases):null,clicks:a?a.clicks:null,impr:a?a.impressions:null,trials:a?a.trials:null,cpp:a&&r.orders>0?sp/r.orders:null,hasAd:!!a}})}
+function periodRows(){var m=merged();if(S.period==='today'||S.period==='yesterday'){var day=S.live&&S.live[S.period]&&S.live[S.period].day;var r=m.filter(function(x){return x.day===day})[0];return r?[r]:[]}return m.slice(-Number(S.period))}
 function periodStats(){
  var rows=periodRows(),adRows=rows.filter(function(r){return r.hasAd});
- var t=S.live&&S.live.today,orders,rev;
- if(S.period==='today'&&t){orders=t.orders;rev=t.revenue}else{orders=sum(rows,'orders');rev=sum(rows,'revenue')}
+ var t=S.live&&S.live[S.period==='yesterday'?'yesterday':'today'],single=S.period==='today'||S.period==='yesterday',orders,rev;
+ if(single&&t){orders=t.orders;rev=t.revenue}else{orders=sum(rows,'orders');rev=sum(rows,'revenue')}
  var hasAds=!!S.ads&&adRows.length>0,spend=hasAds?sum(adRows,'spend'):null,mp=hasAds?sum(adRows,'mpurch'):null;
- if(S.period!=='today'&&hasAds){var ro=sum(adRows,'orders'),rr=sum(adRows,'revenue');orders=ro;rev=rr}
- return {orders:orders,rev:rev,spend:spend,mp:mp,cpp:spend==null?null:div(spend,orders),roas:spend==null?null:div(rev,spend),mcpp:spend==null?null:div(spend,mp)}}
+ if(!single&&hasAds){var ro=sum(adRows,'orders'),rr=sum(adRows,'revenue');orders=ro;rev=rr}
+ var lastAd=S.ads&&S.ads.days&&S.ads.days.length?S.ads.days[S.ads.days.length-1].day:null;
+ return {notyet:single&&!!S.ads&&!hasAds,lastAd:lastAd,orders:orders,rev:rev,spend:spend,mp:mp,cpp:spend==null?null:div(spend,orders),roas:spend==null?null:div(rev,spend),mcpp:spend==null?null:div(spend,mp)}}
 
 /* ---------- money row ---------- */
 function tile(cls,k,v,s,ex,val){return h('button',{class:'tile '+(cls||''),on:{click:function(){explain(ex,val||(k+': '+v+(s?' ('+s+')':'')))}}},h('div',{class:'k'},k),h('div',{class:'v'},v),h('div',{class:'s'},s||' '))}
 function renderMoney(){var el=$('money');if(!el)return;el.replaceChildren();
  var seg=h('div',{class:'seg',role:'group','aria-label':'Period'});Object.keys(PERIODS).forEach(function(p){seg.append(h('button',{'aria-pressed':String(S.period===p),on:{click:function(){S.period=p;renderMoney()}}},PERIODS[p]))});
- el.append(h('div',{class:'toolbar'},seg,h('span',{class:'upd',id:'stamp'})));
+ var gst=h('div',{class:'seg',role:'group','aria-label':'GST'},[[false,'Ad spend: Without GST'],[true,'With GST (18%)']].map(function(p){return h('button',{'aria-pressed':String(S.gst===p[0]),on:{click:function(){S.gst=p[0];try{localStorage.setItem('hq_gst',p[0]?'1':'0')}catch(e){}renderAll()}}},p[1])}));
+ el.append(h('div',{class:'toolbar'},seg,gst,h('button',{class:'info',style:'margin-bottom:8px',on:{click:function(){explain(EX.gst)}}},'What is GST?'),h('span',{class:'upd',id:'stamp'})));
  var L=S.live,t=L&&L.today,y=L&&L.yesterday,st=periodStats(),pl=PERIODS[S.period];
  if(!L)el.append(h('div',{class:'empty'},'Live data abhi available nahi hai.'));
  var noad='Ad spend not connected yet';
  var tiles=h('div',{class:'tiles'});
  tiles.append(tile('top','Today revenue',t?inr(t.revenue):'–',t?t.orders+' orders'+(y?' · kal '+inr(y.revenue):''):'',EX.rev));
- tiles.append(tile('top','Ad spend ('+pl+')',st.spend==null?'–':inr(st.spend),st.spend==null?noad:'',EX.spend,st.spend==null?'Meta ad spend connect nahi hai. ads.json chahiye (Meta account se din-wise spend, purchases, clicks).':null));
- tiles.append(tile('top','Cost / purchase ('+pl+')',st.cpp==null?'–':inr(st.cpp),st.cpp==null?(st.spend==null?noad:'Is period mein orders nahi'):'blended · '+num(st.orders)+' orders',EX.cpp,st.cpp==null?null:'Spend '+inr(st.spend)+' ÷ '+num(st.orders)+' orders = '+inr(st.cpp)));
- tiles.append(tile('','ROAS ('+pl+')',st.roas==null?'–':x2(st.roas),st.roas==null?noad:inr(st.rev)+' ÷ '+inr(st.spend),EX.roas));
- tiles.append(tile('','Meta cost / purchase ('+pl+')',st.mcpp==null?'–':inr(st.mcpp),st.mcpp==null?noad:num(st.mp)+' Meta purchases',EX.metacpp,st.mcpp==null?null:'Spend '+inr(st.spend)+' ÷ '+num(st.mp)+' Meta purchases = '+inr(st.mcpp)+'. Hamare orders: '+num(st.orders)+' (isliye blended alag hai).'));
+ var ny=st.notyet,nyS='Meta data last: '+(st.lastAd||'–'),gn=S.gst?' · incl. 18% GST':'',nv=function(v,f){return ny?'Not yet':(v==null?'–':f(v))};
+ tiles.append(tile('top','Ad spend ('+pl+')',nv(st.spend,inr),ny?nyS:(st.spend==null?noad:(S.gst?'incl. 18% GST':'excl. GST')),EX.spend,st.spend==null?'Meta ad spend connect nahi hai ya is din ka data abhi nahi aaya.':'Spend '+inr(st.spend)+(S.gst?' (Meta amount x 1.18 GST)':' (GST ke bina)')));
+ tiles.append(tile('top','Cost / purchase ('+pl+')',nv(st.cpp,inr),ny?nyS:(st.cpp==null?(st.spend==null?noad:'Is period mein orders nahi'):'blended · '+num(st.orders)+' orders'+gn),EX.cpp,st.cpp==null?null:'Spend '+inr(st.spend)+' ÷ '+num(st.orders)+' orders = '+inr(st.cpp)+(S.gst?' (GST ke saath)':'')));
+ tiles.append(tile('','ROAS ('+pl+')',nv(st.roas,x2),ny?nyS:(st.roas==null?noad:inr(st.rev)+' ÷ '+inr(st.spend)+gn),EX.roas));
+ tiles.append(tile('','Meta cost / purchase ('+pl+')',nv(st.mcpp,inr),ny?nyS:(st.mcpp==null?noad:num(st.mp)+' Meta purchases'+gn),EX.metacpp,st.mcpp==null?null:'Spend '+inr(st.spend)+' ÷ '+num(st.mp)+' Meta purchases = '+inr(st.mcpp)+'. Hamare orders: '+num(st.orders)+' (isliye blended alag hai).'));
  el.append(tiles);
  var t2=h('div',{class:'tiles',style:'margin-top:10px'});
  t2.append(tile('','Last paid order',L&&L.last_paid?hhmm(L.last_paid.at):'–',L&&L.last_paid?inr(L.last_paid.amount):'koi nahi',EX.last));
@@ -129,7 +134,7 @@ function chartCard(id,ex,specs){var c=$(id);if(!c)return;c.replaceChildren();
  specs.forEach(function(sp){var host=h('div');c.append(host);chart(host,rows,sp)})}
 function renderCharts(){
  var f=function(v){return inr(v)};
- chartCard('ch1',EX.c_rev,[{label:'Revenue vs ad spend',yfmt:inr,h:190,series:[{key:'revenue',label:'Revenue',type:'bar',color:CH.green,fmt:inr},{key:'spend',label:'Ad spend',type:'line',color:CH.gold,fmt:inr}],empty:'Data nahi hai.'}]);
+ chartCard('ch1',EX.c_rev,[{label:'Revenue vs ad spend',yfmt:inr,h:190,series:[{key:'revenue',label:'Revenue',type:'bar',color:CH.green,fmt:inr},{key:'spend',label:'Ad spend'+(S.gst?' (incl. GST)':''),type:'line',color:CH.gold,fmt:inr}],empty:'Data nahi hai.'}]);
  chartCard('ch2',EX.c_ord,[{label:'Orders per day',yfmt:num,h:140,series:[{key:'orders',label:'Orders',type:'bar',color:CH.blue,fmt:num}]},{label:'Cost per purchase',yfmt:inr,h:140,series:[{key:'cpp',label:'Cost per purchase',type:'line',color:CH.gold,fmt:inr}],empty:'Cost per purchase ke liye ads.json chahiye (Ad spend not connected yet).'}]);
  chartCard('ch3',EX.c_sig,[{label:'Signups',yfmt:num,h:130,series:[{key:'signups',label:'Signups',type:'bar',color:CH.green,fmt:num}]},{label:'Learners',yfmt:num,h:130,series:[{key:'learners',label:'Learners',type:'line',color:CH.purple,fmt:num}]}])}
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(renderCharts,200)});
@@ -138,7 +143,7 @@ var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeou
 function renderCamps(){var el=$('camps');if(!el)return;el.replaceChildren();
  el.append(h('div',{class:'hd',style:'display:flex;justify-content:space-between;gap:8px'},h('h2',{style:'margin:0 0 8px'},'Campaigns'),h('button',{class:'info',style:'align-self:center',on:{click:function(){explain(EX.camp)}}},'What is this?')));
  if(S.adsMissing||!S.ads){el.append(h('div',{class:'card empty'},'Ad spend not connected yet. ads.json chahiye: Meta account ka din-wise spend/purchases aur campaigns.'));return}
- var c=(S.ads.campaigns||[]).slice();if(!c.length){el.append(h('div',{class:'card empty'},'Koi campaign data nahi.'));return}
+ var c=(S.ads.campaigns||[]).map(function(r){var o=Object.assign({},r),m=gm();['spend_7d','spend_30d','cpp_7d','cpp_30d'].forEach(function(k){if(o[k]!=null)o[k]=Number(o[k])*m});return o});if(!c.length){el.append(h('div',{class:'card empty'},'Koi campaign data nahi.'));return}
  var cols=[['name','Campaign'],['status','Status'],['spend_7d','Spend 7d'],['purchases_7d','Purch 7d'],['cpp_7d','CPP 7d'],['spend_30d','Spend 30d'],['purchases_30d','Purch 30d'],['cpp_30d','CPP 30d']];
  var k=S.sort.k,d=S.sort.dir;c.sort(function(a,b){var x=a[k],y=b[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==='string'?x.localeCompare(y):x-y)*d});
  var worst=c.filter(function(r){return r.cpp_7d!=null&&r.spend_7d>0}).sort(function(a,b){return b.cpp_7d-a.cpp_7d}).slice(0,Math.max(1,Math.floor(c.length/4))).map(function(r){return r.name});
@@ -146,7 +151,7 @@ function renderCamps(){var el=$('camps');if(!el)return;el.replaceChildren();
  cols.forEach(function(cl){var th=h('th',{tabindex:'0',role:'button'},cl[1]+(k===cl[0]?(d>0?' ▲':' ▼'):''));var go=function(){S.sort=S.sort.k===cl[0]?{k:cl[0],dir:-S.sort.dir}:{k:cl[0],dir:1};renderCamps()};th.addEventListener('click',go);th.addEventListener('keydown',function(e){if(e.key==='Enter')go()});hr.append(th)});
  var bd=tb.createTBody();c.forEach(function(r){var tr=bd.insertRow();if(worst.indexOf(r.name)>=0&&c.length>1)tr.className='worst';
   [r.name,r.status,inr(r.spend_7d),num(r.purchases_7d),r.cpp_7d==null?'–':inr(r.cpp_7d),inr(r.spend_30d),num(r.purchases_30d),r.cpp_30d==null?'–':inr(r.cpp_30d)].forEach(function(v){tr.insertCell().textContent=v})});
- el.append(h('div',{class:'card wrap'},tb),h('div',{class:'small',style:'margin-top:4px'},'Laal rows: sabse kharab cost per purchase (Meta ke purchases par based).'))}
+ el.append(h('div',{class:'card wrap'},tb),h('div',{class:'small',style:'margin-top:4px'},'Laal rows: sabse kharab cost per purchase (Meta ke purchases par based).'+(S.gst?' Spend incl. 18% GST.':'')))}
 
 /* ---------- other numbers ---------- */
 function renderOther(){var el=$('other');if(!el)return;el.replaceChildren();var d=S.metrics;if(!d)return;
@@ -233,7 +238,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDlg()})
 document.querySelectorAll('[data-info]').forEach(function(b){b.addEventListener('click',function(){explain(EX[b.getAttribute('data-info')])})});
 var gw=$('givework');if(gw)gw.append(h('button',{class:'primary giveb',on:{click:giveWork}},'Give work'));
 renderDesks();renderNeeds();loadRecent();renderTasks();renderLog();
-var rb=$('range');if(rb){[7,14,35].forEach(function(r){rb.append(h('button',{'aria-pressed':String(r===S.range),on:{click:function(){S.range=r;Array.prototype.forEach.call(rb.children,function(b,i){b.setAttribute('aria-pressed',String([7,14,35][i]===r))});renderCharts()}}},r+'d'))})}
+var rb=$('range');if(rb){[7,14,35].forEach(function(r){rb.append(h('button',{'aria-pressed':String(r===S.range),on:{click:function(){S.range=r;Array.prototype.forEach.call(rb.children,function(b,i){b.setAttribute('aria-pressed',String([7,14,35][i]===r))});renderCharts()}}},'Last '+r+' days'))})}
 renderAll();loadLive();loadSlow();
 setInterval(loadLive,60000);setInterval(loadSlow,300000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)loadLive()});
