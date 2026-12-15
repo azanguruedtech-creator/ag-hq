@@ -63,10 +63,14 @@ $periods = array();
 foreach ( array( 'today' => array( 0, 0 ), 'yesterday' => array( 1, 1 ), '7d' => array( 6, 0 ), '30d' => array( 29, 0 ) ) as $k => $r ) {
 	list( $pf ) = $day( $r[0] );
 	list( , $pt ) = $day( $r[1] );
-	$a = $wpdb->get_row( $q( "SELECT COUNT(*) requests, COUNT(DISTINCT user_id) users, ROUND(COALESCE(SUM(estimated_cost_usd),0),2) cost_usd FROM {$p}ag_ai_usage WHERE created_at>=%s AND created_at<%s", $pf, $pt ), ARRAY_A );
+	$a = $wpdb->get_row( $q( "SELECT COUNT(*) requests, COUNT(DISTINCT user_id) users, ROUND(COALESCE(SUM(estimated_cost_usd),0),2) cost_usd FROM {$p}ag_ai_usage WHERE created_at>=%s AND created_at<%s AND answer_source NOT IN ('support_ai','community_ai')", $pf, $pt ), ARRAY_A );
+	$cc = $wpdb->get_row( $q( "SELECT COUNT(*) replies, COUNT(DISTINCT user_id) users FROM {$p}ag_ai_usage WHERE answer_source='community_ai' AND created_at>=%s AND created_at<%s", $pf, $pt ), ARRAY_A );
+	$sp = $wpdb->get_row( $q( "SELECT COUNT(*) replies, COUNT(DISTINCT user_id) users FROM {$p}ag_ai_usage WHERE answer_source='support_ai' AND created_at>=%s AND created_at<%s", $pf, $pt ), ARRAY_A );
 	$sh = $wpdb->get_row( $q( "SELECT COUNT(*) views, COUNT(DISTINCT viewer_hash) viewers FROM {$p}ag_shorts_views WHERE viewed_at>=%s AND viewed_at<%s", $pf, $pt ), ARRAY_A );
 	$periods[ $k ] = array(
 		'ai'         => array_map( 'floatval', (array) $a ),
+		'community_ai' => array_map( 'intval', (array) $cc ),
+		'support_ai'   => array_map( 'intval', (array) $sp ),
 		'shorts'     => array_map( 'intval', (array) $sh ),
 		'fp_started' => (int) $wpdb->get_var( $q( "SELECT COUNT(*) FROM {$p}ag_fp_passes WHERE started_at>=%s AND started_at<%s", $pf, $pt ) ),
 	);
@@ -78,7 +82,7 @@ $fp       = array(
 	'active'      => (int) $wpdb->get_var( $q( "SELECT COUNT(*) FROM {$p}ag_fp_passes WHERE revoked_at IS NULL AND merged_at IS NULL AND ends_at>%s", gmdate( 'Y-m-d H:i:s' ) ) ),
 	'started_7d'  => (int) $wpdb->get_var( $q( "SELECT COUNT(*) FROM {$p}ag_fp_passes WHERE started_at>=%s", $from7 ) ),
 );
-$ai       = $wpdb->get_row( $q( "SELECT COUNT(*) requests, COUNT(DISTINCT user_id) users, ROUND(COALESCE(SUM(estimated_cost_usd),0),2) cost_usd FROM {$p}ag_ai_usage WHERE created_at>=%s", $from7 ), ARRAY_A );
+$ai       = $wpdb->get_row( $q( "SELECT COUNT(*) requests, COUNT(DISTINCT user_id) users, ROUND(COALESCE(SUM(estimated_cost_usd),0),2) cost_usd FROM {$p}ag_ai_usage WHERE created_at>=%s AND answer_source NOT IN ('support_ai','community_ai')", $from7 ), ARRAY_A );
 $auth401  = $wpdb->get_results( $q( "SELECT reason, COUNT(*) n FROM {$p}ag_auth_401_log WHERE created_at>=%s GROUP BY 1 ORDER BY 2 DESC LIMIT 8", gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS ) ), ARRAY_A );
 $retention = $wpdb->get_results( $q( "SELECT flow, COUNT(*) n FROM {$p}ag_retention_sends WHERE status='sent' AND created_at>=%s GROUP BY 1 ORDER BY 2 DESC", $from7 ), ARRAY_A );
 
