@@ -1,7 +1,7 @@
 {
  "state": "waiting",
  "progress": 100,
- "task": "Checkout recovery plan (WhatsApp/email gap)",
- "needs": "Your decision",
- "updated": "2026-12-14"
+ "task": "Checkout recovery next-step draft (no sending)",
+ "needs": "Owner decisions in draft; task move to review pending (no shell)",
+ "updated": "2026-12-15"
 }

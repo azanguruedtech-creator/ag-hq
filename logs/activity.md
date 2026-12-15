@@ -15,3 +15,8 @@
 - 2026-12-15 02:12 IST cloud office-day: inbox empty; logo task checked and passed by guardian; brief out/brief/2026-12-15.md; 14 owner tasks already open, no duplicates
 - 2026-12-15 content-strategist: Ramadan 9:16 video ad script + edit.json in out/video/2026-12-15-ramadan/ (draft); blocked: none
 - 2026-12-15 09:15 IST cloud office-day: inbox empty, no open tasks to dispatch; brief refreshed with 09:10 data; clone-vendor line fixed per owner rejection
+- 2026-12-15 lifecycle-crm: checkout recovery next-step draft in out/crm/2026-12-15-checkout-recovery-draft.md; nothing sent; blocked: owner decisions, order export, task.py move (no shell)
+- 2026-12-15 performance-marketing: audience input draft in out/ads/2026-12-15-audience-input.md (ads data 2026-12-15 15:05); blocked: no ad-level/creative/audience breakdown in data, task.py move to review not run (no shell)
+- 2026-12-15 content-strategist: v2 week draft out/content/2026-12-15-week-v2.md (Jumu'ah post replaced, hooks tightened, no Shab-e-Barat/Miraj); 3 approve tasks set to review by hand (no shell); blocked: trend insights file, own analytics
+- 2026-12-15 trend-scout: Ramzan/Eid insights memo out/trends/2026-12-15-insights.md (web only, no Ad Library/Trends data, Hijri dates checked); blocked: task.py move to review not run (no shell), Meta/Trends need local session
+- 2026-12-15 15:19 IST cloud founder-requests: 6 answers handled; trends, ads-input, CRM draft, content v2 sent to guardian review

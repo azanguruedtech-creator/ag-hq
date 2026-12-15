@@ -3,7 +3,7 @@
  "title": "Checkout recovery plan",
  "from": "lifecycle-crm",
  "to": "owner",
- "status": "needs-owner",
+ "status": "done",
  "priority": "normal",
  "brief": "Decision on live-state check, WhatsApp template, legacy flow, holdout",
  "inputs": [
@@ -21,13 +21,19 @@
  },
  "due": null,
  "created": "2026-12-14T23:58:43+05:30",
- "updated": "2026-12-14T23:58:43+05:30",
+ "updated": "2026-12-15T15:18:06+05:30",
  "history": [
   {
    "at": "2026-12-14T23:58:43+05:30",
    "by": "lifecycle-crm",
    "event": "created",
    "note": "status needs-owner"
+  },
+  {
+   "at": "2026-12-15T15:18:06+05:30",
+   "by": "owner",
+   "event": "move",
+   "note": "needs-owner -> done. Relevant agent se relevant kaam; lifecycle-crm draft (kuch bheja nahi jayega)"
   }
  ]
 }

@@ -3,7 +3,7 @@
  "title": "Allow Trends / Ad Library check",
  "from": "trend-scout",
  "to": "owner",
- "status": "needs-owner",
+ "status": "done",
  "priority": "normal",
  "brief": "Trend scout needs permission",
  "inputs": [],
@@ -18,13 +18,19 @@
  },
  "due": null,
  "created": "2026-12-14T23:58:43+05:30",
- "updated": "2026-12-14T23:58:43+05:30",
+ "updated": "2026-12-15T15:18:06+05:30",
  "history": [
   {
    "at": "2026-12-14T23:58:43+05:30",
    "by": "trend-scout",
    "event": "created",
    "note": "status needs-owner"
+  },
+  {
+   "at": "2026-12-15T15:18:06+05:30",
+   "by": "owner",
+   "event": "move",
+   "note": "needs-owner -> done. Ijazat di: Ad Library + Trends check karo"
   }
  ]
 }

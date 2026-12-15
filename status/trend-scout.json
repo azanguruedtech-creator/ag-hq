@@ -1,7 +1,7 @@
 {
  "state": "done",
  "progress": 100,
- "task": "Trends + Islamic calendar for next 4 weeks",
- "needs": "Ok to check Google Trends / Ad Library next run",
- "updated": "2026-12-14"
+ "task": "Ramzan/Eid insights memo (out/trends/2026-12-15-insights.md); task move to review pending (no shell in this run)",
+ "needs": "Local session: Meta Ad Library + Google Trends manual check; owner Insights export",
+ "updated": "2026-12-15"
 }

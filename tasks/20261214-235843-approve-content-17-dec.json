@@ -2,14 +2,16 @@
  "id": "20261214-235843-approve-content-17-dec",
  "title": "Approve content 17 Dec",
  "from": "content-strategist",
- "to": "owner",
- "status": "needs-owner",
+ "to": "guardian",
+ "status": "review",
  "priority": "normal",
  "brief": "See out/content/2026-12-15-week.md",
  "inputs": [
   "out/content/2026-12-15-week.md"
  ],
- "outputs": [],
+ "outputs": [
+  "out/content/2026-12-15-week-v2.md"
+ ],
  "needs_owner": {
   "type": "yesno",
   "question": "Weekly content 17 Dec approve?",
@@ -21,13 +23,25 @@
  },
  "due": "2026-12-17",
  "created": "2026-12-14T23:58:43+05:30",
- "updated": "2026-12-14T23:58:43+05:30",
+ "updated": "2026-12-15T15:18:06+05:30",
  "history": [
   {
    "at": "2026-12-14T23:58:43+05:30",
    "by": "content-strategist",
    "event": "created",
    "note": "status needs-owner"
+  },
+  {
+   "at": "2026-12-15T15:18:06+05:30",
+   "by": "owner",
+   "event": "reopen",
+   "note": "round 1/2: Owner ne 'change' kaha (koi detail nahi). Shab-e-Barat/Miraj content nahi; sirf Eid ul Fitr, Ramzan, Eid ul Azha. Draft revise karo."
+  },
+  {
+   "at": "2026-12-15T15:30:00+05:30",
+   "by": "content-strategist",
+   "event": "move",
+   "note": "review: v2 done (Jumu'ah post replaced, hooks tightened, no Shab-e-Barat/Miraj). Edited by hand, no shell in this run."
   }
  ]
 }

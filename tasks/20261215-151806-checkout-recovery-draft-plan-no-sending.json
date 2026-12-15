@@ -1,0 +1,32 @@
+{
+ "id": "20261215-151806-checkout-recovery-draft-plan-no-sending",
+ "title": "Checkout recovery: draft plan (no sending)",
+ "from": "owner",
+ "to": "guardian",
+ "status": "review",
+ "priority": "normal",
+ "brief": "Owner: relevant kaam relevant agent se. out/crm/2026-12-14-checkout-recovery.md ke basis par next-step draft banao; kuch bhejna/pause nahi.",
+ "inputs": [],
+ "outputs": [
+  "out/crm/2026-12-15-checkout-recovery-draft.md"
+ ],
+ "needs_owner": null,
+ "due": null,
+ "created": "2026-12-15T15:18:06+05:30",
+ "updated": "2026-12-15T15:19:32+05:30",
+ "history": [
+  {
+   "at": "2026-12-15T15:18:06+05:30",
+   "by": "owner",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-15T15:19:32+05:30",
+   "by": "lifecycle-crm",
+   "event": "move",
+   "note": "open -> review. "
+  }
+ ],
+ "maker": "lifecycle-crm"
+}

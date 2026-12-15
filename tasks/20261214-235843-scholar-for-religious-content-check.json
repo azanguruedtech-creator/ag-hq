@@ -3,7 +3,7 @@
  "title": "Scholar for religious content check",
  "from": "seo-blog",
  "to": "owner",
- "status": "needs-owner",
+ "status": "done",
  "priority": "normal",
  "brief": "Religious content needs scholar review before publishing",
  "inputs": [],
@@ -15,13 +15,19 @@
  },
  "due": null,
  "created": "2026-12-14T23:58:43+05:30",
- "updated": "2026-12-14T23:58:43+05:30",
+ "updated": "2026-12-15T15:18:06+05:30",
  "history": [
   {
    "at": "2026-12-14T23:58:43+05:30",
    "by": "seo-blog",
    "event": "created",
    "note": "status needs-owner"
+  },
+  {
+   "at": "2026-12-15T15:18:06+05:30",
+   "by": "owner",
+   "event": "move",
+   "note": "needs-owner -> done. Shab-e-Barat content nahi; sirf Eid ul Fitr, Ramzan, Eid ul Azha"
   }
  ]
 }

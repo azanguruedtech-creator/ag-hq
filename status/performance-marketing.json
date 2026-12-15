@@ -1,7 +1,7 @@
 {
  "state": "waiting",
- "progress": 100,
- "task": "Meta health check + 3 proposals",
- "needs": "Your decision on Sales campaign budget",
- "updated": "2026-12-14"
+ "progress": 90,
+ "task": "Audience input draft (out/ads/2026-12-15-audience-input.md)",
+ "needs": "Ad-level + age/placement export from Ads Manager; task move to review needs a session with shell",
+ "updated": "2026-12-15"
 }

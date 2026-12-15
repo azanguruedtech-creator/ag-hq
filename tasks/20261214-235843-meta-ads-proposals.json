@@ -3,7 +3,7 @@
  "title": "Meta ads proposals",
  "from": "performance-marketing",
  "to": "owner",
- "status": "needs-owner",
+ "status": "done",
  "priority": "high",
  "brief": "3 proposals in out/ads/health-2026-12-14.md",
  "inputs": [
@@ -21,13 +21,19 @@
  },
  "due": null,
  "created": "2026-12-14T23:58:43+05:30",
- "updated": "2026-12-14T23:58:43+05:30",
+ "updated": "2026-12-15T15:18:06+05:30",
  "history": [
   {
    "at": "2026-12-14T23:58:43+05:30",
    "by": "performance-marketing",
    "event": "created",
    "note": "status needs-owner"
+  },
+  {
+   "at": "2026-12-15T15:18:06+05:30",
+   "by": "owner",
+   "event": "move",
+   "note": "needs-owner -> done. Ads nahi chalane; sirf data padh kar content agent ko input. Sirf AzanGuru portfolio ka ek ad account"
   }
  ]
 }

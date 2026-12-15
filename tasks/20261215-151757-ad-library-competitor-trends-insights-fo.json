@@ -1,0 +1,32 @@
+{
+ "id": "20261215-151757-ad-library-competitor-trends-insights-fo",
+ "title": "Ad Library competitor + Trends insights for content",
+ "from": "owner",
+ "to": "guardian",
+ "status": "review",
+ "priority": "high",
+ "brief": "Owner ijazat di. Web se Google Trends/competitor Ad Library (jo cloud me possible ho) dekho; sirf Eid ul Fitr, Ramzan, Eid ul Azha themes; Shab-e-Barat nahi. Output: out/trends/ me meaningful insights, content-strategist ke liye. Kuch publish/ads nahi.",
+ "inputs": [],
+ "outputs": [
+  "out/trends/2026-12-15-insights.md"
+ ],
+ "needs_owner": null,
+ "due": null,
+ "created": "2026-12-15T15:17:57+05:30",
+ "updated": "2026-12-15T15:19:31+05:30",
+ "history": [
+  {
+   "at": "2026-12-15T15:17:57+05:30",
+   "by": "owner",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-15T15:19:31+05:30",
+   "by": "trend-scout",
+   "event": "move",
+   "note": "open -> review. "
+  }
+ ],
+ "maker": "trend-scout"
+}
