@@ -48,7 +48,7 @@ function getJ(u){return fetch(u+'?'+Date.now(),{cache:'no-store'}).then(function
 function loadLive(){getJ('data/live.json').then(function(d){S.live=d;S.stamp.live=d.generated_at;renderMoney();renderStamp()}).catch(function(){S.live=null;renderMoney();renderStamp()})}
 function loadSlow(){getJ('data/metrics.json').then(function(d){S.metrics=d;S.stamp.metrics=d.generated_at;renderAll()}).catch(function(){S.metrics=null;renderAll()});
  getJ('data/ads.json').then(function(d){S.ads=d;S.adsMissing=false;S.stamp.ads=d.generated_at;renderAll()}).catch(function(){S.ads=null;S.adsMissing=true;renderAll()})}
-function renderAll(){renderMoney();renderAlerts();renderCharts();renderCamps();renderOther();renderStamp()}
+function renderAll(){renderMoney();renderAlerts();renderCharts();renderCamps();renderTopAds();renderOther();renderStamp()}
 function renderStamp(){var t=$('stamp');if(!t)return;var p=[];if(S.stamp.live)p.push('live '+hhmm(S.stamp.live));if(S.stamp.metrics)p.push('data '+hhmm(S.stamp.metrics));if(S.stamp.ads)p.push('ads '+hhmm(S.stamp.ads));t.textContent=p.length?'Updated '+p.join(' · '):'Loading…'}
 
 /* ---------- data helpers ---------- */
@@ -171,6 +171,23 @@ function renderCamps(){var el=$('camps');if(!el)return;el.replaceChildren();
  var bd=tb.createTBody();c.forEach(function(r){var tr=bd.insertRow();if(worst.indexOf(r.name)>=0&&c.length>1)tr.className='worst';
   [r.name,r.status,inr(r.spend_7d),num(r.purchases_7d),r.cpp_7d==null?'–':inr(r.cpp_7d),inr(r.spend_30d),num(r.purchases_30d),r.cpp_30d==null?'–':inr(r.cpp_30d)].forEach(function(v){tr.insertCell().textContent=v})});
  el.append(h('div',{class:'small',style:'margin-bottom:6px'},'Campaign numbers: last '+win+' days (closest available to your selection)'),h('div',{class:'card wrap'},tb),h('div',{class:'small',style:'margin-top:4px'},'Laal rows: sabse kharab cost per purchase (Meta ke purchases par based).'+(S.gst?' Spend incl. 18% GST.':'')))}
+
+/* ---------- top videos (per-ad) ---------- */
+function renderTopAds(){var el=$('topads');if(!el)return;el.replaceChildren();
+ el.append(h('div',{class:'hd'},h('h2',{style:'margin:0 0 8px'},'Top videos')));
+ if(S.adsMissing||!S.ads)return;
+ var raw=S.ads.ads||[];if(!raw.length){el.append(h('div',{class:'card empty'},'Video-wise data abhi nahi aaya. Collector ke agle run (server job) ke baad yahan dikhega.'));return}
+ var r0=range(),days=(r0.from>r0.to)?7:Math.round((pd(r0.to)-pd(r0.from))/864e5)+1,w=days>10?'30d':'7d',m=gm();
+ var rows=raw.map(function(a){return{name:a.name,campaign:a.campaign,spend:(a['spend_'+w]||0)*m,p:a['purchases_'+w]||0,cpp:a['cpp_'+w]!=null?a['cpp_'+w]*m:null,ctr:a['ctr_'+w],hook:a['hook_'+w],hold:a['hold_'+w],imp:a['impressions_'+w]||0,clk:a['clicks_'+w]||0}}).filter(function(r){return r.spend>0});
+ if(!rows.length){el.append(h('div',{class:'card empty'},'Is period mein kisi video par kharcha nahi.'));return}
+ var ranked=rows.slice().sort(function(a,b){if(b.p!==a.p)return b.p-a.p;var x=a.cpp==null?1e9:a.cpp,y=b.cpp==null?1e9:b.cpp;if(x!==y)return x-y;return(b.hook||0)-(a.hook||0)});
+ function detail(r){openDlg(r.name,[h('p',{class:'small'},'Campaign: '+(r.campaign||'–')+' · last '+(w==='30d'?'30':'7')+' days'),
+  h('table',null,[['Spend',inr(r.spend)],['Purchases (Meta)',num(r.p)],['Cost per purchase',r.cpp==null?'–':inr(r.cpp)],['Impressions',num(r.imp)],['Clicks',num(r.clk)],['CTR',r.ctr==null?'–':r.ctr+'%'],['Hook rate (3-sec views / impressions)',r.hook==null?'–':r.hook+'%'],['Hold rate (watched to the end / 3-sec views)',r.hold==null?'–':r.hold+'%']].map(function(x){var tr=h('tr');tr.append(h('td',null,x[0]),h('td',null,x[1]));return tr})),
+  h('p',{class:'small'},'Hook = kitne logon ne pehle 3 second ke baad bhi dekha. Hold = unme se kitno ne poora dekha. Hook kam = pehle seconds weak; Hold kam = beech mein bore.')])}
+ function card(r,i){return h('button',{class:'card',style:'display:block;width:100%;text-align:left;margin-bottom:8px',on:{click:function(){detail(r)}}},h('b',null,'#'+(i+1)+' '+r.name),h('div',{class:'small'},inr(r.spend)+' spend · '+num(r.p)+' purchases · '+(r.cpp==null?'no purchase yet':inr(r.cpp)+' per purchase')+(r.hook==null?'':' · hook '+r.hook+'%')))}
+ ranked.slice(0,5).forEach(function(r,i){el.append(card(r,i))});
+ if(ranked.length>5)el.append(h('button',{class:'info',on:{click:function(){var tb=h('table',{class:'sortable'}),hr=tb.createTHead().insertRow();['Video','Spend','Purch','CPP','Hook','Hold'].forEach(function(t){hr.append(h('th',null,t))});var bd=tb.createTBody();ranked.forEach(function(r){var tr=bd.insertRow();tr.style.cursor='pointer';tr.addEventListener('click',function(){detail(r)});[r.name,inr(r.spend),num(r.p),r.cpp==null?'–':inr(r.cpp),r.hook==null?'–':r.hook+'%',r.hold==null?'–':r.hold+'%'].forEach(function(v){tr.insertCell().textContent=v})});openDlg('All videos ('+ranked.length+')',[h('div',{class:'card wrap'},tb)])}}},'All '+ranked.length+' videos'));
+ el.append(h('div',{class:'small',style:'margin-top:4px'},'Ranking: sabse zyada purchases, phir sabse kam cost per purchase. Meta ke purchases par based; tap karke detail.'+(S.gst?' Spend incl. 18% GST.':'')))}
 
 /* ---------- other numbers ---------- */
 var OPS={today:'Today',yesterday:'Yesterday','7d':'7 days','30d':'30 days'};

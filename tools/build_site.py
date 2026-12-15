@@ -22,6 +22,7 @@ LIVE = """<div id="money"></div><div id="givework"></div><div id="sent"></div><d
 <h2>Charts</h2><div class="toolbar"><span class="upd">Period is set at the top. Tap a bar or point for values; tap again for the day's details.</span></div>
 <div class="card chartcard" id="ch1"></div><div class="card chartcard" id="ch2"></div><div class="card chartcard" id="ch3"></div>
 <div id="camps" style="margin-top:12px"></div>
+<div id="topads" style="margin-top:12px"></div>
 <h2>More numbers</h2><div id="other"></div>"""
 LABEL = {"working": "Working", "done": "Done", "waiting": "Needs you", "idle": "Not started"}
 e = html.escape

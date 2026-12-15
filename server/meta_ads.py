@@ -75,6 +75,29 @@ def main():
             c.update({f"spend_{label}": spend, f"purchases_{label}": p,
                       f"cpp_{label}": round(spend / p) if p else None})
 
+    # Per-ad (video) numbers for the "Top videos" view. Read-only; a failure here must never block the rest.
+    ads = {}
+    try:
+        for label, n in (("7d", 7), ("30d", 30)):
+            rng = json.dumps({"since": (now.date() - timedelta(days=n - 1)).isoformat(), "until": today})
+            for r in insights(token, level="ad", time_range=rng,
+                              fields="ad_id,ad_name,campaign_name,spend,impressions,clicks,actions,video_thruplay_watched_actions"):
+                a = ads.setdefault(r["ad_id"], {"name": r.get("ad_name", ""), "campaign": r.get("campaign_name", "")})
+                spend, p = round(float(r.get("spend", 0))), purchases(r)
+                imp, clk = int(r.get("impressions", 0)), int(r.get("clicks", 0))
+                v3 = int(pick(r, "actions", ["video_view"]))
+                thru = int(sum(float(x.get("value", 0)) for x in r.get("video_thruplay_watched_actions", [])))
+                a.update({f"spend_{label}": spend, f"purchases_{label}": p,
+                          f"cpp_{label}": round(spend / p) if p else None,
+                          f"impressions_{label}": imp, f"clicks_{label}": clk,
+                          f"ctr_{label}": round(100 * clk / imp, 2) if imp else None,
+                          f"views3s_{label}": v3,
+                          f"hook_{label}": round(100 * v3 / imp, 1) if imp and v3 else None,
+                          f"hold_{label}": round(100 * thru / v3, 1) if v3 and thru else None})
+    except Exception as error:  # keep the old/other data; no secrets in the message
+        print("per-ad data skipped:", type(error).__name__)
+        ads = {}
+
     acct = get(token, f"act_{ACCOUNT}", fields="account_status,currency")
     out = {
         "generated_at": now.isoformat(timespec="seconds"), "source": "meta", "mode": "automatic",
@@ -85,6 +108,7 @@ def main():
         "note": "Amount spent excludes GST. Purchases = Meta-attributed (website+app). Today may be partial.",
         "days": days,
         "campaigns": sorted(camps.values(), key=lambda c: -c.get("spend_30d", 0)),
+        "ads": sorted(ads.values(), key=lambda c: -c.get("spend_30d", 0)),
     }
     tmp = OUT + ".tmp"
     with open(tmp, "w") as f:

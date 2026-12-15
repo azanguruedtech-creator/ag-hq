@@ -21,3 +21,4 @@
 - 2026-12-15 trend-scout: Ramzan/Eid insights memo out/trends/2026-12-15-insights.md (web only, no Ad Library/Trends data, Hijri dates checked); blocked: task.py move to review not run (no shell), Meta/Trends need local session
 - 2026-12-15 15:19 IST cloud founder-requests: 6 answers handled; trends, ads-input, CRM draft, content v2 sent to guardian review
 - 15 Dec: chief-of-staff (via Claude): AI ki raay marketing plan draft + 2 tasks (top videos ranking, creative scripts). Blocked: ads.json mein ad-level data chahiye.
+- 15 Dec: chief-of-staff (via Claude): Meta per-ad data added to server/meta_ads.py (ads[] 7d/30d) + dashboard 'Top videos' (top 5 + all videos, hook/hold). Live after server sync + next collector run; untested against real Meta (token only on server).
