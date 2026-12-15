@@ -1,0 +1,23 @@
+{
+ "id": "20261215-154804-ai-ki-raay-launch-marketing-plan-review",
+ "title": "AI ki raay launch marketing plan review",
+ "from": "chief-of-staff",
+ "to": "content-strategist",
+ "status": "open",
+ "priority": "high",
+ "brief": "Draft plan out/content/2026-12-15-ai-raay-marketing-plan.md hai. Isse 6 creatives ke scripts aur 2-hafte ka calendar banao (Hinglish, short). Claims Guardian se check karwao: AI teacher ki jagah nahi, 'sahi/galat' ka claim nahi.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "created": "2026-12-15T15:48:04+05:30",
+ "updated": "2026-12-15T15:48:04+05:30",
+ "history": [
+  {
+   "at": "2026-12-15T15:48:04+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "20261215-154804-meta-top-videos-ads-ranking-dashboard-me",
+ "title": "Meta: top videos / ads ranking dashboard mein",
+ "from": "chief-of-staff",
+ "to": "performance-marketing",
+ "status": "open",
+ "priority": "high",
+ "brief": "Dashboard mein Meta data hai par yeh nahi dikhta ki kaun si VIDEO (ad/creative) sabse accha chal rahi hai. Ad-level data se Top 3 aur Top 5 videos dikhao, aur sabhi videos ki list jisme click karke detail khule: spend, purchases, cost per purchase, CTR, hook rate (3-sec views / impressions), hold rate, 7 aur 30 din. Sort karne ka option. ads.json mein ad-level rows chahiye (campaign-level kafi nahi). Sirf read-only; koi ad nahi badalni. Owner ne 15 Dec ko manga.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "created": "2026-12-15T15:48:04+05:30",
+ "updated": "2026-12-15T15:48:04+05:30",
+ "history": [
+  {
+   "at": "2026-12-15T15:48:04+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}

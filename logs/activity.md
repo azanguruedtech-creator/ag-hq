@@ -20,3 +20,4 @@
 - 2026-12-15 content-strategist: v2 week draft out/content/2026-12-15-week-v2.md (Jumu'ah post replaced, hooks tightened, no Shab-e-Barat/Miraj); 3 approve tasks set to review by hand (no shell); blocked: trend insights file, own analytics
 - 2026-12-15 trend-scout: Ramzan/Eid insights memo out/trends/2026-12-15-insights.md (web only, no Ad Library/Trends data, Hijri dates checked); blocked: task.py move to review not run (no shell), Meta/Trends need local session
 - 2026-12-15 15:19 IST cloud founder-requests: 6 answers handled; trends, ads-input, CRM draft, content v2 sent to guardian review
+- 15 Dec: chief-of-staff (via Claude): AI ki raay marketing plan draft + 2 tasks (top videos ranking, creative scripts). Blocked: ads.json mein ad-level data chahiye.
