@@ -1,0 +1,29 @@
+{
+ "id": "20261216-221328-ramzan-reel-raw-video-shoot-karein-post",
+ "title": "Ramzan Reel: raw video shoot karein (post 17 Dec)",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "high",
+ "brief": "APPROVED order. Script (item 1, out/content/2026-12-15-week-v2.md): 'Ramzan se pehle Quran sahi padhna seekhna hai? Abhi shuru kijiye. Ramzan ki date chand ke hisaab se tay hoti hai. Taiyari ke liye shuruaat abhi se achhi hai. Roz thoda waqt nikaaliye. Pehle sahi tareeqe se padhna seekhiye, phir aage badhiye. AzanGuru mein aap apni raftaar se seekh sakte hain. Shuruaat aaj hi kijiye.' Vertical 9:16, saaf awaaz, saamne roshni. Edit: logo + CTA 'Join Course'. Publish owner khud karega.",
+ "inputs": [
+  "out/content/2026-12-15-week-v2.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "video",
+  "question": "30 sec ka raw vertical video record karke dein",
+  "options": []
+ },
+ "due": "2026-12-17",
+ "created": "2026-12-16T22:13:28+05:30",
+ "updated": "2026-12-16T22:13:28+05:30",
+ "history": [
+  {
+   "at": "2026-12-16T22:13:28+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

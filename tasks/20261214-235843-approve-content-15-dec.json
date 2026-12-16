@@ -3,7 +3,7 @@
  "title": "Approve content 15 Dec",
  "from": "content-strategist",
  "to": "guardian",
- "status": "review",
+ "status": "done",
  "priority": "high",
  "brief": "See out/content/2026-12-15-week.md",
  "inputs": [
@@ -23,7 +23,7 @@
  },
  "due": "2026-12-15",
  "created": "2026-12-14T23:58:43+05:30",
- "updated": "2026-12-15T15:18:06+05:30",
+ "updated": "2026-12-16T22:13:28+05:30",
  "history": [
   {
    "at": "2026-12-14T23:58:43+05:30",
@@ -42,6 +42,12 @@
    "by": "content-strategist",
    "event": "move",
    "note": "review: v2 done (Jumu'ah post replaced, hooks tightened, no Shab-e-Barat/Miraj). Edited by hand, no shell in this run."
+  },
+  {
+   "at": "2026-12-16T22:13:28+05:30",
+   "by": "owner",
+   "event": "move",
+   "note": "review -> done. Owner ne 16 Dec ko approve kiya aur video banane ka order diya. Post date 17 Dec (chat mein suggest ki thi)."
   }
  ]
 }

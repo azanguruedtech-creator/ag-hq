@@ -3,7 +3,7 @@
  "title": "Ramzan post: nayi date batayein",
  "from": "chief-of-staff",
  "to": "owner",
- "status": "needs-owner",
+ "status": "done",
  "priority": "normal",
  "brief": "15 Dec post ki date nikal chuki hai. Guardian: 'Ramzan ki date chand se tay hoti hai' line ka source nahi. Kis date par post lagni chahiye?",
  "inputs": [],
@@ -15,13 +15,19 @@
  },
  "due": null,
  "created": "2026-12-16T09:18:39+05:30",
- "updated": "2026-12-16T09:18:39+05:30",
+ "updated": "2026-12-16T22:13:28+05:30",
  "history": [
   {
    "at": "2026-12-16T09:18:39+05:30",
    "by": "chief-of-staff",
    "event": "created",
    "note": "status needs-owner"
+  },
+  {
+   "at": "2026-12-16T22:13:28+05:30",
+   "by": "owner",
+   "event": "move",
+   "note": "needs-owner -> done. Nayi date 17 Dec 2026. Baaki week ke posts ek din aage."
   }
  ]
 }
