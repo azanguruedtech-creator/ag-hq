@@ -1,0 +1,27 @@
+{
+ "id": "20261216-091839-ramzan-post-nayi-date-batayein",
+ "title": "Ramzan post: nayi date batayein",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "15 Dec post ki date nikal chuki hai. Guardian: 'Ramzan ki date chand se tay hoti hai' line ka source nahi. Kis date par post lagni chahiye?",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "text",
+  "question": "Ramzan post ki nayi date/din kya rakhein?",
+  "options": []
+ },
+ "due": null,
+ "created": "2026-12-16T09:18:39+05:30",
+ "updated": "2026-12-16T09:18:39+05:30",
+ "history": [
+  {
+   "at": "2026-12-16T09:18:39+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

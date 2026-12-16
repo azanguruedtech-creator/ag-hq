@@ -3,7 +3,7 @@
  "title": "Ads data se audience preference input (read-only)",
  "from": "owner",
  "to": "guardian",
- "status": "review",
+ "status": "done",
  "priority": "high",
  "brief": "Ads chalane/badalne nahi. Sirf data/ads.json (ads_data from its date) padh kar batao audience kya pasand kar rahi hai; sirf AzanGuru portfolio ka ek ad account, baaki ignore. Output content-strategist ke liye out/ads/.",
  "inputs": [],
@@ -13,7 +13,7 @@
  "needs_owner": null,
  "due": null,
  "created": "2026-12-15T15:17:57+05:30",
- "updated": "2026-12-15T15:19:32+05:30",
+ "updated": "2026-12-16T09:18:39+05:30",
  "history": [
   {
    "at": "2026-12-15T15:17:57+05:30",
@@ -26,6 +26,12 @@
    "by": "performance-marketing",
    "event": "move",
    "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-16T09:18:39+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. PASS, out/guardian/2026-12-16.md"
   }
  ],
  "maker": "performance-marketing"

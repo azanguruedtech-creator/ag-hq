@@ -1,0 +1,30 @@
+{
+ "id": "20261216-091839-17-dec-post-cta-join-course-kar-dein",
+ "title": "17 Dec post: CTA Join Course kar dein?",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Guardian WARN: 17 Dec post par CTA 'Download the App' hai, brand rule 'Join Course'. Guardian note: out/guardian/2026-12-16.md",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "17 Dec post ka CTA 'Join Course' kar dein?",
+  "options": [
+   "Haan, Join Course",
+   "Nahi, rehne do"
+  ]
+ },
+ "due": null,
+ "created": "2026-12-16T09:18:39+05:30",
+ "updated": "2026-12-16T09:18:39+05:30",
+ "history": [
+  {
+   "at": "2026-12-16T09:18:39+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}
