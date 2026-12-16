@@ -1,0 +1,23 @@
+{
+ "id": "20261216-151736-do-your-all-duties",
+ "title": "do your all duties",
+ "from": "owner",
+ "to": "chief-of-staff",
+ "status": "review",
+ "priority": "high",
+ "brief": "Founder: sabhi agents ko kaam karwana hai, office me bilkul kaam nahi ho rha. Jo zaroorat ho woh founder se maang lo. Aaj ka plan banao aur har desk ke liye tasks banao (sirf draft/prepare, publish nahi).",
+ "inputs": [],
+ "outputs": ["out/brief/2026-12-16-all-hands.md"],
+ "needs_owner": null,
+ "due": null,
+ "created": "2026-12-16T15:17:36+05:30",
+ "updated": "2026-12-16T15:17:36+05:30",
+ "history": [
+  {
+   "at": "2026-12-16T15:17:36+05:30",
+   "by": "owner",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}

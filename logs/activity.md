@@ -1,4 +1,5 @@
 # Activity log
+- 2026-12-16 15:30 IST chief-of-staff: all-hands plan out/brief/2026-12-16-all-hands.md, 3 desk tasks + 1 owner task (files written directly, no shell); blocked on founder inputs
 2026-12-14 | trend-scout, content-strategist, guardian | out/trends/2026-12-14.md, out/content/2026-12-15-week.md, out/guardian/2026-12-14.md | blocked: India Rajab committee date, Google Trends India, competitor ads, own analytics
 - 2026-12-14 opus-review: content week checked; Quran offline line corrected for the download-once app; Live Class claims match knowledge hub.
 2026-12-14 | performance-marketing | out/ads/health-2026-12-14.md | read-only Meta health check (acct 28976220638679550); 3 proposals in inbox; ad-level creative data not pulled
@@ -23,3 +24,4 @@
 - 15 Dec: chief-of-staff (via Claude): AI ki raay marketing plan draft + 2 tasks (top videos ranking, creative scripts). Blocked: ads.json mein ad-level data chahiye.
 - 15 Dec: chief-of-staff (via Claude): Meta per-ad data added to server/meta_ads.py (ads[] 7d/30d) + dashboard 'Top videos' (top 5 + all videos, hook/hold). Live after server sync + next collector run; untested against real Meta (token only on server).
 - 2026-12-16 09:20 IST cloud office-day: inbox empty; 2 desks dispatched (content scripts, ads ranking: ad-level data missing); guardian 3 PASS 3 WARN; brief written; 2 new owner tasks
+- 2026-12-16 15:18 IST cloud founder-requests: 1 owner task (do your all duties) -> chief-of-staff all-hands plan + 4 new tasks; founder asks listed in out/brief/2026-12-16-all-hands.md

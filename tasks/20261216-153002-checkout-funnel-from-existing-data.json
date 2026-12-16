@@ -1,0 +1,16 @@
+{
+ "id": "20261216-153002-checkout-funnel-from-existing-data",
+ "title": "Orders funnel note from existing data (pending vs completed, weekly trend)",
+ "from": "chief-of-staff",
+ "to": "data-analyst",
+ "status": "open",
+ "priority": "normal",
+ "brief": "Using only brain/data/metrics-2026-12-14.md and ag-hq-data/data/metrics.json: write out/data/2026-12-16-funnel.md. Pending 384 vs completed 249 (30d), weekly orders/revenue trend, signup-to-order gap. List exactly which extra data is missing (Search Console, support, lesson exports) and how to get it. No invented numbers.",
+ "inputs": ["brain/data/metrics-2026-12-14.md"],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "created": "2026-12-16T15:30:02+05:30",
+ "updated": "2026-12-16T15:30:02+05:30",
+ "history": [{"at": "2026-12-16T15:30:02+05:30", "by": "chief-of-staff", "event": "created", "note": "status open"}]
+}

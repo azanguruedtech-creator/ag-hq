@@ -1,0 +1,20 @@
+{
+ "id": "20261216-153003-support-and-lesson-data-export",
+ "title": "Support summary + anonymised lesson data export",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Support-insights aur teaching-quality desks idle hain. Unko chahiye: (1) support tickets/WhatsApp ka summary export, (2) anonymised lesson/drop-off data. Bina naam, phone, email. File yahan upload karein.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "file",
+  "question": "Support summary export + anonymised lesson data (no names/phones/emails) upload karein",
+  "options": []
+ },
+ "due": null,
+ "created": "2026-12-16T15:30:03+05:30",
+ "updated": "2026-12-16T15:30:03+05:30",
+ "history": [{"at": "2026-12-16T15:30:03+05:30", "by": "chief-of-staff", "event": "created", "note": "status needs-owner"}]
+}

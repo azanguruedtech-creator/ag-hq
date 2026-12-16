@@ -1,0 +1,16 @@
+{
+ "id": "20261216-153001-posting-queue-draft-after-content-v3",
+ "title": "Posting queue draft (captions, hashtags, times IST) - prepare only",
+ "from": "chief-of-staff",
+ "to": "social-publisher",
+ "status": "open",
+ "priority": "normal",
+ "brief": "Once content-strategist v3 is ready, prepare a posting queue draft in out/social/ for 17 and 21 Dec (captions, hashtags, IST time slots, image paths from out/image/). CTA only 'Join Course'. Mark each item NOT APPROVED. Do not publish or connect any account.",
+ "inputs": ["out/content/2026-12-15-week-v2.md", "out/image/"],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "created": "2026-12-16T15:30:01+05:30",
+ "updated": "2026-12-16T15:30:01+05:30",
+ "history": [{"at": "2026-12-16T15:30:01+05:30", "by": "chief-of-staff", "event": "created", "note": "status open"}]
+}
