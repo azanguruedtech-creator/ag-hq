@@ -2,8 +2,8 @@
  "id": "20261216-221814-ramzan-ai-reel-17-dec-download-check-fin",
  "title": "Ramzan AI reel 17 Dec: download, check, final",
  "from": "chief-of-staff",
- "to": "video-studio",
- "status": "open",
+ "to": "guardian",
+ "status": "review",
  "priority": "high",
  "brief": "Owner ka order (16 Dec): AI clone (face+voice) reel, nayi script, awaaz tez + bass. Kaggle azanguruvirtual/ag-clone-pilot version 10 (16 Dec raat). YEH KAAM SIRF MAC PAR ho sakta hai (cloud run ke paas Kaggle key/footage nahi). Steps: cd ~/Movies/AzanGuru_edit/ramzan-17dec; python3 -m kaggle kernels status azanguruvirtual/ag-clone-pilot; complete ho to 'kaggle kernels output ... -p out10'; voice_check.json aur video dekho; final_video.mp4 ko ~/Downloads/AG-video-17Dec/ mein rakho. Purani accepted video jaisa B-roll edit: ai-video-15dec/work_v1/build.py. AI-assisted label rahe, CTA Join Course, publish nahi.",
  "inputs": [],
@@ -11,13 +11,20 @@
  "needs_owner": null,
  "due": "2026-12-17",
  "created": "2026-12-16T22:18:14+05:30",
- "updated": "2026-12-16T22:18:14+05:30",
+ "updated": "2026-12-16T23:19:48+05:30",
  "history": [
   {
    "at": "2026-12-16T22:18:14+05:30",
    "by": "chief-of-staff",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-16T23:19:48+05:30",
+   "by": "video-studio",
+   "event": "move",
+   "note": "open -> review. Reel tayyar (29s): Mac ~/Downloads/AG-video-17Dec/ramzan_reel.mp4. Extra awaaz aur gaps kaate. B-roll nahi. Owner dekhega."
   }
- ]
+ ],
+ "maker": "video-studio"
 }
