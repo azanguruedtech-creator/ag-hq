@@ -20,3 +20,9 @@ for f in ["musetalkV15/unet.pth", "dwpose/dw-ll_ucoco_384.pth", "sd-vae/diffusio
           "whisper/pytorch_model.bin", "face-parse-bisent/79999_iter.pth", "face-parse-bisent/resnet18-5c106cde.pth"]:
     assert os.path.getsize(f"{M}/{f}") > 1_000_000, "missing " + f
 print("all weights ready")
+
+# face detector: its website often times out, so it ships with the dataset (name = sha256 prefix)
+here = os.path.dirname(os.path.abspath(__file__))
+hub = os.path.expanduser("~/.cache/torch/hub/checkpoints"); os.makedirs(hub, exist_ok=True)
+shutil.copy(os.path.join(here, "s3fd.pth"), os.path.join(hub, "s3fd-619a316812.pth"))
+print("face detector ready")
