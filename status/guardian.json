@@ -1,7 +1,7 @@
 {
  "state": "done",
  "progress": 100,
- "task": "Logo fix review: 8 images PASS",
- "needs": "",
- "updated": "2026-12-14"
+ "task": "17 Dec check: week-v3 WARN, caption WARN, queue FAIL, funnel PASS, reel task WARN",
+ "needs": "Owner: Mac par reel dekho; social-publisher queue v3 se rebuild",
+ "updated": "2026-12-17"
 }

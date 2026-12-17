@@ -1,0 +1,27 @@
+{
+ "id": "20261217-091939-orders-data-mismatch-kaunsa-source-sahi",
+ "title": "Orders data mismatch: kaunsa source sahi?",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "metrics.json daily jod aur 14 Dec md weekly table mein revenue/orders thoda alag (jaise 7 Dec week 68,568 vs 67,818). Exact INR bahar dene se pehle ek source fix karna hai.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "text",
+  "question": "Revenue/orders ke liye kaunsa source final maanein (server metrics.json ya purana md table)? Pending 384 orders ke liye kya karein?",
+  "options": []
+ },
+ "due": null,
+ "created": "2026-12-17T09:19:39+05:30",
+ "updated": "2026-12-17T09:19:39+05:30",
+ "history": [
+  {
+   "at": "2026-12-17T09:19:39+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

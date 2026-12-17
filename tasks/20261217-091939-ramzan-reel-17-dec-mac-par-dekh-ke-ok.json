@@ -1,0 +1,30 @@
+{
+ "id": "20261217-091939-ramzan-reel-17-dec-mac-par-dekh-ke-ok",
+ "title": "Ramzan reel 17 Dec: Mac par dekh ke OK?",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "high",
+ "brief": "Reel sirf Mac par hai (AG-video-17Dec/ramzan_reel.mp4); cloud check nahi kar sakta. Awaaz, 'AI-assisted video' label, Join Course end card dekhein.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Ramzan reel Mac par dekh li: awaaz, AI label aur Join Course end card theek hain? Post karna hai?",
+  "options": [
+   "Haan, theek hai",
+   "Changes chahiye"
+  ]
+ },
+ "due": null,
+ "created": "2026-12-17T09:19:39+05:30",
+ "updated": "2026-12-17T09:19:39+05:30",
+ "history": [
+  {
+   "at": "2026-12-17T09:19:39+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

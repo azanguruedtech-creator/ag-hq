@@ -6,11 +6,36 @@
  "status": "open",
  "priority": "normal",
  "brief": "Once content-strategist v3 is ready, prepare a posting queue draft in out/social/ for 17 and 21 Dec (captions, hashtags, IST time slots, image paths from out/image/). CTA only 'Join Course'. Mark each item NOT APPROVED. Do not publish or connect any account.",
- "inputs": ["out/content/2026-12-15-week-v2.md", "out/image/"],
- "outputs": [],
+ "inputs": [
+  "out/content/2026-12-15-week-v2.md",
+  "out/image/"
+ ],
+ "outputs": [
+  "out/social/2026-12-17-posting-queue.md"
+ ],
  "needs_owner": null,
  "due": null,
  "created": "2026-12-16T15:30:01+05:30",
- "updated": "2026-12-16T15:30:01+05:30",
- "history": [{"at": "2026-12-16T15:30:01+05:30", "by": "chief-of-staff", "event": "created", "note": "status open"}]
+ "updated": "2026-12-17T09:19:39+05:30",
+ "history": [
+  {
+   "at": "2026-12-16T15:30:01+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-17T09:18:22+05:30",
+   "by": "social-publisher",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-17T09:19:39+05:30",
+   "by": "guardian",
+   "event": "reopen",
+   "note": "round 1/2: FAIL: built on v2, old claims back (30 Para/114 Surah, offline, 2/3/5 din, price). Rebuild from fixed v3; item1 Ramzan reel; cover Join Course. See out/guardian/2026-12-17.md"
+  }
+ ],
+ "maker": "social-publisher"
 }

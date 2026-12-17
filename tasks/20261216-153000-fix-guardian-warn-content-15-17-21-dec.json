@@ -6,11 +6,36 @@
  "status": "open",
  "priority": "high",
  "brief": "Read out/guardian/2026-12-16.md. Fix: 17 Dec CTA -> 'Join Course'; remove unsourced claims (30 Para / 114 Surah, '2/3/5 din') unless found in brain/ or ag-hq-data; keep Ramzan post date as TBD until owner answers. Write v3 in out/content/. Draft only, no publish.",
- "inputs": ["out/guardian/2026-12-16.md", "out/content/2026-12-15-week-v2.md"],
- "outputs": [],
+ "inputs": [
+  "out/guardian/2026-12-16.md",
+  "out/content/2026-12-15-week-v2.md"
+ ],
+ "outputs": [
+  "out/content/2026-12-17-week-v3.md"
+ ],
  "needs_owner": null,
  "due": null,
  "created": "2026-12-16T15:30:00+05:30",
- "updated": "2026-12-16T15:30:00+05:30",
- "history": [{"at": "2026-12-16T15:30:00+05:30", "by": "chief-of-staff", "event": "created", "note": "status open"}]
+ "updated": "2026-12-17T09:19:39+05:30",
+ "history": [
+  {
+   "at": "2026-12-16T15:30:00+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-17T09:18:22+05:30",
+   "by": "content-strategist",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-17T09:19:39+05:30",
+   "by": "guardian",
+   "event": "reopen",
+   "note": "round 1/2: WARN: remove word 'Lifetime' (line 3), unsourced slot 2/5 lines, unsourced app features slots 3/4/7. See out/guardian/2026-12-17.md"
+  }
+ ],
+ "maker": "content-strategist"
 }

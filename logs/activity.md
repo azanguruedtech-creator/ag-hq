@@ -25,3 +25,5 @@
 - 15 Dec: chief-of-staff (via Claude): Meta per-ad data added to server/meta_ads.py (ads[] 7d/30d) + dashboard 'Top videos' (top 5 + all videos, hook/hold). Live after server sync + next collector run; untested against real Meta (token only on server).
 - 2026-12-16 09:20 IST cloud office-day: inbox empty; 2 desks dispatched (content scripts, ads ranking: ad-level data missing); guardian 3 PASS 3 WARN; brief written; 2 new owner tasks
 - 2026-12-16 15:18 IST cloud founder-requests: 1 owner task (do your all duties) -> chief-of-staff all-hands plan + 4 new tasks; founder asks listed in out/brief/2026-12-16-all-hands.md
+- 2026-12-17 guardian: out/guardian/2026-12-17.md; week-v3 WARN, caption WARN, queue FAIL (v2 claims, Download the App), funnel PASS, Ramzan reel task not checkable (video on Mac only)
+- 2026-12-17 09:20 IST cloud office-day: inbox empty; 3 desks dispatched (content v3+reel caption, posting queue, funnel); guardian 1 PASS 3 WARN 1 FAIL, 3 reopened; 3 new owner tasks; brief written

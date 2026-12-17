@@ -1,0 +1,27 @@
+{
+ "id": "20261217-091939-app-features-ka-source-do-screenshots",
+ "title": "App features ka source do (screenshots)",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "high",
+ "brief": "Content v3 se unsourced feature claims (Resume Reading, bookmark, Live Classes, 30 Para/114 Surah, offline, price) hata diye. Source ke bina wapas nahi aa sakte.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "file",
+  "question": "App ke 3-4 screenshots ya feature list bhej dein, taaki claims sourced ho sakein.",
+  "options": []
+ },
+ "due": null,
+ "created": "2026-12-17T09:19:39+05:30",
+ "updated": "2026-12-17T09:19:39+05:30",
+ "history": [
+  {
+   "at": "2026-12-17T09:19:39+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}
