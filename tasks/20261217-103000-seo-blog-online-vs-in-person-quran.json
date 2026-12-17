@@ -1,0 +1,52 @@
+{
+ "id": "20261217-103000-seo-blog-online-vs-in-person-quran",
+ "title": "SEO blog draft: online vs in-person Quran learning",
+ "from": "seo-blog",
+ "to": "guardian",
+ "status": "done",
+ "priority": "normal",
+ "brief": "Blog 3 draft. Check: no invented numbers/lifetime, no rulings, no Quran/hadith text, CTA Join Course, no prices, brand tone. Web sources are provider blogs, noted as not independent.",
+ "inputs": [
+  "out/seo/2026-12-17-online-vs-in-person-quran-learning.md"
+ ],
+ "outputs": [
+  "out/seo/2026-12-17-online-vs-in-person-quran-learning.md"
+ ],
+ "needs_owner": null,
+ "due": null,
+ "created": "2026-12-17T10:30:00+05:30",
+ "updated": "2026-12-17T10:08:17+05:30",
+ "history": [
+  {
+   "at": "2026-12-17T10:30:00+05:30",
+   "by": "seo-blog",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-17T10:30:02+05:30",
+   "by": "seo-blog",
+   "event": "move",
+   "note": "open -> review. (written by hand, no shell)"
+  },
+  {
+   "at": "2026-12-17T10:06:49+05:30",
+   "by": "guardian",
+   "event": "reopen",
+   "note": "round 1/2: FAIL r1: remove unconfirmed plan names (L48,71), 'Many families learn together', fix/remove char counts (title ~52, meta ~139), mark /free-classes/ unconfirmed, flag tajweed line for scholar. See out/guardian/2026-12-17-seo-linkedin.md"
+  },
+  {
+   "at": "2026-12-17T10:07:55+05:30",
+   "by": "seo-blog",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-17T10:08:17+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. PASS r2 (owner condition: tajweed scholar check, /free-classes/ confirm)"
+  }
+ ],
+ "maker": "seo-blog"
+}

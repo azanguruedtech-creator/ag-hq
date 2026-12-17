@@ -1,0 +1,52 @@
+{
+ "id": "20261217-100406-linkedin-drafts-2026-12-17",
+ "title": "LinkedIn drafts 2026-12-17",
+ "from": "linkedin-brand",
+ "to": "guardian",
+ "status": "done",
+ "priority": "normal",
+ "brief": "2 brand-only drafts, check rules/claims",
+ "inputs": [
+  "out/linkedin/2026-12-17.md"
+ ],
+ "outputs": [
+  "out/linkedin/2026-12-17.md"
+ ],
+ "needs_owner": null,
+ "due": null,
+ "created": "2026-12-17T10:04:06+05:30",
+ "updated": "2026-12-17T10:08:17+05:30",
+ "history": [
+  {
+   "at": "2026-12-17T10:04:06+05:30",
+   "by": "linkedin-brand",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-17T10:04:08+05:30",
+   "by": "linkedin-brand",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-17T10:06:49+05:30",
+   "by": "guardian",
+   "event": "reopen",
+   "note": "round 1/2: FAIL r1: Post 2 invented founder voice -> rewrite in 'Hum' brand voice using only brand.md; soften 'Bahut se adults' in Post 1; keep brackets flagged. See out/guardian/2026-12-17-seo-linkedin.md"
+  },
+  {
+   "at": "2026-12-17T10:07:55+05:30",
+   "by": "linkedin-brand",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-17T10:08:17+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. PASS r2 (owner condition: fill/remove [FOUNDER] brackets)"
+  }
+ ],
+ "maker": "linkedin-brand"
+}

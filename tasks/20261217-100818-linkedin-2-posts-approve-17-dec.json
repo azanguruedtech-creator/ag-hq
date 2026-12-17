@@ -1,0 +1,31 @@
+{
+ "id": "20261217-100818-linkedin-2-posts-approve-17-dec",
+ "title": "LinkedIn 2 posts approve? (17 Dec)",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Guardian PASS. Drafts: out/linkedin/2026-12-17.md. [FOUNDER] brackets bharne ya hatane honge (founder story answers task dekhein). Kuch publish nahi hua.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "LinkedIn drafts approve karein?",
+  "options": [
+   "approve",
+   "change",
+   "reject"
+  ]
+ },
+ "due": null,
+ "created": "2026-12-17T10:08:18+05:30",
+ "updated": "2026-12-17T10:08:18+05:30",
+ "history": [
+  {
+   "at": "2026-12-17T10:08:18+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

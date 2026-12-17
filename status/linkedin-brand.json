@@ -1,7 +1,7 @@
 {
  "state": "waiting",
- "progress": 0,
- "task": "Waiting for founder story",
- "needs": "Answer questions in brain/founder.md",
- "updated": "2026-12-14"
+ "progress": 40,
+ "task": "2 LinkedIn drafts written (out/linkedin/2026-12-17.md); guardian task not yet created (no shell)",
+ "needs": "Answer questions in brain/founder.md; run task.py new --to guardian for the draft",
+ "updated": "2026-12-17"
 }

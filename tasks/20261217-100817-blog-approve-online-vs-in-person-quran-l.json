@@ -1,0 +1,31 @@
+{
+ "id": "20261217-100817-blog-approve-online-vs-in-person-quran-l",
+ "title": "Blog approve? Online vs In-Person Quran Learning",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Guardian PASS. Draft: out/seo/2026-12-17-online-vs-in-person-quran-learning.md. Publish nahi hoga jab tak aap Approve na karein. Pehle teacher/scholar tajweed line dekhein; /free-classes/ link confirm.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Blog draft approve karein? (tajweed line scholar check ke baad)",
+  "options": [
+   "approve",
+   "change",
+   "reject"
+  ]
+ },
+ "due": null,
+ "created": "2026-12-17T10:08:17+05:30",
+ "updated": "2026-12-17T10:08:17+05:30",
+ "history": [
+  {
+   "at": "2026-12-17T10:08:17+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}
