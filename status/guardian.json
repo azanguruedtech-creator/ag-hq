@@ -1,7 +1,7 @@
 {
  "state": "done",
  "progress": 100,
- "task": "17 Dec check: week-v3 WARN, caption WARN, queue FAIL, funnel PASS, reel task WARN",
- "needs": "Owner: Mac par reel dekho; social-publisher queue v3 se rebuild",
- "updated": "2026-12-17"
+ "task": "18 Dec check: week-v3 WARN, caption WARN, queue WARN, ai-raay FAIL, top-videos PASS, all-hands PASS",
+ "needs": "Owner: Mac par Ramzan video dekho, Ramzan date do; content-strategist/social-publisher fixes out/guardian/2026-12-18.md se",
+ "updated": "2026-12-18"
 }

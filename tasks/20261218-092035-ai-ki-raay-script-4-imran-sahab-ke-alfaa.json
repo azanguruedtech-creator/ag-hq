@@ -1,0 +1,30 @@
+{
+ "id": "20261218-092035-ai-ki-raay-script-4-imran-sahab-ke-alfaa",
+ "title": "AI ki raay script 4: Imran sahab ke alfaaz, consent hai?",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "high",
+ "brief": "Guardian: script 4 mein Imran sahab ke naam se lines hain, consent likhit nahi. Bina consent hata denge.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "AI ki raay script 4 (Imran sahab ke alfaaz) rakhein? Likhit consent mil gaya hai?",
+  "options": [
+   "Consent hai, rakho",
+   "Hata do"
+  ]
+ },
+ "due": null,
+ "created": "2026-12-18T09:20:35+05:30",
+ "updated": "2026-12-18T09:20:35+05:30",
+ "history": [
+  {
+   "at": "2026-12-18T09:20:35+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "20261218-092035-ai-ki-raay-free7-aur-100-lessons-ka-sour",
+ "title": "AI ki raay: FREE7 aur '100 lessons' ka source",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Plan mein FREE7 offer aur '100 lessons' ka source brain/ mein nahi. Sahi text chahiye.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "text",
+  "question": "FREE7 offer ki exact shartein aur lessons ki sahi ginti kya hai? (ya hata dein)",
+  "options": []
+ },
+ "due": null,
+ "created": "2026-12-18T09:20:35+05:30",
+ "updated": "2026-12-18T09:20:35+05:30",
+ "history": [
+  {
+   "at": "2026-12-18T09:20:35+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

@@ -30,3 +30,5 @@
 - 2026-12-17 seo-blog: blog 3 draft out/seo/2026-12-17-online-vs-in-person-quran-learning.md + guardian task by hand (no shell); blocked: no GSC/OpenSEO data, no independent studies, teacher glance on tajweed line
 - 2026-12-17 linkedin-brand: 2 LinkedIn drafts out/linkedin/2026-12-17.md (brand-only, no founder story/numbers); blocked: founder.md answers empty, no shell so guardian task not created
 - 10:08 IST cloud seo-linkedin: inbox empty; 1 blog + 2 LinkedIn drafts, guardian FAIL r1 -> fixed -> PASS r2; 2 approval tasks for owner, nothing published
+- 2026-12-18 guardian: out/guardian/2026-12-18.md; week-v3 WARN, caption WARN, queue WARN, ai-raay scripts+plan FAIL, top-videos PASS, all-hands PASS; Ramzan video not checkable in cloud
+- 2026-12-18 09:20 IST cloud office-day: inbox empty; 3 tasks dispatched (content x2, queue); guardian 2 PASS (done), 3 WARN, 1 FAIL, 4 reopened; 3 new owner tasks; brief written

@@ -16,7 +16,7 @@
  "needs_owner": null,
  "due": null,
  "created": "2026-12-16T15:30:01+05:30",
- "updated": "2026-12-17T09:19:39+05:30",
+ "updated": "2026-12-18T09:20:29+05:30",
  "history": [
   {
    "at": "2026-12-16T15:30:01+05:30",
@@ -35,6 +35,18 @@
    "by": "guardian",
    "event": "reopen",
    "note": "round 1/2: FAIL: built on v2, old claims back (30 Para/114 Surah, offline, 2/3/5 din, price). Rebuild from fixed v3; item1 Ramzan reel; cover Join Course. See out/guardian/2026-12-17.md"
+  },
+  {
+   "at": "2026-12-18T09:19:14+05:30",
+   "by": "social-publisher",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-18T09:20:29+05:30",
+   "by": "guardian",
+   "event": "reopen",
+   "note": "round 2/2: round 2/2 WARN: AI label items 2,3; video unverified; tidy Hold line. See out/guardian/2026-12-18.md"
   }
  ],
  "maker": "social-publisher"

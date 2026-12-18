@@ -1,0 +1,27 @@
+{
+ "id": "20261218-092035-ramzan-2027-ki-sahi-date-batayein",
+ "title": "Ramzan 2027 ki sahi date batayein",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Calendar/captions mein Ramzan ki date unsourced thi (guardian). Aapki date se hi likhenge.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "text",
+  "question": "Ramzan shuru hone ki date kya rakhein (aapke source se)? Reel kab post hogi?",
+  "options": []
+ },
+ "due": null,
+ "created": "2026-12-18T09:20:35+05:30",
+ "updated": "2026-12-18T09:20:35+05:30",
+ "history": [
+  {
+   "at": "2026-12-18T09:20:35+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

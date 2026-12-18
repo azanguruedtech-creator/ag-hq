@@ -1,48 +1,57 @@
-# Posting queue 17 Dec + 21 Dec 2026 (DRAFT, social-publisher)
-STATUS: SAB ITEMS NOT APPROVED. Owner approve + Guardian review ke bina koi post nahi. Koi account connected nahi; owner haath se post karega.
-Source: out/content/2026-12-15-week-v2.md (v3 file nahi mili, v2 use hua). Images: out/image/.
-CTA sirf "Join Course". Koi price/offer/ayat/hadith/learner story nahi.
+# Posting queue, rebuilt 18 Dec 2026 (DRAFT, ALL NOT APPROVED)
+Source: out/content/2026-12-17-week-v3.md + out/content/2026-12-17-ramzan-reel-caption.md (v2 use nahi hua). Fixes: out/guardian/2026-12-17.md.
+Rules: CTA sirf "Join Course". Koi number/price/offline/feature claim nahi. Kuch publish nahi hua; owner khud post karega, approve ke baad hi.
+Times IST (Asia/Kolkata) suggestion hain: own analytics export nahi hai, isliye best time ka data missing (IG/YT insights export se milega). Owner apni sahuliyat se badal sakta hai.
 
-Time slots (IST): analytics data nahi hai, isliye slots sirf suggestion hain, "best time" claim nahi. Fix karne ke liye owner se Instagram/YouTube insights export chahiye (audience active hours).
+## Item 1: Ramzan reel (IG Reel + YT Short + FB)
+STATUS: NOT APPROVED (owner yes baaki, Guardian re-check baaki)
+- Format: 9:16, ~30s, AI clone video. Label on video/caption: "AI-assisted video".
+- Video file: Mac par ~/Downloads/AG-video-17Dec/ramzan_reel.mp4 (cloud se verify nahi hua; owner pehle dekhe: awaaz saaf, end card).
+- Cover / end card: logo + "Join Course". Cover text: "Ramzan se pehle Quran seekhein" / "Apni raftaar se | AzanGuru". Deep green + warm gold.
+- Suggested time: Sat 19 Dec 2026, 19:00 IST (suggestion only, date owner confirm kare; Ramzan date TBD).
+- IG caption:
+  Ramzan se pehle Quran sahi padhna seekhna hai? Roz thoda waqt nikaaliye, apni raftaar se seekhiye. AzanGuru ke saath shuruaat aaj se.
+  Join Course (profile link / bio mein).
+  AI-assisted video
+  #AzanGuru #LearnQuran #QuranOnline #Ramzan #QuranHindi #QuranUrdu
+- YT Short title: Ramzan se pehle Quran padhna seekhein | AzanGuru
+  Description: Har saal sochte hain "is Ramzan zaroor padhenge". Is baar roz thoda waqt nikaaliye aur sahi tareeqe se seekhna shuru kijiye. Apni raftaar se, AzanGuru ke saath. Join Course.
+  AI-assisted video
+  #AzanGuru #LearnQuran #QuranOnline #Ramzan #Shorts
+- FB caption (post 19:30 IST ya same time):
+  Ramzan se pehle Quran sahi padhna seekhein. Roz thoda waqt, apni raftaar. AzanGuru ke saath shuru kijiye. Join Course.
+  AI-assisted video
+  #AzanGuru #LearnQuran #Ramzan
 
-## Item 1: Thu 17 Dec, Read Quran: Para Index aur offline
-STATUS: NOT APPROVED
-| Platform | Format | Suggested time (IST) | Size |
-|---|---|---|---|
-| Instagram | Reel | 19:00 | 1080x1920 (9:16) |
-| YouTube | Short | 19:30 | 1080x1920 (9:16) |
+## Item 2: Umar zyada hai? Phir bhi seekh sakte hain (IG Reel + YT Short)
+STATUS: NOT APPROVED (video bana nahi; script week-v3 slot 2)
+- Format: text-on-screen + voice-over, ~30s. Video AI se bane to "AI-assisted video" label lagayein.
+- Cover: "Seekhne ke liye der nahi hoti" + button "Join Course".
+- Suggested time: Mon 21 Dec 2026, 19:00 IST (suggestion).
+- Caption: Seekhne ke liye der nahi hoti. Ghar baithe, apne waqt par shuru karein. Join Course.
+  #AzanGuru #LearnQuran #QuranForAdults #QuranOnline #QuranHindi
 
-Cover/thumbnail: /home/user/ag-hq/out/image/thumb-2026-12-17.png
-Video: abhi bana nahi (screen recording 40s, script v2 item 3). Video link: PENDING.
-Hook (pehle 3 sec): "Quran ka koi bhi Para ya Surah, bas kuch taps mein."
-Caption (IG + YT): Read Quran, Para Index, bookmarks aur offline reading, sab AzanGuru mein. Join Course.
-Hashtags: #AzanGuru #ReadQuran #QuranApp #ParaIndex #QuranHindi
-CTA: Join Course
-Numbers in script (30 Para, 114 Surah): source knowledge-hub/14-read-listen-quran.md (feature).
+## Item 3: Roz ek lesson, istiqamah (IG Reel + YT Short)
+STATUS: NOT APPROVED (video bana nahi; script week-v3 slot 5)
+- Format: voice-over, ~25s. AI se bane to label "AI-assisted video".
+- Cover: "Roz thoda seekhein" + "Join Course".
+- Suggested time: Wed 23 Dec 2026, 19:00 IST (suggestion).
+- Caption: Roz thoda seekhein, aadat banayein. AzanGuru ke saath. Join Course.
+  #AzanGuru #Istiqamah #LearnQuran #QuranHindi
 
-BLOCKER/DECISION: Cover image par button "Download the App" likha hai (thumb-2026-12-17.brand.json), v2 script bhi "App abhi download kijiye" bolti hai. Rule is "Join Course" only. Image-designer ko cover redo (button "Join Course") aur video ka last line badalna zaroori. Jab tak redo nahi, ye item post-ready nahi.
+## Item 4: Quran seekhne mein aam rukawatein (IG Carousel + FB, text-only)
+STATUS: NOT APPROVED (slides design baaki; week-v3 slot 6)
+- Slides: 1 "Quran seekhne mein aam rukawatein, aur hal" / 2 "Waqt nahi milta" -> chhota, roz ka lesson, apne waqt par / 3 "Sharm aati hai" -> ghar par, apni privacy mein seekhein / 4 "Kahan se shuru karein" -> shuru se, step by step / 5 "Aaj shuru kijiye" + button "Join Course".
+- Suggested time: Fri 25 Dec 2026, 19:00 IST (suggestion).
+- Caption: Rukawat chhoti hoti hai, shuruaat aaj se. AzanGuru ke saath step by step seekhein. Join Course.
+  #AzanGuru #LearnQuran #QuranOnline #QuranHindi #QuranUrdu
 
-## Item 2: Mon 21 Dec, Live Class kaise kaam karti hai
-STATUS: NOT APPROVED
-| Platform | Format | Suggested time (IST) | Size |
-|---|---|---|---|
-| Instagram | Reel | 19:00 | 1080x1920 (9:16) |
-| YouTube | Short | 19:30 | 1080x1920 (9:16) |
+## Hold (queue mein nahi)
+- week-v3 slot 3, 4, 7 (Read Quran / Resume Reading / bookmark / Live Class): FEATURE UNCONFIRMED. Owner screenshot ya app screen confirm kare, tab queue mein aayenge. Guardian ne sirf screen par dikhne wale words bolne ko kaha.
+- Guardian ne slot 3 ya 7 item 2 ke liye suggest kiya tha; unconfirmed hone se maine safe slot 2, 5, 6 rakhe.
 
-Cover/thumbnail: /home/user/ag-hq/out/image/thumb-2026-12-21.png (button already "Join Course")
-Video: abhi bana nahi (screen recording 40s, script v2 item 7). Video link: PENDING.
-Hook: "Teacher ke saath live seekhna hai? Dekhiye kaise."
-Caption (IG + YT): Teacher ke saath live classes, hafte mein 2, 3 ya 5 din. Apna plan chuniye. Join Course.
-Hashtags: #AzanGuru #LiveQuranClasses #LearnQuran #QuranOnline
-CTA: Join Course
-Numbers (2, 3, 5 din): source knowledge-hub/10-live-classes-plans-batches.md.
-Note: Script mein "poora recorded Quran course shamil" aur "price screen par dikhta hai" hai; koi price/amount nahi likha. Plan-detail wali line offer jaisi lag sakti hai, isliye Guardian se check karwana.
-
-## Not in queue
-- Facebook, LinkedIn, WhatsApp Channel: 17 aur 21 Dec ke liye v2 mein koi item nahi. Content-strategist se adaptation chahiye to task banega.
-- 15 Dec image (thumb-2026-12-15.png): is queue ka hissa nahi.
-
-## Next steps
-1. Image-designer: 17 Dec cover "Join Course" version.
-2. Video/script desk: dono videos aur 17 Dec ka CTA line.
-3. Guardian review, phir owner ko ek yes/no task per post (final caption, link, platform, time).
+## Owner ko chahiye
+1. Ramzan post date + Item 1 video dekh kar yes/no.
+2. Analytics export (IG/YT insights) best time ke liye.
+3. Feature screenshots slot 3/4/7 ke liye.
+Connection (docs/CONNECTIONS_SETUP.md) tak owner hand se post karega.

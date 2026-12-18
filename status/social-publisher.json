@@ -1,7 +1,7 @@
 {
- "state": "idle",
- "progress": 0,
- "task": "Will prepare posting queue after approvals",
- "needs": "Content approval",
- "updated": "2026-12-14"
+ "state": "waiting",
+ "progress": 80,
+ "task": "Posting queue rebuilt from week-v3 + Ramzan caption (4 items, all NOT APPROVED)",
+ "needs": "Guardian re-check, then owner yes on each item; Ramzan date; analytics export",
+ "updated": "2026-12-18"
 }
