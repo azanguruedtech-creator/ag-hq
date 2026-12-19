@@ -32,3 +32,7 @@
 - 10:08 IST cloud seo-linkedin: inbox empty; 1 blog + 2 LinkedIn drafts, guardian FAIL r1 -> fixed -> PASS r2; 2 approval tasks for owner, nothing published
 - 2026-12-18 guardian: out/guardian/2026-12-18.md; week-v3 WARN, caption WARN, queue WARN, ai-raay scripts+plan FAIL, top-videos PASS, all-hands PASS; Ramzan video not checkable in cloud
 - 2026-12-18 09:20 IST cloud office-day: inbox empty; 3 tasks dispatched (content x2, queue); guardian 2 PASS (done), 3 WARN, 1 FAIL, 4 reopened; 3 new owner tasks; brief written
+- 2026-12-19 social-publisher: posting-queue guardian fixes applied (AI label items 2/3, video UNVERIFIED + owner-watched checkbox, "Kai baar hum sochte hain", post date TBD, hold line cleaned); all NOT APPROVED
+- 2026-12-19 content-strategist: guardian 18 Dec fixes applied: week-v3 (labels, HOLD slots 3/4/7, claim softened), Ramzan caption (date TBD, clone consent, claim), ai-raay plan+scripts (24 ghante, script 4 blocked, script 5 hold, AI labels, Ramzan date/Indonesia/FREE7/100 lessons/parents removed); drafts only
+- 2026-12-19 guardian: out/guardian/2026-12-19.md; week-v3 PASS, caption PASS, queue WARN, ai-raay scripts WARN, plan WARN, approve 17/21 Dec tasks FAIL (output v2, need v3; no shell so not reopened), Ramzan video unchecked (Mac only)
+- 09:25 IST cloud office-day: inbox empty; 4 tasks dispatched (content x3, queue); guardian: 2 PASS->done, queue+AI-raay WARN, approve 17/21 FAIL->reopened; brief written

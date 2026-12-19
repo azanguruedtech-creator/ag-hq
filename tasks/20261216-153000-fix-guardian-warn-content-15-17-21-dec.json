@@ -2,8 +2,8 @@
  "id": "20261216-153000-fix-guardian-warn-content-15-17-21-dec",
  "title": "Fix guardian WARN items in 15/17/21 Dec content",
  "from": "chief-of-staff",
- "to": "content-strategist",
- "status": "open",
+ "to": "guardian",
+ "status": "done",
  "priority": "high",
  "brief": "Read out/guardian/2026-12-16.md. Fix: 17 Dec CTA -> 'Join Course'; remove unsourced claims (30 Para / 114 Surah, '2/3/5 din') unless found in brain/ or ag-hq-data; keep Ramzan post date as TBD until owner answers. Write v3 in out/content/. Draft only, no publish.",
  "inputs": [
@@ -16,7 +16,7 @@
  "needs_owner": null,
  "due": null,
  "created": "2026-12-16T15:30:00+05:30",
- "updated": "2026-12-18T09:20:29+05:30",
+ "updated": "2026-12-19T09:19:49+05:30",
  "history": [
   {
    "at": "2026-12-16T15:30:00+05:30",
@@ -47,6 +47,18 @@
    "by": "guardian",
    "event": "reopen",
    "note": "round 2/2: round 2/2 WARN: AI label slots 2,5; slots 3,4,7 HOLD; soften 'Har saal sochte hain'. See out/guardian/2026-12-18.md"
+  },
+  {
+   "at": "2026-12-19T09:19:49+05:30",
+   "by": "chief-of-staff",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-19T09:19:49+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. week-v3 PASS 19 Dec"
   }
  ],
  "maker": "content-strategist"

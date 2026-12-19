@@ -2,8 +2,8 @@
  "id": "20261214-235843-approve-content-17-dec",
  "title": "Approve content 17 Dec",
  "from": "content-strategist",
- "to": "guardian",
- "status": "review",
+ "to": "content-strategist",
+ "status": "open",
  "priority": "normal",
  "brief": "See out/content/2026-12-15-week.md",
  "inputs": [
@@ -23,7 +23,7 @@
  },
  "due": "2026-12-17",
  "created": "2026-12-14T23:58:43+05:30",
- "updated": "2026-12-15T15:18:06+05:30",
+ "updated": "2026-12-19T09:19:49+05:30",
  "history": [
   {
    "at": "2026-12-14T23:58:43+05:30",
@@ -42,6 +42,12 @@
    "by": "content-strategist",
    "event": "move",
    "note": "review: v2 done (Jumu'ah post replaced, hooks tightened, no Shab-e-Barat/Miraj). Edited by hand, no shell in this run."
+  },
+  {
+   "at": "2026-12-19T09:19:49+05:30",
+   "by": "guardian",
+   "event": "reopen",
+   "note": "round 2/2: FAIL 19 Dec: outputs point to week-v2 (old CTA, unsourced claims). Point to week-v3. See out/guardian/2026-12-19.md"
   }
  ]
 }

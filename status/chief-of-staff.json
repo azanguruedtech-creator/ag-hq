@@ -1,1 +1,7 @@
-{"state":"done","progress":100,"task":"All-hands plan 16 Dec; 3 desk tasks + 1 owner task","needs":"owner answers: CTA, Ramzan date, ads, exports","updated":"2026-12-16"}
+{
+  "state": "done",
+  "progress": 100,
+  "task": "Office day 19 Dec",
+  "needs": "Owner decisions on board (needs-owner)",
+  "updated": "2026-12-19"
+}

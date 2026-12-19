@@ -1,6 +1,6 @@
 # Ramzan reel: caption, hashtags, thumbnail, posting note (DRAFT, NOT APPROVED)
 Status: NOT APPROVED. Guardian check baaki. Owner khud post karega; kuch publish nahi hua.
-Video: AI clone video (Kaggle free path), 9:16, ~30s. Script = out/content/2026-12-17-week-v3.md item 1 (script: week-v3 item 1, owner yes baaki). End card: logo + "Join Course".
+Video: AI clone video (Kaggle free path). Clone sirf us vyakti ka jiski likhit/owner consent ho; owner confirm kare kiska chehra/awaaz hai. 9:16, ~30s. Script = out/content/2026-12-17-week-v3.md item 1 (script: week-v3 item 1, owner yes baaki). End card: logo + "Join Course".
 
 ## Instagram Reel caption
 Ramzan se pehle Quran sahi padhna seekhna hai? Roz thoda waqt nikaaliye, apni raftaar se seekhiye. AzanGuru ke saath shuruaat aaj se.
@@ -10,7 +10,7 @@ AI-assisted video
 
 ## YouTube Short
 Title: Ramzan se pehle Quran padhna seekhein | AzanGuru
-Description: Har saal sochte hain "is Ramzan zaroor padhenge". Is baar roz thoda waqt nikaaliye aur sahi tareeqe se seekhna shuru kijiye. Apni raftaar se, AzanGuru ke saath. Join Course.
+Description: Kai baar hum sochte hain "is Ramzan zaroor padhenge". Is baar roz thoda waqt nikaaliye aur sahi tareeqe se seekhna shuru kijiye. Apni raftaar se, AzanGuru ke saath. Join Course.
 AI-assisted video
 Tags/hashtags: #AzanGuru #LearnQuran #QuranOnline #Ramzan #Shorts
 
@@ -25,8 +25,9 @@ Chhota: "Apni raftaar se | AzanGuru"
 Colours: deep green + warm gold, logo corner mein. Name "AzanGuru" Roman mein.
 
 ## Posting note (IST)
-- Post date: 17 Dec 2026 (Thu) task due date hai; owner confirm kare. Week v3 mein Ramzan date TBD hai, to owner ka final yes chahiye.
+- Post date: TBD, owner confirm kare (17 Dec nikal chuka hai).
 - Time: koi data nahi ki kab best chalta hai (own results/analytics export nahi hai), isliye owner apni sahuliyat ke hisaab se IST mein chune. Post ke baad comments khud dekhe.
+- Video file cloud mein unchecked (guardian 18 Dec).
 - Pehle video dekh lein: awaaz saaf, logo + Join Course end card dikhe.
 
 ## Guardian ke liye checks

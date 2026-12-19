@@ -1,7 +1,7 @@
 {
  "state": "waiting",
- "progress": 80,
- "task": "Posting queue rebuilt from week-v3 + Ramzan caption (4 items, all NOT APPROVED)",
- "needs": "Guardian re-check, then owner yes on each item; Ramzan date; analytics export",
- "updated": "2026-12-18"
+ "progress": 90,
+ "task": "Guardian 18 Dec fixes applied to posting queue (4 items, all NOT APPROVED)",
+ "needs": "Guardian re-check, then owner yes on each item; Ramzan post date TBD; owner to watch Item 1 video; clone consent confirm",
+ "updated": "2026-12-19"
 }

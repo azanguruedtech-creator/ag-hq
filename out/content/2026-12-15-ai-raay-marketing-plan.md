@@ -11,14 +11,14 @@ Learner recording bhejta hai, usi waqt saaf feedback milta hai ("recording clear
 ## Audience
 1. Jo learner bina feedback ke akela padhte hain (sabse bada dard: "pata nahi sahi padha ya nahi").
 2. Purane / reactivated learners: naya feature wapas aane ki wajah.
-3. Parents: "bachche ki recording par teacher + turant feedback".
+3. Parents: ghar ke bade/family ke liye (bachchon ko target nahi).
 
 ## Creatives (6, short)
 1. Screen-recording: record -> "Clear recording" card -> teacher reply (15 s, Hinglish voiceover).
-2. "Pehle: 24 ghante wait. Ab: turant pehla feedback, phir teacher" (before/after, sirf timing ka sach bolo, apna asli reply time check karke).
+2. "Pehle: sirf teacher ke reply ka wait. Ab: turant pehla feedback, phir teacher" (before/after, sirf timing ka sach bolo, apna asli reply time check karke).
 3. Rangeen huroof lesson: laal huroof par ishara, "sirf rangeen padhna hai" tip.
-4. Imran sahab ki 10 s personal video: "Main khud sunta hoon" (owner/Imran ki consent chahiye).
-5. Testimonial: asli learner ki likhit permission ke saath.
+4. BLOCKED, Imran sahab ki likhit consent + owner yes tak record/avatar nahi.
+5. HOLD: asli learner ki likhit permission aane tak koi script nahi.
 6. Carousel: 3 screenshots (staff-side card nahi, learner-side).
 Screenshots: `screenshots/ai-raay-20261215/` (naam dhundhle). Learner card preview: `4-learner-app-recording-check-preview.png`.
 
@@ -36,4 +36,4 @@ App Store / Play Store "What's new" mein 3 line; WhatsApp broadcast sirf opted-i
 
 ## Zaroori pehle
 - iOS aur Android dono build live hon.
-- AI check 100 lessons par chal raha hai (done 15 Dec); learner-side card abhi backend switch OFF ke saath, owner ke "ON" ke baad.
+- Learner-side card abhi backend switch OFF ke saath, owner ke "ON" ke baad.

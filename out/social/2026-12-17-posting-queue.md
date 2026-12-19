@@ -5,17 +5,18 @@ Times IST (Asia/Kolkata) suggestion hain: own analytics export nahi hai, isliye 
 
 ## Item 1: Ramzan reel (IG Reel + YT Short + FB)
 STATUS: NOT APPROVED (owner yes baaki, Guardian re-check baaki)
-- Format: 9:16, ~30s, AI clone video. Label on video/caption: "AI-assisted video".
-- Video file: Mac par ~/Downloads/AG-video-17Dec/ramzan_reel.mp4 (cloud se verify nahi hua; owner pehle dekhe: awaaz saaf, end card).
+- [ ] Owner ne video dekha: haan / nahi
+- Format: 9:16, ~30s, AI clone video. Label on video/caption: "AI-assisted video". Clone sirf us vyakti ka jiski likhit/owner consent ho; owner confirm kare kiska chehra/awaaz hai.
+- Video file: Mac par ~/Downloads/AG-video-17Dec/ramzan_reel.mp4 [CLOUD MEIN UNVERIFIED] (owner pehle dekhe: awaaz saaf, "AI-assisted video" label, end card logo + "Join Course").
 - Cover / end card: logo + "Join Course". Cover text: "Ramzan se pehle Quran seekhein" / "Apni raftaar se | AzanGuru". Deep green + warm gold.
-- Suggested time: Sat 19 Dec 2026, 19:00 IST (suggestion only, date owner confirm kare; Ramzan date TBD).
+- Post date: TBD, owner confirm kare (17 Dec nikal chuka hai; 19 Dec bhi suggestion hi hai). Suggested time of day: 19:00 IST. Ramzan date TBD.
 - IG caption:
   Ramzan se pehle Quran sahi padhna seekhna hai? Roz thoda waqt nikaaliye, apni raftaar se seekhiye. AzanGuru ke saath shuruaat aaj se.
   Join Course (profile link / bio mein).
   AI-assisted video
   #AzanGuru #LearnQuran #QuranOnline #Ramzan #QuranHindi #QuranUrdu
 - YT Short title: Ramzan se pehle Quran padhna seekhein | AzanGuru
-  Description: Har saal sochte hain "is Ramzan zaroor padhenge". Is baar roz thoda waqt nikaaliye aur sahi tareeqe se seekhna shuru kijiye. Apni raftaar se, AzanGuru ke saath. Join Course.
+  Description: Kai baar hum sochte hain "is Ramzan zaroor padhenge". Is baar roz thoda waqt nikaaliye aur sahi tareeqe se seekhna shuru kijiye. Apni raftaar se, AzanGuru ke saath. Join Course.
   AI-assisted video
   #AzanGuru #LearnQuran #QuranOnline #Ramzan #Shorts
 - FB caption (post 19:30 IST ya same time):
@@ -29,6 +30,7 @@ STATUS: NOT APPROVED (video bana nahi; script week-v3 slot 2)
 - Cover: "Seekhne ke liye der nahi hoti" + button "Join Course".
 - Suggested time: Mon 21 Dec 2026, 19:00 IST (suggestion).
 - Caption: Seekhne ke liye der nahi hoti. Ghar baithe, apne waqt par shuru karein. Join Course.
+  AI-assisted video (agar video AI voice/avatar se bane; warna hata dein, owner decide kare)
   #AzanGuru #LearnQuran #QuranForAdults #QuranOnline #QuranHindi
 
 ## Item 3: Roz ek lesson, istiqamah (IG Reel + YT Short)
@@ -37,6 +39,7 @@ STATUS: NOT APPROVED (video bana nahi; script week-v3 slot 5)
 - Cover: "Roz thoda seekhein" + "Join Course".
 - Suggested time: Wed 23 Dec 2026, 19:00 IST (suggestion).
 - Caption: Roz thoda seekhein, aadat banayein. AzanGuru ke saath. Join Course.
+  AI-assisted video (agar video AI voice/avatar se bane; warna hata dein, owner decide kare)
   #AzanGuru #Istiqamah #LearnQuran #QuranHindi
 
 ## Item 4: Quran seekhne mein aam rukawatein (IG Carousel + FB, text-only)
@@ -48,10 +51,13 @@ STATUS: NOT APPROVED (slides design baaki; week-v3 slot 6)
 
 ## Hold (queue mein nahi)
 - week-v3 slot 3, 4, 7 (Read Quran / Resume Reading / bookmark / Live Class): FEATURE UNCONFIRMED. Owner screenshot ya app screen confirm kare, tab queue mein aayenge. Guardian ne sirf screen par dikhne wale words bolne ko kaha.
-- Guardian ne slot 3 ya 7 item 2 ke liye suggest kiya tha; unconfirmed hone se maine safe slot 2, 5, 6 rakhe.
+- Slot 3/4/7 unconfirmed hone se queue mein nahi.
+- Slot 7 caption "Teacher ke saath live classes." tab tak hold; Live Class source nahi hai.
+
+Dates 21, 23, 25 Dec sirf suggestion hain; Ramzan date TBD. Har item par owner ka yes chahiye.
 
 ## Owner ko chahiye
-1. Ramzan post date + Item 1 video dekh kar yes/no.
+1. Ramzan post date + Item 1 video dekh kar yes/no; clone kiska chehra/awaaz hai confirm kare.
 2. Analytics export (IG/YT insights) best time ke liye.
 3. Feature screenshots slot 3/4/7 ke liye.
 Connection (docs/CONNECTIONS_SETUP.md) tak owner hand se post karega.

@@ -2,8 +2,8 @@
  "id": "20261216-221814-ramzan-reel-caption-hashtags-posting-not",
  "title": "Ramzan reel: caption + hashtags + posting note",
  "from": "chief-of-staff",
- "to": "content-strategist",
- "status": "open",
+ "to": "guardian",
+ "status": "done",
  "priority": "high",
  "brief": "17 Dec Ramzan AI reel ke liye IG/YouTube/FB caption, hashtags, thumbnail text. Script: tasks 'Ramzan Reel' brief. Guardian se check karao. Draft only; owner post karega.",
  "inputs": [],
@@ -14,7 +14,7 @@
  "needs_owner": null,
  "due": "2026-12-17",
  "created": "2026-12-16T22:18:14+05:30",
- "updated": "2026-12-18T09:20:29+05:30",
+ "updated": "2026-12-19T09:19:49+05:30",
  "history": [
   {
    "at": "2026-12-16T22:18:14+05:30",
@@ -45,6 +45,18 @@
    "by": "guardian",
    "event": "reopen",
    "note": "round 2/2: round 2/2 WARN: post date TBD; note whose face/voice + consent; soften 'Har saal sochte hain'. See out/guardian/2026-12-18.md"
+  },
+  {
+   "at": "2026-12-19T09:19:49+05:30",
+   "by": "chief-of-staff",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-19T09:19:49+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. PASS 19 Dec, out/guardian/2026-12-19.md"
   }
  ],
  "maker": "content-strategist"

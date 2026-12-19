@@ -7,3 +7,4 @@
 - 2026-12-17 LinkedIn: brain/founder.md ke 4 jawab chahiye (kyun shuru kiya, apni maanyata, 5 saal vision, audience). Tab tak drafts out/linkedin/2026-12-17.md mein sirf brand-level hain.
 - 2026-12-14 CRM PROPOSAL (owner decides, out/crm/2026-12-14-checkout-recovery.md): 384 pending orders. Existing push flows already run; decide: live-state check, WhatsApp template, pause legacy checkout_recovery, holdout.
 - 2026-12-18: Naye owner tasks: Ramzan date, AI-raay script 4 consent, FREE7/100 lessons source. Ramzan video Mac par dekhna baaki.
+- 2026-12-19: Brief out/brief/2026-12-19.md. Owner decisions pehle se tasks mein: Ramzan date, video OK, script 4 consent, FREE7 source, screenshots.
