@@ -31,6 +31,17 @@ to `main` of `ag-hq`. The server pulls `main` every 10 minutes and rebuilds http
 - `via: "chat"` means it came from the team chat. The text is complete; his own words are quoted at the end and win over the summary.
 - "Cancel: ..." or "Jawab wapas: ..." tasks: find the task by its `ref` or id, stop it, move it as told, and do nothing else for it.
 
+## Run record (the office runs on two Claude accounts)
+The first account runs every job on time. A second account checks one hour later and does only what was missed, for example
+because the first account reached its limit. So every timed job (office-day, office-shift, content-week, seo-linkedin,
+money-month; NOT founder-requests) does this, with the job name from its prompt:
+- **Very first step:** `python3 tools/run_gate.py start <job>`. `SKIP` = another run has it: reply with that line and stop.
+  `GO` = do the job. `TAKEOVER` = the earlier run died half way: look at what it already committed and only do the rest.
+- **Last step before the final commit:** `python3 tools/run_gate.py finish <job>`. `TAKEN` = the other account took over
+  meanwhile: do not push duplicates of its results.
+The second account adds `--as backup` to both commands and follows `docs/cloud_jobs/backup.md`.
+Founder requests need no record: the claim in `logs/inbox-processed.txt` does the same job.
+
 ## Claim first (two runs can be awake at the same time)
 Before doing any work: append the new inbox ids to `logs/inbox-processed.txt`, create/move the tasks, set the desks that will
 work to `doing` + `python3 tools/task.py desk <desk> working --task "..."`, then commit `HQ cloud: claim <job>` and push.

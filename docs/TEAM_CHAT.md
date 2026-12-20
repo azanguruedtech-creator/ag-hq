@@ -15,6 +15,7 @@ data_push.sh → ag-hq-data push → GitHub trigger starts "Founder requests" in
 AI down or 200 calls/day reached: the message becomes a task for the Chief; buttons and "status" still work.
 
 Office hours: office day 09:15, shifts 11:15 / 14:15 / 17:15 / 19:15 (`.claude/commands/hq-shift.md`), backup request runs 13:15, 21:15.
+Second Claude account: checks at 10:15, 12:15, 15:15, 18:15, 20:15 and does only missed work (docs/cloud_jobs/backup.md).
 
 - Off: `sudo rm /etc/ag-hq/chat.enabled; sudo systemctl stop ag-hq-chat`. Shifts off: pause them at claude.ai/code/routines.
 - Logs: `journalctl -u ag-hq-chat`. Data: /var/lib/ag-hq/chat (feed.jsonl, state.json).
