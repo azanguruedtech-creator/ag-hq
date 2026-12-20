@@ -1,0 +1,24 @@
+{
+ "id": "20261221-022819-mac-social-publisher-ka-claude-connectio",
+ "title": "MAC: Social Publisher ka Claude connection setup",
+ "from": "owner",
+ "to": "chief-of-staff",
+ "status": "open",
+ "priority": "normal",
+ "brief": "Founder ne Claude (Mac) ke saath Social Publisher ka connection setup karne ko kaha hai. Approval rule: founder group ya direct chat mein saaf 'post kar do' bolega tabhi publish hoga; uske bina koi post publish nahi. Kya karna hai: Mac par connection setup, phir bataana ki connection kis had tak kaam karta hai aur posting ke liye founder ko kya karna hoga. Finished = connection chal raha hai aur founder ko short Hinglish jawab mil gaya. Cloud run is par kaam nahi karta.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": "20261221-022711-4e1c4ab9",
+ "created": "2026-12-21T02:28:19+05:30",
+ "updated": "2026-12-21T02:28:19+05:30",
+ "history": [
+  {
+   "at": "2026-12-21T02:28:19+05:30",
+   "by": "owner",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}
