@@ -4,3 +4,4 @@ out/**/*.mp4
 !out/video/*/preview.mp4
 !out/video/*/v[0-9]*.mp4
 !out/video/*/src/*.mp4
+__pycache__/

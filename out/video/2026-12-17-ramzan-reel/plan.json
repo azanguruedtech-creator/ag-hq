@@ -1,0 +1,375 @@
+{
+ "title": "Ramzan reel v4 (engine copy of the approved v4)",
+ "video": "src/face.mp4",
+ "audio": "src/speech.wav",
+ "pieces": [
+  {
+   "from": 0.0,
+   "to": 3.62,
+   "say": "Ramzan se pehle Quran sahi padhna seekhna hai?"
+  },
+  {
+   "from": 5.93,
+   "to": 7.4,
+   "say": "Abhi shuru kijiye"
+  },
+  {
+   "from": 11.19,
+   "to": 14.34,
+   "say": "Har saal sochte hain: is Ramzan zaroor padhenge"
+  },
+  {
+   "from": 14.49,
+   "to": 16.33,
+   "say": "...aur Ramzan aa jaata hai"
+  },
+  {
+   "from": 18.47,
+   "to": 20.5,
+   "say": "Is baar aisa mat hone dijiye"
+  },
+  {
+   "from": 23.23,
+   "to": 25.04,
+   "say": "Roz thoda waqt nikaaliye"
+  },
+  {
+   "from": 25.34,
+   "to": 27.25,
+   "say": "Pehle sahi tareeke se padhna seekhiye"
+  },
+  {
+   "from": 27.4,
+   "to": 28.3,
+   "say": "phir aage badhiye"
+  },
+  {
+   "from": 31.53,
+   "to": 35.7,
+   "say": "AzanGuru mein aap apni raftaar se seekh sakte hain"
+  },
+  {
+   "from": 37.14,
+   "to": 39.44,
+   "say": "Shuruaat aaj hi kijiye"
+  }
+ ],
+ "gap": 0.1,
+ "face": {
+  "x": 510,
+  "y": 660,
+  "top": 450,
+  "bottom": 870
+ },
+ "label": "AI-assisted video",
+ "scenes": [
+  {
+   "at": [
+    0,
+    0
+   ],
+   "type": "face",
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "lines": [
+    {
+     "text": "RAMZAN SE PEHLE",
+     "size": 96,
+     "zone": "top"
+    }
+   ]
+  },
+  {
+   "at": [
+    0,
+    1.25
+   ],
+   "type": "broll",
+   "clip": "09_finger_tracing_quran_lines",
+   "clip_from": 1.0,
+   "lines": [
+    {
+     "text": "RAMZAN SE PEHLE",
+     "size": 96,
+     "zone": "top"
+    },
+    {
+     "text": "*QURAN* *SAHI*",
+     "size": 140,
+     "zone": "top"
+    },
+    {
+     "text": "*PADHNA*",
+     "size": 140,
+     "zone": "top"
+    },
+    {
+     "text": "SEEKHNA HAI?",
+     "size": 124,
+     "zone": "top"
+    }
+   ]
+  },
+  {
+   "at": [
+    1,
+    0
+   ],
+   "type": "face",
+   "zoom": [
+    1.13,
+    1.16
+   ],
+   "lines": [
+    {
+     "text": "*ABHI* *SHURU*",
+     "size": 138,
+     "zone": "bottom"
+    },
+    {
+     "text": "kijiye",
+     "size": 110,
+     "zone": "bottom"
+    }
+   ]
+  },
+  {
+   "at": [
+    2,
+    0
+   ],
+   "type": "night",
+   "window": true,
+   "lines": [
+    {
+     "text": "Har saal sochte hain:",
+     "size": 82,
+     "zone": "bottom"
+    },
+    {
+     "text": "is Ramzan *ZAROOR*",
+     "size": 100,
+     "zone": "bottom"
+    },
+    {
+     "text": "padhenge",
+     "size": 92,
+     "zone": "bottom"
+    }
+   ]
+  },
+  {
+   "at": [
+    3,
+    0
+   ],
+   "type": "night",
+   "calendar": true,
+   "lines": [
+    {
+     "text": "...aur Ramzan",
+     "size": 104,
+     "zone": "bottom"
+    },
+    {
+     "text": "*AA* *JAATA* *HAI*",
+     "size": 132,
+     "zone": "bottom"
+    }
+   ]
+  },
+  {
+   "at": [
+    4,
+    0
+   ],
+   "type": "face",
+   "zoom": [
+    1.12,
+    1.16
+   ],
+   "lines": [
+    {
+     "text": "Is baar",
+     "size": 100,
+     "zone": "bottom"
+    },
+    {
+     "text": "!AISA! !MAT!",
+     "size": 150,
+     "zone": "bottom"
+    },
+    {
+     "text": "hone dijiye",
+     "size": 100,
+     "zone": "bottom"
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    0
+   ],
+   "type": "broll",
+   "clip": "10_hands_turning_quran_pages",
+   "clip_from": 0.6,
+   "zoom": [
+    1.02,
+    1.12
+   ],
+   "lines": [
+    {
+     "text": "Roz",
+     "size": 104,
+     "zone": "bottom"
+    },
+    {
+     "text": "*THODA* *WAQT*",
+     "size": 132,
+     "zone": "bottom"
+    },
+    {
+     "text": "nikaaliye",
+     "size": 104,
+     "zone": "bottom"
+    }
+   ]
+  },
+  {
+   "at": [
+    6,
+    0
+   ],
+   "type": "app",
+   "bg": "arch",
+   "screen": "lessons",
+   "badge": 1,
+   "lines": [
+    {
+     "text": "Pehle *SAHI*",
+     "size": 92,
+     "zone": "top"
+    },
+    {
+     "text": "*TAREEKE* *SE*",
+     "size": 92,
+     "zone": "top"
+    },
+    {
+     "text": "padhna seekhiye",
+     "size": 92,
+     "zone": "top"
+    }
+   ]
+  },
+  {
+   "at": [
+    7,
+    0
+   ],
+   "type": "app",
+   "bg": "arch",
+   "screen": "lessons",
+   "badge": 2,
+   "arrow": true,
+   "enter": false,
+   "lines": [
+    {
+     "text": "phir *AAGE*",
+     "size": 104,
+     "zone": "top"
+    },
+    {
+     "text": "*BADHIYE*",
+     "size": 104,
+     "zone": "top"
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    0
+   ],
+   "type": "face",
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "logo_top": true,
+   "lines": [
+    {
+     "text": "*AzanGuru*",
+     "size": 138,
+     "zone": "bottom"
+    },
+    {
+     "text": "mein aap",
+     "size": 104,
+     "zone": "bottom"
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    1.42
+   ],
+   "type": "app",
+   "bg": "green",
+   "screen": "lesson_playing",
+   "lines": [
+    {
+     "text": "apni *RAFTAAR* *SE*",
+     "size": 100,
+     "zone": "top"
+    },
+    {
+     "text": "seekh sakte hain",
+     "size": 96,
+     "zone": "top"
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    0
+   ],
+   "type": "face",
+   "zoom": [
+    1.12,
+    1.17
+   ],
+   "lines": [
+    {
+     "text": "Shuruaat",
+     "size": 108,
+     "zone": "bottom"
+    },
+    {
+     "text": "*AAJ* *HI*",
+     "size": 190,
+     "zone": "bottom"
+    },
+    {
+     "text": "kijiye",
+     "size": 100,
+     "zone": "bottom"
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "seconds": 3.3,
+   "title": "Ramzan se pehle",
+   "big": "QURAN SEEKHEIN",
+   "cta": "Join Course",
+   "site": "azanguru.com"
+  }
+ ],
+ "out": "v4e.mp4"
+}
