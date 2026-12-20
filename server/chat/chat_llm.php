@@ -1,7 +1,7 @@
 <?php
 /**
  * AG HQ chat: one AI call, run by chat_worker.py as `agprod` via `wp eval-file` so the API key never leaves WordPress.
- * stdin: {op:"chat", instructions, input, schema, max} or {op:"transcribe", audio(base64), ext}
+ * stdin: {op:"chat", instructions, input, schema, max, images?[jpeg data URLs, max 6]} or {op:"transcribe", audio(base64), ext}
  * stdout: {ok, text, in, out} or {ok:false, error}. Never prints the key. Sends business totals only, no learner data.
  */
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) exit;
@@ -29,7 +29,10 @@ $r = wp_remote_post( 'https://api.openai.com/v1/responses', array(
 	'timeout' => 75,
 	'headers' => array( 'Authorization' => 'Bearer ' . $key, 'Content-Type' => 'application/json' ),
 	'body'    => wp_json_encode( array(
-		'model' => 'gpt-6-luna', 'instructions' => (string) $q['instructions'], 'input' => (string) $q['input'],
+		'model' => 'gpt-6-luna', 'instructions' => (string) $q['instructions'],
+		'input' => empty( $q['images'] ) ? (string) $q['input'] : array( array( 'role' => 'user', 'content' => array_merge(
+			array( array( 'type' => 'input_text', 'text' => (string) $q['input'] ) ),
+			array_map( static fn( $u ) => array( 'type' => 'input_image', 'image_url' => (string) $u, 'detail' => 'auto' ), array_slice( array_filter( (array) $q['images'], static fn( $u ) => is_string( $u ) && 0 === strpos( $u, 'data:image/jpeg;base64,' ) ), 0, 6 ) ) ) ) ),
 		'max_output_tokens' => (int) ( $q['max'] ?? 1800 ), 'store' => false,
 		'text' => array( 'format' => array( 'type' => 'json_schema', 'name' => 'hq_reply', 'strict' => true, 'schema' => $q['schema'] ) ),
 	), JSON_UNESCAPED_UNICODE ),

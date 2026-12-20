@@ -14,6 +14,14 @@ const DESKS = ['chief-of-staff','data-analyst','trend-scout','content-strategist
 const BTNS  = ['', 'approve', 'change', 'reject', 'later', 'notneeded', 'confirm', 'cancel', 'undo', 'bring'];
 const AUDIO = ['webm' => ['audio/webm','video/webm','application/octet-stream'], 'ogg' => ['audio/ogg','video/ogg'], 'm4a' => ['audio/mp4','audio/x-m4a','video/mp4'], 'mp3' => ['audio/mpeg']];
 const MAX_AUDIO = 15728640; // 15 MB
+// Attachments (paste, drag, +): extension => [kind, max bytes, allowed detected MIME prefixes]
+const FILES = ['jpg' => ['image', 26214400, ['image/jpeg']], 'jpeg' => ['image', 26214400, ['image/jpeg']], 'png' => ['image', 26214400, ['image/png']],
+               'webp' => ['image', 26214400, ['image/webp']], 'gif' => ['image', 26214400, ['image/gif']], 'heic' => ['image', 26214400, ['image/heic', 'image/heif']],
+               'mp4' => ['video', 1073741824, ['video/mp4', 'video/quicktime', 'application/octet-stream']], 'mov' => ['video', 1073741824, ['video/quicktime', 'video/mp4']],
+               'm4v' => ['video', 1073741824, ['video/x-m4v', 'video/mp4']], 'webm' => ['video', 1073741824, ['video/webm', 'audio/webm']],
+               'mp3' => ['audio', 104857600, ['audio/mpeg']], 'm4a' => ['audio', 104857600, ['audio/mp4', 'audio/x-m4a', 'video/mp4']], 'wav' => ['audio', 104857600, ['audio/x-wav', 'audio/wav']],
+               'ogg' => ['audio', 104857600, ['audio/ogg', 'video/ogg']], 'opus' => ['audio', 104857600, ['audio/ogg', 'audio/opus']], 'aac' => ['audio', 104857600, ['audio/aac', 'audio/x-hx-aac-adts']],
+               'pdf' => ['file', 52428800, ['application/pdf']]];
 
 function out(int $code, array $body): void { http_response_code($code); echo json_encode($body, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE); exit; }
 
@@ -69,12 +77,32 @@ if (!empty($_FILES['audio']['name'])) {
 	$audio = "$cid.$ext";
 	if (!move_uploaded_file($f['tmp_name'], CHAT . "/in/$audio")) out(500, ['ok' => false, 'error' => 'Could not save voice note']);
 }
+$files = [];
+if (!empty($_FILES['files']['name']) && is_array($_FILES['files']['name'])) {
+	$F = $_FILES['files']; $n = count($F['name']);
+	if ($n > 6) out(413, ['ok' => false, 'error' => 'Ek baar mein 6 files tak']);
+	for ($k = 0; $k < $n; $k++) {
+		if ($F['error'][$k] === UPLOAD_ERR_INI_SIZE || $F['error'][$k] === UPLOAD_ERR_FORM_SIZE) out(413, ['ok' => false, 'error' => 'File bahut badi hai (max 1 GB)']);
+		if ($F['error'][$k] !== UPLOAD_ERR_OK || $F['size'][$k] <= 0) out(400, ['ok' => false, 'error' => 'File nahi pahunchi. Dobara bhejein.']);
+		$ext = strtolower(pathinfo((string)$F['name'][$k], PATHINFO_EXTENSION));
+		if (!isset(FILES[$ext])) out(415, ['ok' => false, 'error' => "Yeh file type ($ext) nahi chalta"]);
+		[$kind, $max, $mimes] = FILES[$ext];
+		if ($F['size'][$k] > $max) out(413, ['ok' => false, 'error' => 'File bahut badi hai: ' . mb_substr((string)$F['name'][$k], 0, 60)]);
+		$mime = (string)(new finfo(FILEINFO_MIME_TYPE))->file($F['tmp_name'][$k]); $ok = false;
+		foreach ($mimes as $m) if (strpos($mime, $m) === 0) $ok = true;
+		if (!$ok) out(415, ['ok' => false, 'error' => "File andar se .$ext jaisi nahi hai"]);
+		$name = "$cid-$k.$ext";
+		if (!move_uploaded_file($F['tmp_name'][$k], CHAT . "/in/$name")) out(500, ['ok' => false, 'error' => 'Could not save file']);
+		$orig = preg_replace('/[^\p{L}\p{N} ._()-]/u', '', (string)$F['name'][$k]) ?? '';
+		$files[] = ['name' => $name, 'orig' => mb_substr($orig, 0, 100), 'kind' => $kind, 'mime' => $mime, 'bytes' => (int)$F['size'][$k]];
+	}
+}
 $draft = ($_POST['draft'] ?? '') === '1';
 if ($draft && $audio === '') out(400, ['ok' => false, 'error' => 'No audio']);
-if ($text === '' && $btn === '' && $audio === '') out(400, ['ok' => false, 'error' => 'Kuch likhein']);
+if ($text === '' && $btn === '' && $audio === '' && !$files) out(400, ['ok' => false, 'error' => 'Kuch likhein']);
 
 $now = new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata'));
-$rec = ['cid' => $cid, 'at' => $now->format(DATE_ATOM), 'to' => $to, 'room' => $room, 'btn' => $btn, 'ref' => $ref, 'text' => $text, 'audio' => $audio, 'draft' => $draft];
+$rec = ['cid' => $cid, 'at' => $now->format(DATE_ATOM), 'to' => $to, 'room' => $room, 'btn' => $btn, 'ref' => $ref, 'text' => $text, 'audio' => $audio, 'files' => $files, 'draft' => $draft];
 $name = CHAT . '/in/' . $now->format('Ymd-His-v') . "-$cid.json";
 if (file_put_contents("$name.tmp", json_encode($rec, JSON_UNESCAPED_UNICODE)) === false || !rename("$name.tmp", $name)) out(500, ['ok' => false, 'error' => 'Could not save']);
 out(200, ['ok' => true]);

@@ -30,6 +30,7 @@
  <form id="composer" autocomplete="off">
   <div id="tagbox" role="listbox" aria-label="Tag someone" hidden></div>
   <div id="ctx" hidden></div>
+  <div id="atts" hidden></div>
   <div id="recbar" hidden>
   <button type="button" id="rcancel" class="ic" aria-label="Delete recording"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></button>
   <span class="rl"><i id="rdot"></i><b id="rtime">0:00</b><span id="rstate">Recording</span></span>
@@ -37,12 +38,12 @@
   <button type="button" id="rdone" class="ic go" aria-label="Stop and write it as text"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
  </div>
  <div class="row">
-   <button type="button" id="attach" class="ic" aria-label="Attach a file"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+   <button type="button" id="attach" class="ic" aria-label="Attach photos, videos or files"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
    <textarea id="text" rows="1" maxlength="6000" aria-label="Message"></textarea>
    <button type="button" id="mic" class="ic" aria-label="Record a voice message"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
    <button type="submit" id="send" class="ic go" aria-label="Send" hidden><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button>
   </div>
-  <input type="file" id="file" hidden>
+  <input type="file" id="file" hidden multiple>
  </form>
 </section>
 <dialog id="dlg"></dialog>

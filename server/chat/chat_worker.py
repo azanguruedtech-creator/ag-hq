@@ -10,7 +10,7 @@ Decisions and tasks are written to the same inbox the cloud office already reads
 sends them to GitHub, which wakes the cloud team.
 Off switch: rm /etc/ag-hq/chat.enabled && systemctl stop ag-hq-chat
 """
-import base64, contextlib, glob, grp, json, os, pwd, re, secrets, subprocess, sys, threading, time, traceback
+import base64, contextlib, glob, grp, json, os, pwd, re, secrets, shutil, subprocess, sys, threading, time, traceback
 from datetime import datetime, timedelta, timezone
 
 BASE = os.environ.get("AGHQ_BASE", "/var/lib/ag-hq")
@@ -20,6 +20,9 @@ LIVE = os.environ.get("AGHQ_LIVE", "/var/www/ag_hq/htdocs/data")
 LIB = "/usr/local/lib/ag-hq"
 TEST = bool(os.environ.get("AGHQ_TEST"))
 CHAT, INBOX = BASE + "/chat", BASE + "/inbox"
+UP = os.environ.get("AGHQ_UP", "/var/www/ag_hq/htdocs/data/up")   # the founder's attachments; served at /data/up/ behind the HQ login
+KINDS = {"jpg": "image", "jpeg": "image", "png": "image", "webp": "image", "gif": "image", "heic": "image", "mp4": "video", "mov": "video", "m4v": "video", "webm": "video",
+         "mp3": "audio", "m4a": "audio", "wav": "audio", "ogg": "audio", "opus": "audio", "aac": "audio", "pdf": "file"}
 IST = timezone(timedelta(hours=5, minutes=30))
 CHIEF = "chief-of-staff"
 NAMES = {"chief-of-staff": "Chief of Staff", "data-analyst": "Data Analyst", "trend-scout": "Trend Scout",
@@ -47,6 +50,7 @@ def iso(): return now().isoformat(timespec="seconds")
 def log(*a): print(iso(), *a, file=sys.stderr, flush=True)
 def norm(s): return re.sub(r"\s+", " ", re.sub(r"[.!,।?…]+", " ", s.lower())).strip()
 def cut(s, n): s = str(s or ""); return s if len(s) <= n else s[:n - 1].rstrip() + "…"
+def human(n): return "%.1f MB" % (n / 1048576) if n >= 1048576 else "%d KB" % max(1, n // 1024)
 
 
 def read_json(p, default=None):
@@ -86,6 +90,7 @@ def in_room(i, room):
 
 class Chat:
     room = ""  # desk whose private chat is being answered right now; "" = group
+    images = []  # pictures from the founder's current message, shown to the AI
 
     def __init__(self):
         self.st = read_json(CHAT + "/state.json") or {}
@@ -316,6 +321,10 @@ class Chat:
                 self.add(CHIEF, text="Is voice note mein awaaz nahi aayi. Mic check karke dobara bolein, ya likh kar bhej dein." if r.get("error") == "silent"
                          else "Voice note abhi samajh nahi paaya. Dobara bhejein, ya likh kar bhej dein."); return
             text, voice = r["text"].strip(), True
+        self.images, att, note = [], [], ""
+        if m.get("files"):
+            self.set_typing(self.room or CHIEF)
+            att, note = self.take_files(m)
         active = self.st["active"] or {}
         card = next((i for i in reversed(self.items) if i["id"] == ref), None) if ref else None
         tid = (card or {}).get("task_id") or ""
@@ -344,7 +353,9 @@ class Chat:
             if ok: self.ask_next({"approve": "Haan likh liya.", "change": "Badlav likh liya.", "reject": "Theek hai, nahi."}.get(btn, "Theek hai, hata diya."))
             return
 
-        self.add("owner", text=text, cid=m["cid"], tags=tags, voice=voice or None, re=cut(card["text"], 90) if card else None)
+        self.add("owner", text=text, cid=m["cid"], tags=tags, voice=voice or None, re=cut(card["text"], 90) if card else None,
+                 files=[{k: a[k] for k in ("url", "kind", "name", "bytes")} for a in att] or None)
+        if att: return self.think((text + "\n\n" if text else "(Founder sent only files, no text.)\n\n") + note, to or CHIEF, "", tags)
         n = norm(text)
         visible = [i for i in self.items if in_room(i, self.room) and i["from"] != "owner"]
         cur = tid if tid and not self.patched(ref, "answered") else (active.get("task_id") if visible and visible[-1]["id"] == active.get("msg") and (self.room or not tags or tags == [CHIEF]) else "")
@@ -425,6 +436,61 @@ class Chat:
              "meta_ads": {"as_of": a.get("generated_at"), "note": a.get("note"), "last8days": sorted(ad, key=lambda r: r["day"])[-8:], "campaigns": [c for c in a.get("campaigns", []) if c.get("status") == "ACTIVE" or c.get("spend_30d")][:10]}}
         return cut(json.dumps(o, ensure_ascii=False), 7000)
 
+    def take_files(self, m):
+        """move the founder's attachments to UP (served behind the login), look at each one, and describe them for the AI"""
+        os.makedirs(UP, 0o750, exist_ok=True)
+        if os.geteuid() == 0: os.chown(UP, 0, grp.getgrnam("www-data").gr_gid)
+        att, notes = [], []
+        for k, f in enumerate((m.get("files") or [])[:6]):
+            src = CHAT + "/in/" + os.path.basename(str(f.get("name", "")))
+            ext = src.rsplit(".", 1)[-1].lower()
+            if ext not in KINDS: continue
+            name = "%s-%s.%s" % (now().strftime("%Y%m%d-%H%M"), secrets.token_hex(8), ext); dst = UP + "/" + name
+            try:
+                with as_web(): fd = os.open(src, os.O_RDONLY | os.O_NOFOLLOW)
+                with os.fdopen(fd, "rb") as a, open(dst, "wb") as b: shutil.copyfileobj(a, b, 1 << 20)
+                with as_web(): os.unlink(src)
+            except OSError as e: log("file", src, e); continue
+            os.chmod(dst, 0o640)
+            if os.geteuid() == 0: os.chown(dst, 0, grp.getgrnam("www-data").gr_gid)
+            a = {"url": "data/up/" + name, "kind": KINDS[ext], "name": cut(str(f.get("orig") or name), 80), "bytes": os.path.getsize(dst), "path": dst}
+            att.append(a); notes.append(self.look(a))
+        if not att: return [], ""
+        rows = ["%d. %s \"%s\" (%s): %s. On the HQ server: %s%s" % (i + 1, a["kind"], a["name"], human(a["bytes"]), n, a["path"],
+                ("; the cloud office gets a copy at ag-hq-data/media/%s within the hour" % os.path.basename(a["path"]) if a["bytes"] <= 95 * 1048576 else "; too big for the cloud copy, so editing it is Mac work") if a["kind"] in ("video", "audio") else "")
+                for i, (a, n) in enumerate(zip(att, notes))]
+        return att, ("THE FOUNDER ATTACHED %d FILE(S) TO THIS MESSAGE:\n" % len(att) + "\n".join(rows)
+                     + ("\nThe pictures are shown to you with this message: read them (text, numbers, screens, faces, scenes) and act on what they show." if self.images else "")
+                     + "\nWhen you give work about these files, put their paths in the brief.")
+
+    def look(self, a):
+        """what the AI gets to know about one attachment: the picture itself, frames of a video, the words in a video or audio"""
+        p, kind, ff = a["path"], a["kind"], ["ffmpeg", "-v", "error", "-nostdin"]
+        jpg = lambda args: subprocess.run(ff + args + ["-frames:v", "1", "-q:v", "4", "-f", "image2pipe", "-vcodec", "mjpeg", "-"], capture_output=True, timeout=90).stdout
+        try:
+            if kind == "image":
+                if len(self.images) >= 6: return "not shown (too many pictures)"
+                out = jpg(["-i", p, "-vf", "scale='min(1568,iw)':-2"])
+                if not out: return "could not open this picture"
+                self.images.append("data:image/jpeg;base64," + base64.b64encode(out).decode()); return "picture %d shown to you" % len(self.images)
+            if kind == "file": return "a document (not read here)"
+            dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True, timeout=60).stdout.strip() or 0)
+            bits = ["%d seconds long" % dur]
+            if kind == "video":
+                n0 = len(self.images)
+                for q in (.12, .5, .88):
+                    if len(self.images) >= 6: break
+                    out = jpg(["-ss", "%.2f" % (dur * q), "-i", p, "-vf", "scale=-2:'min(1024,ih)'"])
+                    if out: self.images.append("data:image/jpeg;base64," + base64.b64encode(out).decode())
+                if len(self.images) > n0: bits.append("frames from start, middle and end shown to you as pictures %d-%d" % (n0 + 1, len(self.images)))
+            snd = subprocess.run(ff + ["-i", p, "-t", "900", "-vn", "-ac", "1", "-ar", "16000", "-c:a", "libmp3lame", "-b:a", "32k", "-f", "mp3", "-"], capture_output=True, timeout=300).stdout
+            if snd:
+                r = self.llm({"op": "transcribe", "ext": "mp3", "audio": base64.b64encode(snd).decode()})
+                bits.append('what is said in it: "%s"' % cut(r["text"].strip(), 2500) if r.get("ok") else "no speech in it" if r.get("error") == "silent" else "speech could not be written down")
+            return ", ".join(bits)
+        except Exception as e:
+            log("look", p, type(e).__name__); return "could not open it (%s)" % type(e).__name__
+
     def think(self, text, who, cur, tags=(), depth=0, asker="", heard=""):
         """depth 0: answer the founder (may ask colleagues); 1: answer a colleague's question; 2: final answer after hearing colleagues."""
         self.set_typing(who)
@@ -474,7 +540,9 @@ RULES: never use the word lifetime; call to action is "Join Course"; no Quran re
                       "decisions": {"type": "array", "items": obj({"task_id": S, "choice": {"type": "string", "enum": ["approve", "change", "reject", ""]}, "text": S})}})
         d, idx = None, set(self.files_index())
         for round_ in range(3):
-            r = self.llm({"op": "chat", "instructions": instructions, "input": ctx, "schema": schema, "max": 3500 + 250 * len(tags)})
+            q = {"op": "chat", "instructions": instructions, "input": ctx, "schema": schema, "max": 3500 + 250 * len(tags)}
+            if self.images: q["images"] = self.images
+            r = self.llm(q)
             d = None
             if r.get("ok"):
                 with contextlib.suppress(Exception): d = json.loads(r["text"])
@@ -646,8 +714,10 @@ RULES: never use the word lifetime; call to action is "Join Course"; no Quran re
             finally:
                 self.room = ""
                 self.set_typing("")
-                if m.get("audio"):
-                    with as_web(), contextlib.suppress(FileNotFoundError): os.unlink(CHAT + "/in/" + os.path.basename(m["audio"]))
+                self.images = []
+                for x in [m.get("audio")] + [f.get("name") for f in (m.get("files") or []) if isinstance(f, dict)]:
+                    if x:
+                        with as_web(), contextlib.suppress(FileNotFoundError): os.unlink(CHAT + "/in/" + os.path.basename(str(x)))
         with lock: self.scan_inbox()
         with lock: self.scan_repo()
 
