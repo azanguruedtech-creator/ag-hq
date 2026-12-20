@@ -2,17 +2,19 @@
  "id": "20261221-022637-ramzan-reel-v3-edit-ko-smooth-aur-polish",
  "title": "Ramzan reel v3: edit ko smooth aur polished karein",
  "from": "owner",
- "to": "video-studio",
- "status": "doing",
+ "to": "guardian",
+ "status": "done",
  "priority": "normal",
  "brief": "Maujooda Ramzan reel v2 ka agla version banayein. Founder ke feedback ke mutabiq cuts natural aur smooth karein; cuts ke beech munasib transitions aur tasteful effects/voice effects dein; full-screen dekhne par dramatic, polished feel ke liye strong text graphics add karein (abhi text graphics missing hain). “Ramadan” ki Urdu pronunciation, khaas taur par ض (zwaad), sudharne ki koshish karein. Sirf maujooda audio se mumkin ho toh fix karein; nayi AI voice/face line generate na karein—agar pronunciation audio se theek nahi ho sakti, bata dein. Side par exact label “Powered by AzanGuru AI” add karein. Final kaam: review ke liye naya video version yahin dena; post na karein.\n\nFounder ke apne shabd (chat): \"देखो, इस रेटिंग के अंदर ना काफी सारी कमियां हैं। तो मैं थोड़ा सा आपको बताऊंगा, एक तो cuts जो है ना वो नैचुरल नहीं है। वहाँ पे effects आना चाहिए, transitions आना चाहिए, voice effect आना चाहिए, ठीक है? और इसी तरीके से जो Ramadan word है, basically Ramadan word जो है उसकी pronunciation ठीक नहीं अदा की गई है। जो Ramadan उर्दू word है, उसके ज़्वाद को सही से नहीं अदा किया जा रहा है। तो इस तरह की काफी सारी चीजें हैं जिनको आप improve कर सकते हैं। But ठीक है, चूंकि आप AI है और AI की चीजों को वहाँ पे हम side में लिख सकते हैं कि it's AI generated video, ठीक है ना, वो भी हम लिख सकते हैं. But the thing is real है ना, मतलब इस तरीके से कह सकते हैं कि it's video powered by AI, बस उतना लिख सकते हैं, powered by AI या powered by Azan Guru AI, ठीक है ना? तो इस तरीके से आप इसको देंगे, which is more good होगा. Azan Guru AI आप लिख सकते हैं side में powered by. And edit को बहुत, I mean, smooth करना पड़ेगा, थोड़ा और बेहतर करना पड़ेगा, quality को सुधारना पड़ेगा, enhance करना पड़ेगा। तो वो चीजें आप लेके आइए, transitions लेके आइए, voice text, sorry text जो है, I mean जो text graphics है, वो बिल्कुल missing है, graphics है ना। एकदम मतलब एक तरीके से जो उसको देखते हैं full screen पे, dramatic way में, एक अच्छे तरीके से जो चीजें होती हैं, वो अभी इसमें missing है, वो feel missing है basically.\"",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/video/2026-12-17-ramzan-reel/v3.mp4"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": "20261221-022520-6a18e4d4",
  "created": "2026-12-21T02:26:37+05:30",
- "updated": "2026-12-21T02:26:40+05:30",
+ "updated": "2026-12-21T02:28:33+05:30",
  "history": [
   {
    "at": "2026-12-21T02:26:37+05:30",
@@ -25,6 +27,19 @@
    "by": "video-studio",
    "event": "move",
    "note": "open -> doing. "
+  },
+  {
+   "at": "2026-12-21T02:28:16+05:30",
+   "by": "video-studio",
+   "event": "move",
+   "note": "doing -> review. "
+  },
+  {
+   "at": "2026-12-21T02:28:33+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
   }
- ]
+ ],
+ "maker": "video-studio"
 }

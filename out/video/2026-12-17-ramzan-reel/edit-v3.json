@@ -1,0 +1,79 @@
+{
+ "title": "Ramzan reel (AI clone of the founder)",
+ "video": "src/face.mp4",
+ "audio": "src/speech.wav",
+ "pieces": [
+  {
+   "from": 0.0,
+   "to": 3.62,
+   "caption": "Ramzan se pehle *Quran sahi padhna* seekhna hai?"
+  },
+  {
+   "from": 5.93,
+   "to": 7.4,
+   "caption": "*Abhi shuru* kijiye"
+  },
+  {
+   "from": 11.19,
+   "to": 14.34,
+   "caption": "Har saal sochte hain: is Ramzan *zaroor* padhenge"
+  },
+  {
+   "from": 14.49,
+   "to": 16.33,
+   "caption": "...aur Ramzan aa jaata hai"
+  },
+  {
+   "from": 18.47,
+   "to": 20.5,
+   "caption": "Is baar *aisa mat* hone dijiye"
+  },
+  {
+   "from": 23.23,
+   "to": 25.04,
+   "caption": "Roz *thoda waqt* nikaaliye"
+  },
+  {
+   "from": 25.34,
+   "to": 27.25,
+   "caption": "Pehle *sahi padhna* seekhiye"
+  },
+  {
+   "from": 27.4,
+   "to": 28.3,
+   "caption": "phir aage badhiye"
+  },
+  {
+   "from": 31.53,
+   "to": 35.7,
+   "caption": "*AzanGuru* mein apni raftaar se seekh sakte hain"
+  },
+  {
+   "from": 37.14,
+   "to": 39.44,
+   "caption": "Shuruaat *aaj hi* kijiye"
+  }
+ ],
+ "gap": 0.1,
+ "zoom": "alternate",
+ "hook": {
+  "text": "Ramzan se pehle Quran seekhein?",
+  "seconds": 2.8
+ },
+ "label": "Powered by AzanGuru AI",
+ "logo": "src/logo.png",
+ "end": {
+  "title": "Shuruaat aaj hi karein",
+  "cta": "Join Course",
+  "site": "azanguru.com",
+  "seconds": 3
+ },
+ "sfx": true,
+ "voice": {
+  "denoise": true,
+  "bass": 3,
+  "loudness": -14
+ },
+ "out": "v3.mp4",
+ "notes": "v3: label 'Powered by AzanGuru AI', hook bold gold, gap 0.10, zoom+whoosh kept on every cut, strong word captions. Zwaad pronunciation cannot be fixed from existing audio."
+}

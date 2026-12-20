@@ -1,8 +1,8 @@
 {
-  "state": "done",
-  "progress": 100,
+  "state": "idle",
+  "progress": 0,
   "task": "Review LinkedIn sources",
   "needs": "",
   "updated": "2026-12-21",
-  "since": "2026-12-21T02:01:40+05:30"
+  "since": "2026-12-21T02:29:27+05:30"
 }
