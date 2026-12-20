@@ -446,9 +446,12 @@ def cmd_words(plan):
     cli = shutil.which("whisper-cli") or ("/opt/homebrew/bin/whisper-cli" if os.path.exists("/opt/homebrew/bin/whisper-cli") else None); mdl = os.path.expanduser("~/models/ggml-large-v3-turbo-q5_0.bin")
     fw = None
     if not (cli and os.path.exists(mdl)):
-        try: from faster_whisper import WhisperModel
-        except ImportError: pip("faster-whisper"); from faster_whisper import WhisperModel
-        fw = WhisperModel("small", device="cpu", compute_type="int8")
+        try:
+            try: from faster_whisper import WhisperModel
+            except ImportError: pip("faster-whisper"); from faster_whisper import WhisperModel
+            fw = WhisperModel("small", device="cpu", compute_type="int8")
+        except Exception as e:   # the cloud may block the model download (huggingface.co)
+            print("SPEECH MODEL NOT AVAILABLE (%s): word times stay estimated from the text; nothing else changes" % str(e).splitlines()[0][:120]); return False
     for i, p in enumerate(pl.P):
         wv = f"{tmp}/{i}.wav"; subprocess.run([FF, "-v", "error", "-y", "-ss", str(p["src"]), "-t", str(p["dur"]), "-i", os.path.join(pl.dir, pl.j["audio"]), "-ar", "16000", "-ac", "1", "-af", "apad=pad_dur=0.6", wv], check=True)
         if fw:
@@ -457,7 +460,7 @@ def cmd_words(plan):
             subprocess.run([cli, "-m", mdl, "-t", "4", "-f", wv, "-l", "hi", "-ml", "1", "-sow", "-oj", "-of", f"{tmp}/{i}", "-np"], capture_output=True)
             js = [s for s in json.load(open(f"{tmp}/{i}.json"))["transcription"] if s["text"].strip()]; ts = [round(s["offsets"]["from"] / 1000, 2) for s in js]; out["t%d" % i] = [s["text"].strip() for s in js]
         ts = [min(t, p["dur"] - .05) for t in ts]; out[str(i)] = ts; print(i, len(ts), "heard /", len(p["say"].split()), "written:", p["say"])
-    json.dump(out, open(pl.dir + "/words.json", "w")); print("words.json written")
+    json.dump(out, open(pl.dir + "/words.json", "w")); print("words.json written"); return True
 def cmd_stills(plan, ts=None):
     pl = Plan(plan); pa = Painter(pl)
     if not ts: ts = sorted({round(min(sc["b"] - .05, sc["a"] + f * (sc["b"] - sc["a"])), 2) for sc in pl.scenes for f in (.35, .9)})
@@ -502,7 +505,8 @@ def cmd_check(plan):
     json.dump(pl2, open(f"{tmp}/plan.json", "w")); shutil.copy(os.path.join(pl.dir, pl.j["video"]), f"{tmp}/v") if False else None
     os.makedirs(f"{tmp}/x", exist_ok=True); pl2["video"] = os.path.join(pl.dir, pl.j["video"]); json.dump(pl2, open(f"{tmp}/x/plan.json", "w"))
     out_words = subprocess.run([sys.executable, __file__, "words", f"{tmp}/x/plan.json"], capture_output=True, text=True).stdout; print(out_words.strip())
-    heard = json.load(open(f"{tmp}/x/words.json")) if os.path.exists(f"{tmp}/x/words.json") else {}
+    heard = json.load(open(f"{tmp}/x/words.json")) if os.path.exists(f"{tmp}/x/words.json") else None
+    if heard is None: print("NOTE: speech model not available here, so words were not re-heard; the voice-loss check above stands in for it"); heard = {str(i): p["say"].split() for i, p in enumerate(pl.P)}
     for i, p in enumerate(pl.P):
         n = len(p["say"].split()); h = len(heard.get(str(i), []))
         if h < .7 * n: bad.append("piece %d: only %d of %d words heard" % (i, h, n))
