@@ -9,6 +9,11 @@ Founder ↔ Chief of Staff and 15 desks, like a WhatsApp group.
 | Chief (logic) | server/chat/chat_worker.py | systemd `ag-hq-chat` |
 | AI call | server/chat/chat_llm.php | `agprod` via wp-cli; key stays in WordPress; model gpt-6-luna |
 
+Layout (21 Dec 2026): WhatsApp style. Left = chat list ("HQ Team" group first and selected, then each person), right = the open chat. On a phone
+the list and the chat are two screens. Group: `@Name` tags one or more people (`@Sab` = everyone), each answers for itself. Private chat: `dm` on the
+message; only that person answers. Questions, work cards and results show in the group too (`in_room()` in chat_worker.py = `inRoom()` in chat.js).
+Work only Claude on the Mac can do is a task titled `MAC: ...`; a Mac session should look for these first.
+
 Flow: message → chat/in → worker. Buttons, haan/nahi, question queue, status, undo = code. Free text = AI, which can only answer,
 read files, create tasks, or propose a yes/no that needs one tap. Work/answers → inbox/*.json → after 40 s quiet (Undo window)
 data_push.sh → ag-hq-data push → GitHub trigger starts "Founder requests" in the cloud → result commits → sync.sh → shown in chat.
