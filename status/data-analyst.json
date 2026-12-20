@@ -1,7 +1,8 @@
 {
- "state": "idle",
- "progress": 10,
- "task": "Metrics sheet made by Opus (brain/data); funnels not run",
- "needs": "Search Console export or service account",
- "updated": "2026-12-14"
+  "state": "working",
+  "progress": 50,
+  "task": "Lesson data export source",
+  "needs": "",
+  "updated": "2026-12-20",
+  "since": "2026-12-20T23:42:32+05:30"
 }

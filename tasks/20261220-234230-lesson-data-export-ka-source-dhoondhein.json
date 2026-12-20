@@ -1,0 +1,24 @@
+{
+ "id": "20261220-234230-lesson-data-export-ka-source-dhoondhein",
+ "title": "Lesson data export ka source dhoondhein",
+ "from": "owner",
+ "to": "data-analyst",
+ "status": "open",
+ "priority": "normal",
+ "brief": "Teaching Quality ke liye anonymised lesson/drop-off data ka source, kaun export de sakta hai, exact steps. Koi learner pehchan (naam/phone/email) nahi. Access na ho to batao Owner se kya chahiye.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": "20261220-234115-197d8372",
+ "created": "2026-12-20T23:42:30+05:30",
+ "updated": "2026-12-20T23:42:30+05:30",
+ "history": [
+  {
+   "at": "2026-12-20T23:42:30+05:30",
+   "by": "owner",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}
