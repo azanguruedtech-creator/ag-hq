@@ -3,7 +3,7 @@
  "title": "Publish ke liye: Instagram/Facebook + YouTube connect karna",
  "from": "social-publisher",
  "to": "owner",
- "status": "needs-owner",
+ "status": "done",
  "priority": "high",
  "brief": "Bina connection main sirf ready-to-post queue bana sakta hoon. Steps: docs/CONNECTIONS_SETUP.md (step 3, 5, 7). Token kabhi chat/inbox me na likhein; Claude ke saath ek-ek karke karenge.",
  "inputs": [],
@@ -18,13 +18,19 @@
  },
  "due": null,
  "created": "2026-12-15T00:12:21+05:30",
- "updated": "2026-12-15T00:12:21+05:30",
+ "updated": "2026-12-20T23:25:01+05:30",
  "history": [
   {
    "at": "2026-12-15T00:12:21+05:30",
    "by": "social-publisher",
    "event": "created",
    "note": "status needs-owner"
+  },
+  {
+   "at": "2026-12-20T23:25:01+05:30",
+   "by": "chief-of-staff",
+   "event": "move",
+   "note": "needs-owner -> done. Approved by owner (20261220-232351-d645440e): connection setup to start with Claude in a local session (tokens never in chat/inbox). Publishing stays blocked until his separate approval."
   }
  ]
 }

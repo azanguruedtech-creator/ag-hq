@@ -39,3 +39,4 @@
 - 2026-12-20 guardian: out/guardian/2026-12-20.md; week-v3, caption, queue, AI-raay plan PASS; scripts WARN fixed; Ramzan video unchecked (Mac only)
 - 09:50 IST cloud office-day: inbox empty; 3 desks dispatched (content, queue, guardian); queue + AI-raay plan done, approve 17/21 -> review on v3; no new owner tasks (5 already on board); brief written
 - 2026-12-20 23:05 IST cloud founder-requests: guardian ne board ki purane/duplicate list banayi out/guardian/2026-12-20-board-cleanup-list.md, kuch band nahi kiya
+- 23:25 cloud founder-requests: connection-setup approval recorded, task closed; setup needs local session, nothing published
