@@ -1,8 +1,8 @@
 {
-  "state": "idle",
-  "progress": 0,
-  "task": "Status/haazri",
+  "state": "working",
+  "progress": 50,
+  "task": "Blog rewrite (AzanGuru-specific)",
   "needs": "",
   "updated": "2026-12-20",
-  "since": "2026-12-20T23:26:16+05:30"
+  "since": "2026-12-20T23:31:41+05:30"
 }
