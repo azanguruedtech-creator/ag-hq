@@ -1,0 +1,24 @@
+{
+ "id": "20261220-232601-kaam-aur-rukawat-ka-status-dein",
+ "title": "Kaam aur rukawat ka status dein",
+ "from": "owner",
+ "to": "seo-blog",
+ "status": "open",
+ "priority": "normal",
+ "brief": "Founder ne SEO & Blog desk ki haazri/status manga. Apna kaam, drafts, blockers ka chhota status. Naya draft/publish nahi.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": "20261220-232451-cc9e6646",
+ "created": "2026-12-20T23:26:01+05:30",
+ "updated": "2026-12-20T23:26:01+05:30",
+ "history": [
+  {
+   "at": "2026-12-20T23:26:01+05:30",
+   "by": "owner",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}

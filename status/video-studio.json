@@ -1,7 +1,8 @@
 {
- "state": "waiting",
- "progress": 50,
- "task": "Ramadan video 34 s made without voice",
- "needs": "Your voice recordings",
- "updated": "2026-12-14"
+  "state": "working",
+  "progress": 50,
+  "task": "Ramzan reel preview",
+  "needs": "",
+  "updated": "2026-12-20",
+  "since": "2026-12-20T23:26:04+05:30"
 }
