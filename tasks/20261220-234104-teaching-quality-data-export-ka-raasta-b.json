@@ -2,23 +2,38 @@
  "id": "20261220-234104-teaching-quality-data-export-ka-raasta-b",
  "title": "Teaching Quality data export ka raasta batayein",
  "from": "owner",
- "to": "chief-of-staff",
- "status": "open",
+ "to": "guardian",
+ "status": "done",
  "priority": "high",
  "brief": "Teaching Quality ko anonymised lesson/drop-off data export chahiye. Confirm: data kahan se, kaun nikaale, exact tareeqa. Founder: 'Chief ko bolo, wo connected hai.'",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/teaching/data-export-route.md"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": "20261220-233952-2f432cb0",
  "created": "2026-12-20T23:41:04+05:30",
- "updated": "2026-12-20T23:41:04+05:30",
+ "updated": "2026-12-20T23:41:29+05:30",
  "history": [
   {
    "at": "2026-12-20T23:41:04+05:30",
    "by": "owner",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-20T23:41:18+05:30",
+   "by": "chief-of-staff",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-20T23:41:29+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
   }
- ]
+ ],
+ "maker": "chief-of-staff"
 }

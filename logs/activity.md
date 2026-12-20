@@ -42,3 +42,4 @@
 - 23:25 cloud founder-requests: connection-setup approval recorded, task closed; setup needs local session, nothing published
 - 23:35 IST cloud founder-requests: 2 chat tasks done myself (reel preview note: file Mac-only; SEO status posted); nothing published
 - 23:45 IST cloud founder-requests: blog rewrite v2 + tools/access list, guardian PASS (3 fixes done), founder ke slots/jawab pending
+- 23:42 IST cloud founder-requests: Teaching Quality export ka raasta likha (out/teaching/data-export-route.md), guardian pass; server developer se export job chahiye.

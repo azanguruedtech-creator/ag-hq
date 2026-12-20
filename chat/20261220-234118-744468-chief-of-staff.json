@@ -1,0 +1,9 @@
+{
+ "from": "chief-of-staff",
+ "to": null,
+ "text": "Lesson drop-off export abhi cloud office ko nahi milta: server sirf totals deta hai. Server developer ko ek anonymised export job (lesson-wise, 10 se kam learners wali rows hata kar) banana hoga. Spec yahan hai, aap developer ko bhej dein.",
+ "links": [
+  "out/teaching/data-export-route.md"
+ ],
+ "at": "2026-12-20T23:41:18+05:30"
+}
