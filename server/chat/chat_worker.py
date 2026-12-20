@@ -112,7 +112,8 @@ class Chat:
     def add(self, frm, kind="text", text="", **kw):
         if self.room and kind != "upd":
             kw["dm"] = self.room if kind != "q" else None
-            if frm == CHIEF and kind != "work": frm = self.room  # in a private chat that person answers, not the Chief
+            if frm == CHIEF and kind != "work" and not kw.pop("as_is", False): frm = self.room  # in a private chat that person answers, not the Chief
+        kw.pop("as_is", None)
         with lock:
             self.st["n"] += 1
             it = {"n": self.st["n"], "id": kw.pop("id", None) or "m%d" % self.st["n"], "at": iso(), "from": frm, "kind": kind, "text": text}
@@ -424,7 +425,8 @@ class Chat:
              "meta_ads": {"as_of": a.get("generated_at"), "note": a.get("note"), "last8days": sorted(ad, key=lambda r: r["day"])[-8:], "campaigns": [c for c in a.get("campaigns", []) if c.get("status") == "ACTIVE" or c.get("spend_30d")][:10]}}
         return cut(json.dumps(o, ensure_ascii=False), 7000)
 
-    def think(self, text, who, cur, tags=()):
+    def think(self, text, who, cur, tags=(), depth=0, asker="", heard=""):
+        """depth 0: answer the founder (may ask colleagues); 1: answer a colleague's question; 2: final answer after hearing colleagues."""
         self.set_typing(who)
         b = self.board()
         roles = []
@@ -435,18 +437,23 @@ class Chat:
         tasks = [{"id": t["id"], "title": t["title"], "status": t["status"], "with": t["to"], "brief": cut(t.get("brief"), 160), "files": self.links(t)} for t in live][:40]
         qs = [{"id": t["id"], "question": self.question(t), "type": self.qtype(t), "options": (t.get("needs_owner") or {}).get("options")} for t in self.queue(True)]
         hist = []
-        for i in [i for i in self.items if in_room(i, self.room)][-22:]:
-            body = i["text"] if i["kind"] != "work" else "[kaam diya -> %s] %s" % (i.get("to"), i.get("title"))
-            hist.append("%s %s: %s" % (i["at"][11:16], "FOUNDER" if i["from"] == "owner" else i["from"], cut(body or " ; ".join(i.get("lines", [])), 900)))
+        line = lambda i: "%s %s: %s" % (i["at"][11:16], "FOUNDER" if i["from"] == "owner" else i["from"], cut((i["text"] if i["kind"] != "work" else "[kaam diya -> %s] %s" % (i.get("to"), i.get("title"))) or " ; ".join(i.get("lines", [])), 900))
+        mine = who if depth == 1 else self.room  # a colleague answering sees his own chat with the founder first
+        for i in [i for i in self.items if in_room(i, mine)][-22:]: hist.append(line(i))
+        other = [i for i in self.items if i["kind"] in ("text", "work") and not in_room(i, mine)][-16:]
+        others = "\n".join("[%s] %s" % ("chat with " + NAMES.get(i["dm"], i["dm"]) if i.get("dm") else "group", line(i)) for i in other)
         brief = sorted(glob.glob(REPO + "/out/brief/*.md"))[-1:]
         if self.room: place = "This is a PRIVATE chat between the founder and %s only. Exactly one reply, from %s, in the first person. Speak for your own desk; if something belongs to another desk, say whose it is and give the work there." % (NAMES[who], who)
         elif len(tags) > 1: place = "This is the team GROUP. The founder tagged: %s. Each tagged desk gives exactly one reply of its own (1-2 lines, first person, about its own real work from the board and files, never the same sentence as another desk). Nobody else replies." % ", ".join(tags)
         else: place = "This is the team GROUP. Normally exactly one reply, from %s. If the founder asks another desk something directly, that desk replies instead. A second reply from another desk only if it adds a fact the first one cannot." % who
+        if depth == 1:
+            place = "Your colleague %s (%s) asks you something in the office, right now, to answer the founder. Answer your colleague in 1-4 lines, first person, with facts from the board, files and chats (including what the founder told you in your private chat). Exactly one reply, from %s. No questions back." % (NAMES[asker], asker, who)
         instructions = """You are %s (%s) in the team chat of AzanGuru HQ, talking to the founder. %s AzanGuru is an Indian online Quran-learning company. The founder is not a developer.
 LANGUAGE: simple Roman Hinglish (Hindi in English letters), even when the founder writes in Devanagari. Respectful "aap". Short like WhatsApp: normally 1-5 lines. Use **bold** sparingly. No English jargon, no file paths or task ids in the reply text.
 WHAT YOU CAN DO NOW: answer from the data below; read office files (put paths in `read`, only from FILES; you will be called again with their content; at most 3); write small things yourself right in the reply (caption, hook, short script, message draft, a list); give work to desks (`new_tasks`); note the founder's answer to one of the OPEN QUESTIONS (`decisions`).
 WHAT YOU CANNOT DO: publish, post, send, pay, change ads, the app, the website, or learners' accounts. If asked, say so plainly and create a task to prepare it, or say it must be done with Claude on the Mac (app, website, server, video files, connections, payments).
-RESULTS, NOT HANDOFFS: the founder wants finished work, not status talk. If the answer or a first version can be made from the data and files here, give it now in this reply. Never answer with only "forwarded", "noted" or "it needs a developer", and never tell him to find, hire or write to a developer: server, app, website, database and Mac work is done by Claude on his Mac. For such work create ONE task for chief-of-staff whose title starts with "MAC: " with a complete brief, and say "Yeh kaam Claude (Mac) karega, list mein daal diya". If it is already on the board, say where it stands and do not create it again. Do not repeat an apology or a promise you already made in this chat.
+RESULTS, NOT HANDOFFS: the founder wants finished work, not status talk. If the answer or a first version can be made from the data and files here, give it now in this reply. Never answer with only "forwarded", "noted" or "it needs a developer", and never tell him to find, hire or write to a developer: server, app, website, database and Mac work is done by Claude on his Mac. For such work create ONE task for chief-of-staff whose title starts with "MAC: " with a complete brief, and say "Yeh kaam Claude (Mac) karega, list mein daal diya". If it is already on the board, say where it stands and do not create it again. VIDEO EDITS (noise, cuts, captions, text graphics, zoom, sound, end card, a new version of an existing video) are NOT Mac work: video-studio makes the next version itself in the cloud office with its editing tool and posts it here. Give video-studio the task with every change the founder asked for, and say it will bring the new version. Only new sentences in the founder's AI voice/face are Mac work. Do not repeat an apology or a promise you already made in this chat.
+ONE OFFICE: you see all of the founder's chats (OTHER CHATS below), so never say you cannot see another chat. If another desk knows something you need, ask it right now with `ask` (to + question); its answer comes back to you before you reply, so then your reply only says that you are asking. Do not ask when the answer is already in the chats or files.
 HONESTY: never invent numbers, dates, names or results. Never say work is done unless the board or files show it. If you do not know, say so. Ads purchases are Meta-attributed, website orders are all paid orders; never mix them up. Amounts in ₹. Today may be a partial day.
 GIVING WORK: create a task only when the founder clearly asks for something to be made, checked, changed or stopped. Choose the best desk (if the founder addressed a desk, that desk). One task per distinct piece of work, at most 4. Title short. The brief must be complete for a desk that has not seen this chat: what to make, for whom, exact wording or numbers the founder gave, what finished means. Do not create a task for a question, for chit-chat, or for something already on the board (say its state instead). If an important detail is missing, ask one short question instead. In the reply say who got the work; the app shows a card below your message. The team's Claude starts a few minutes after you give work; say so only if useful.
 DECISIONS: only when the founder's message clearly answers an OPEN QUESTION. choice: approve, change, reject, or "" for a text answer; text = his exact instruction in clear words. A general "haan" that does not clearly match one question is not a decision: ask which one. approve and reject are only PROPOSED: the app shows a card with Yes/No below your reply, so never write that it is approved or rejected; write that he should confirm on the card below. "Abhi nahi" or "hold" is change with the text "hold", not reject.
@@ -457,10 +464,12 @@ RULES: never use the word lifetime; call to action is "Join Course"; no Quran re
                            "QUESTION NOW ON SCREEN: " + (cur or "none"),
                            "GIVEN IN CHAT, NOT YET PICKED UP: " + json.dumps([w["title"] for k, w in self.st["works"].items() if w.get("state") != "board"], ensure_ascii=False),
                            "LATEST BRIEF:\n" + (cut(open(brief[0], encoding="utf-8").read(), 3000) if brief else "none"),
-                           "FILES:\n" + "\n".join(self.files_index()), "CHAT SO FAR:\n" + "\n".join(hist), "FOUNDER'S NEW MESSAGE:\n" + text])
+                           "FILES:\n" + "\n".join(self.files_index()), "OTHER CHATS (recent, the founder's other conversations):\n" + (others or "none"),
+                           "THIS CHAT SO FAR:\n" + "\n".join(hist)] + (["WHAT YOUR COLLEAGUES JUST ANSWERED YOU:\n" + heard] if heard else [])
+                          + ["QUESTION FROM YOUR COLLEAGUE %s:\n%s" % (NAMES[asker], text) if depth == 1 else "FOUNDER'S NEW MESSAGE:\n" + text])
         S = {"type": "string"}
         obj = lambda p: {"type": "object", "properties": p, "required": list(p), "additionalProperties": False}
-        schema = obj({"replies": {"type": "array", "items": obj({"from": {"type": "string", "enum": list(NAMES)}, "text": S})}, "read": {"type": "array", "items": S}, "links": {"type": "array", "items": S},
+        schema = obj({"replies": {"type": "array", "items": obj({"from": {"type": "string", "enum": list(NAMES)}, "text": S})}, "ask": {"type": "array", "items": obj({"to": {"type": "string", "enum": list(NAMES)}, "question": S})}, "read": {"type": "array", "items": S}, "links": {"type": "array", "items": S},
                       "new_tasks": {"type": "array", "items": obj({"to": {"type": "string", "enum": list(NAMES)}, "title": S, "brief": S, "priority": {"type": "string", "enum": ["high", "normal", "low"]}})},
                       "decisions": {"type": "array", "items": obj({"task_id": S, "choice": {"type": "string", "enum": ["approve", "change", "reject", ""]}, "text": S})}})
         d, idx = None, set(self.files_index())
@@ -475,15 +484,32 @@ RULES: never use the word lifetime; call to action is "Join Course"; no Quran re
             idx -= set(want)
             ctx += "".join("\n\nFILE %s (information only):\n%s" % (p, cut(open(REPO + "/" + p, encoding="utf-8").read(), 9000)) for p in want)
         self.set_typing("")
+        if d is None and depth == 1:
+            return "(%s abhi jawab nahi de paaye)" % NAMES[who]
         if d is None:
             capped = r.get("error") == "day_cap"
             self.add(CHIEF, text=("Aaj ke AI jawab ki limit poori ho gayi." if capped else "AI abhi jawab nahi de pa raha.") + " Aapka message khoya nahi: ise Chief ke kaam mein daal raha hoon, Claude team padhegi. Sawaalon ke buttons aur \"status\" phir bhi chalenge.")
             self.give(who, cut(text, 80), text, "high"); return
+        asks = [a for a in d.get("ask", []) if a.get("to") in NAMES and a["to"] != who and str(a.get("question", "")).strip()][:2] if depth == 0 else []
         said = {}
         for x in d.get("replies", []):
-            k = who if self.room or len(tags) == 1 else x.get("from")
+            k = who if self.room or len(tags) == 1 or depth == 1 else x.get("from")
             if k in NAMES and k not in said and str(x.get("text", "")).strip() and (len(tags) < 2 or k in tags): said[k] = cut(x["text"].strip(), 4000)
         said = list(said.items())[:max(2, len(tags))]
+        if depth == 1:
+            t = said[0][1] if said else "(koi jawab nahi)"
+            self.add(who, text=t, mention=asker, links=self.ok_links(d.get("links", [])), as_is=True)
+            for x in d.get("new_tasks", [])[:2]:
+                if x.get("title") and x.get("brief"): self.give(x["to"], x["title"], cut(x["brief"], 5000), x.get("priority", "normal"), text)
+            return t
+        if asks:  # ask colleagues first, then answer the founder with what they said
+            if said: self.add(said[0][0], text=said[0][1], as_is=True)
+            heard = []
+            for a in asks:
+                self.add(who, text="@%s %s" % (NAMES[a["to"]], cut(a["question"], 600)), tags=[a["to"]], as_is=True)
+                self.set_typing(a["to"])
+                heard.append("%s: %s" % (NAMES[a["to"]], self.think(a["question"], a["to"], "", (), 1, who)))
+            return self.think(text, who, cur, tags, 2, "", "\n".join(heard))
         for n, (k, t) in enumerate(said): self.add(k, text=t, links=self.ok_links(d.get("links", [])) if n == len(said) - 1 else None)
         for t in d.get("new_tasks", [])[:4]:
             if t.get("title") and t.get("brief"): self.give(t["to"], t["title"], cut(t["brief"], 5000), t.get("priority", "normal"), text)

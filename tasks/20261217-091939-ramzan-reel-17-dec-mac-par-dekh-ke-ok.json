@@ -8,11 +8,11 @@
  "brief": "Reel ab chat mein chalti hai (halki copy). Poori quality wali file Mac par Downloads mein hai. Aapki haan ke bina post nahi hogi.",
  "inputs": [],
  "outputs": [
-  "out/video/2026-12-17-ramzan-reel/preview.mp4"
+  "out/video/2026-12-17-ramzan-reel/v2.mp4"
  ],
  "needs_owner": {
   "type": "yesno",
-  "question": "Ramzan reel yahin chala kar dekh lijiye. Awaaz, \"AI-assisted video\" label aur Join Course end card theek hain?",
+  "question": "Ramzan reel v2 (faltu awaaz hata di, naye captions aur zoom) yahin chala kar dekhiye. Theek hai?",
   "options": [
    "Haan, theek hai",
    "Changes chahiye"
@@ -20,7 +20,7 @@
  },
  "due": null,
  "created": "2026-12-17T09:19:39+05:30",
- "updated": "2026-12-21T01:24:44+05:30",
+ "updated": "2026-12-21T02:18:24+05:30",
  "history": [
   {
    "at": "2026-12-17T09:19:39+05:30",
@@ -33,6 +33,12 @@
    "by": "owner-session",
    "event": "updated",
    "note": "reel preview added by Claude on the Mac"
+  },
+  {
+   "at": "2026-12-21T02:18:24+05:30",
+   "by": "video-studio",
+   "event": "updated",
+   "note": "v2 made with tools/video/reel.py; listen check clean"
   }
  ]
 }

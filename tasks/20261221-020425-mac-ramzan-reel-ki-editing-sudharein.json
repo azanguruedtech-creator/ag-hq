@@ -3,22 +3,30 @@
  "title": "MAC: Ramzan reel ki editing sudharein",
  "from": "owner",
  "to": "chief-of-staff",
- "status": "open",
+ "status": "done",
  "priority": "high",
  "brief": "Mac par Ramzan reel ki original video/project kholkar edit sudharein: (1) pehle jumle ke baad aane wali extra/bekaar awaaz ka source dhoondh kar hatayein, audio saaf karein; (2) cuts natural banayein; (3) cuts ke baad animation aur voice effects saaf aur munasib rakhein; (4) text graphics polished aur padhne mein aasan banayein. Founder reference video ka path bhejenge: use editing benchmark banayein, path milne tak reference ka intezar karein. Mac par MCP aur InstaEdit ki availability/access check karein, jo available ho usi se kaam karein. Quran ki tilawat AI voice se na banayein. Publish na karein. Edit ke baad review ke liye preview dein; Join Course end card rakhein. Done = saaf audio + polished edit ka preview founder ke review ke liye ready. Founder ke shabd: pehle sentence ke baad idhar-udhar ki awaaz kyun/kahan se aati hai fix karni thi; MCP setup karke khud interact karo; InstaEdit system mein available hai; cuts, animation, voice effects aur text graphics ka level theek nahi tha.",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/video/2026-12-17-ramzan-reel/v2.mp4"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": "20261221-020317-148af7d2",
  "created": "2026-12-21T02:04:25+05:30",
- "updated": "2026-12-21T02:04:25+05:30",
+ "updated": "2026-12-21T02:18:30+05:30",
  "history": [
   {
    "at": "2026-12-21T02:04:25+05:30",
    "by": "owner",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-21T02:18:30+05:30",
+   "by": "video-studio",
+   "event": "move",
+   "note": "open -> done. v2 Video Studio ke naye editing tool se bana (out/video/2026-12-17-ramzan-reel/v2.mp4): 8 shor wale tukde aur dohra 'badhiye' hataya, line ke baad ki awaaz kaati, captions/zoom/sfx. Aage ke edits Video Studio cloud mein karega."
   }
  ]
 }

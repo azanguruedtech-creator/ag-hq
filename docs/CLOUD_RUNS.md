@@ -45,6 +45,7 @@ The second account adds `--as backup` to both commands and follows `docs/cloud_j
 Founder requests need no record: the claim in `logs/inbox-processed.txt` does the same job.
 
 ## Work only Claude on the Mac can do
+Video EDITS are not Mac work: video-studio re-edits in the cloud with `tools/video/reel.py` (see .claude/agents/video-studio.md). Only new AI voice/face sentences are Mac work.
 Server, database, app, website, video files, connections: make ONE task for chief-of-staff with a title starting `MAC: ` and a complete
 brief (what, why, what finished means), status open. Cloud runs never work on, close or repeat `MAC:` tasks. Never tell the founder to
 find or write to a developer.

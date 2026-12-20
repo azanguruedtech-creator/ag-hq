@@ -100,7 +100,7 @@ def main():
         docs.setdefault(f.relative_to(ROOT / "out").parts[0], []).append((f.stem, f"docs/{slug}.html"))
     media = {}
     for f in sorted((ROOT / "out").rglob("*")):
-        if f.suffix.lower() in (".png", ".jpg", ".jpeg", ".mp4"):
+        if f.suffix.lower() in (".png", ".jpg", ".jpeg", ".mp4") and "src" not in f.relative_to(ROOT / "out").parts:
             name = "-".join(f.relative_to(ROOT / "out").parts)
             shutil.copy(f, SITE / "media" / name)
             media.setdefault(f.relative_to(ROOT / "out").parts[0], []).append(f"media/{name}")

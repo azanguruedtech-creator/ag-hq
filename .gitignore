@@ -2,3 +2,5 @@ site/
 out/**/*.mp4
 !out/video/2026-12-15-ramadan-taiyari/*.mp4
 !out/video/*/preview.mp4
+!out/video/*/v[0-9]*.mp4
+!out/video/*/src/*.mp4
