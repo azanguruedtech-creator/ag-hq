@@ -2,15 +2,16 @@
  "id": "20261214-235843-approve-content-21-dec",
  "title": "Approve content 21 Dec",
  "from": "content-strategist",
- "to": "content-strategist",
- "status": "open",
+ "to": "guardian",
+ "status": "review",
  "priority": "normal",
  "brief": "See out/content/2026-12-15-week.md",
  "inputs": [
   "out/content/2026-12-15-week.md"
  ],
  "outputs": [
-  "out/content/2026-12-15-week-v2.md"
+  "out/content/2026-12-15-week-v2.md",
+  "out/content/2026-12-17-week-v3.md"
  ],
  "needs_owner": {
   "type": "yesno",
@@ -23,7 +24,7 @@
  },
  "due": "2026-12-21",
  "created": "2026-12-14T23:58:43+05:30",
- "updated": "2026-12-19T09:19:49+05:30",
+ "updated": "2026-12-20T09:19:31+05:30",
  "history": [
   {
    "at": "2026-12-14T23:58:43+05:30",
@@ -48,6 +49,13 @@
    "by": "guardian",
    "event": "reopen",
    "note": "round 2/2: FAIL 19 Dec: outputs point to week-v2 (old CTA, unsourced claims). Point to week-v3. See out/guardian/2026-12-19.md"
+  },
+  {
+   "at": "2026-12-20T09:19:31+05:30",
+   "by": "chief-of-staff",
+   "event": "move",
+   "note": "open -> review. "
   }
- ]
+ ],
+ "maker": "chief-of-staff"
 }

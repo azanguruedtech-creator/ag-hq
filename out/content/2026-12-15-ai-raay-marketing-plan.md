@@ -4,9 +4,11 @@
 Learner recording bhejta hai, usi waqt saaf feedback milta hai ("recording clear hai" / "quiet jagah par dobara"), aur uske baad asli teacher (Imran sahab) reply deta hai. AI teacher ki jagah nahi leta, sirf madad karta hai.
 
 ## Sach-saaf claims (Guardian ke liye)
-- Bolo: "Recording bhejte hi turant feedback", "Teacher phir bhi sunte hain", "Rangeen huroof wale sabaq mein sahi huroof padhne ka ishara".
+- Bolo: "Recording bhejte hi turant feedback", "Teacher feedback dete hain (owner confirm kare tab "sunte hain")", "Rangeen huroof wale sabaq mein sahi huroof padhne ka ishara".
 - Mat bolo: "AI Quran sikhata hai", "AI ne tajweed sahi/galat bataya", "100% accurate", koi scholar/fatwa claim.
 - AI ki raay abhi staff ke liye shadow mode mein hai; learner ko sirf recording-quality ka naram message milega. Pehle staff ki Right/Wrong ratings se bharosa banao, phir hi bada claim.
+
+Imran sahab ka naam public content mein tab hi jab likhit consent mile.
 
 ## Audience
 1. Jo learner bina feedback ke akela padhte hain (sabse bada dard: "pata nahi sahi padha ya nahi").
@@ -23,13 +25,15 @@ Learner recording bhejta hai, usi waqt saaf feedback milta hai ("recording clear
 Screenshots: `screenshots/ai-raay-20261215/` (naam dhundhle). Learner card preview: `4-learner-app-recording-check-preview.png`.
 
 ## Funnel
-Meta ad -> free preview / trial landing -> app install -> pehli recording -> feedback card -> teacher reply -> plan.
-Measure: install, pehli recording ka %, recording -> teacher reply time, trial -> paid.
+Meta ad -> landing page -> app install -> pehli recording -> feedback card -> teacher reply -> plan.
+(Free preview / trial tab likhein jab owner confirm kare.)
+Measure: install, pehli recording ka %, recording -> teacher reply time, paid conversion.
 
 ## Test plan (2 hafte)
 - 3 creative x 1 audience, chhota daily budget, sirf owner ki approval ke baad.
 - Winner = sabse kam cost per purchase (blended) aur pehli-recording rate; clicks par mat jao.
 - Har hafte top creative ko doguna, haarne wala pause (proposal, change owner karega).
+- Budget sirf owner badlega, agent nahi.
 
 ## Release ke saath
 App Store / Play Store "What's new" mein 3 line; WhatsApp broadcast sirf opted-in learners ko; push sirf naye build ke baad.

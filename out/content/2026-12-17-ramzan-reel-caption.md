@@ -1,5 +1,5 @@
 # Ramzan reel: caption, hashtags, thumbnail, posting note (DRAFT, NOT APPROVED)
-Status: NOT APPROVED. Guardian check baaki. Owner khud post karega; kuch publish nahi hua.
+Status: NOT APPROVED. Guardian text check PASS 19 Dec; video owner dekhe. Owner khud post karega; kuch publish nahi hua.
 Video: AI clone video (Kaggle free path). Clone sirf us vyakti ka jiski likhit/owner consent ho; owner confirm kare kiska chehra/awaaz hai. 9:16, ~30s. Script = out/content/2026-12-17-week-v3.md item 1 (script: week-v3 item 1, owner yes baaki). End card: logo + "Join Course".
 
 ## Instagram Reel caption
@@ -27,7 +27,7 @@ Colours: deep green + warm gold, logo corner mein. Name "AzanGuru" Roman mein.
 ## Posting note (IST)
 - Post date: TBD, owner confirm kare (17 Dec nikal chuka hai).
 - Time: koi data nahi ki kab best chalta hai (own results/analytics export nahi hai), isliye owner apni sahuliyat ke hisaab se IST mein chune. Post ke baad comments khud dekhe.
-- Video file cloud mein unchecked (guardian 18 Dec).
+- Video file cloud mein unchecked (guardian 20 Dec).
 - Pehle video dekh lein: awaaz saaf, logo + Join Course end card dikhe.
 
 ## Guardian ke liye checks

@@ -36,3 +36,5 @@
 - 2026-12-19 content-strategist: guardian 18 Dec fixes applied: week-v3 (labels, HOLD slots 3/4/7, claim softened), Ramzan caption (date TBD, clone consent, claim), ai-raay plan+scripts (24 ghante, script 4 blocked, script 5 hold, AI labels, Ramzan date/Indonesia/FREE7/100 lessons/parents removed); drafts only
 - 2026-12-19 guardian: out/guardian/2026-12-19.md; week-v3 PASS, caption PASS, queue WARN, ai-raay scripts WARN, plan WARN, approve 17/21 Dec tasks FAIL (output v2, need v3; no shell so not reopened), Ramzan video unchecked (Mac only)
 - 09:25 IST cloud office-day: inbox empty; 4 tasks dispatched (content x3, queue); guardian: 2 PASS->done, queue+AI-raay WARN, approve 17/21 FAIL->reopened; brief written
+- 2026-12-20 guardian: out/guardian/2026-12-20.md; week-v3, caption, queue, AI-raay plan PASS; scripts WARN fixed; Ramzan video unchecked (Mac only)
+- 09:50 IST cloud office-day: inbox empty; 3 desks dispatched (content, queue, guardian); queue + AI-raay plan done, approve 17/21 -> review on v3; no new owner tasks (5 already on board); brief written

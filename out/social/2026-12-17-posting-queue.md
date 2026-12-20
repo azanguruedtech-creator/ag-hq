@@ -1,15 +1,15 @@
 # Posting queue, rebuilt 18 Dec 2026 (DRAFT, ALL NOT APPROVED)
-Source: out/content/2026-12-17-week-v3.md + out/content/2026-12-17-ramzan-reel-caption.md (v2 use nahi hua). Fixes: out/guardian/2026-12-17.md.
+Source: out/content/2026-12-17-week-v3.md + out/content/2026-12-17-ramzan-reel-caption.md (v2 use nahi hua). Fixes: out/guardian/2026-12-18.md.
 Rules: CTA sirf "Join Course". Koi number/price/offline/feature claim nahi. Kuch publish nahi hua; owner khud post karega, approve ke baad hi.
 Times IST (Asia/Kolkata) suggestion hain: own analytics export nahi hai, isliye best time ka data missing (IG/YT insights export se milega). Owner apni sahuliyat se badal sakta hai.
 
 ## Item 1: Ramzan reel (IG Reel + YT Short + FB)
-STATUS: NOT APPROVED (owner yes baaki, Guardian re-check baaki)
+STATUS: NOT APPROVED (owner yes baaki, Guardian text check PASS 20 Dec; video owner dekhe)
 - [ ] Owner ne video dekha: haan / nahi
 - Format: 9:16, ~30s, AI clone video. Label on video/caption: "AI-assisted video". Clone sirf us vyakti ka jiski likhit/owner consent ho; owner confirm kare kiska chehra/awaaz hai.
 - Video file: Mac par ~/Downloads/AG-video-17Dec/ramzan_reel.mp4 [CLOUD MEIN UNVERIFIED] (owner pehle dekhe: awaaz saaf, "AI-assisted video" label, end card logo + "Join Course").
 - Cover / end card: logo + "Join Course". Cover text: "Ramzan se pehle Quran seekhein" / "Apni raftaar se | AzanGuru". Deep green + warm gold.
-- Post date: TBD, owner confirm kare (17 Dec nikal chuka hai; 19 Dec bhi suggestion hi hai). Suggested time of day: 19:00 IST. Ramzan date TBD.
+- Post date: TBD, owner confirm kare. Suggested time of day: 19:00 IST. Ramzan date TBD.
 - IG caption:
   Ramzan se pehle Quran sahi padhna seekhna hai? Roz thoda waqt nikaaliye, apni raftaar se seekhiye. AzanGuru ke saath shuruaat aaj se.
   Join Course (profile link / bio mein).
@@ -30,8 +30,9 @@ STATUS: NOT APPROVED (video bana nahi; script week-v3 slot 2)
 - Cover: "Seekhne ke liye der nahi hoti" + button "Join Course".
 - Suggested time: Mon 21 Dec 2026, 19:00 IST (suggestion).
 - Caption: Seekhne ke liye der nahi hoti. Ghar baithe, apne waqt par shuru karein. Join Course.
-  AI-assisted video (agar video AI voice/avatar se bane; warna hata dein, owner decide kare)
+  AI-assisted video
   #AzanGuru #LearnQuran #QuranForAdults #QuranOnline #QuranHindi
+- Owner decide: "AI-assisted video" line sirf tab rakhein jab video AI voice/avatar se bane; warna line hata dein.
 
 ## Item 3: Roz ek lesson, istiqamah (IG Reel + YT Short)
 STATUS: NOT APPROVED (video bana nahi; script week-v3 slot 5)
@@ -39,12 +40,13 @@ STATUS: NOT APPROVED (video bana nahi; script week-v3 slot 5)
 - Cover: "Roz thoda seekhein" + "Join Course".
 - Suggested time: Wed 23 Dec 2026, 19:00 IST (suggestion).
 - Caption: Roz thoda seekhein, aadat banayein. AzanGuru ke saath. Join Course.
-  AI-assisted video (agar video AI voice/avatar se bane; warna hata dein, owner decide kare)
+  AI-assisted video
   #AzanGuru #Istiqamah #LearnQuran #QuranHindi
+- Owner decide: "AI-assisted video" line sirf tab rakhein jab video AI voice/avatar se bane; warna line hata dein.
 
 ## Item 4: Quran seekhne mein aam rukawatein (IG Carousel + FB, text-only)
 STATUS: NOT APPROVED (slides design baaki; week-v3 slot 6)
-- Slides: 1 "Quran seekhne mein aam rukawatein, aur hal" / 2 "Waqt nahi milta" -> chhota, roz ka lesson, apne waqt par / 3 "Sharm aati hai" -> ghar par, apni privacy mein seekhein / 4 "Kahan se shuru karein" -> shuru se, step by step / 5 "Aaj shuru kijiye" + button "Join Course".
+- Slides: 1 "Quran seekhne mein 3 rukawatein, 3 hal" / 2 "Waqt nahi milta" -> chhota, roz ka lesson, apne waqt par / 3 "Sharm aati hai" -> ghar par, apni privacy mein seekhein / 4 "Kahan se shuru karein" -> shuru se, step by step / 5 "Aaj shuru kijiye" + button "Join Course".
 - Suggested time: Fri 25 Dec 2026, 19:00 IST (suggestion).
 - Caption: Rukawat chhoti hoti hai, shuruaat aaj se. AzanGuru ke saath step by step seekhein. Join Course.
   #AzanGuru #LearnQuran #QuranOnline #QuranHindi #QuranUrdu

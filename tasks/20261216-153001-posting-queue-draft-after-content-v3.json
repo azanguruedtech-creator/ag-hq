@@ -3,7 +3,7 @@
  "title": "Posting queue draft (captions, hashtags, times IST) - prepare only",
  "from": "chief-of-staff",
  "to": "social-publisher",
- "status": "open",
+ "status": "done",
  "priority": "normal",
  "brief": "Once content-strategist v3 is ready, prepare a posting queue draft in out/social/ for 17 and 21 Dec (captions, hashtags, IST time slots, image paths from out/image/). CTA only 'Join Course'. Mark each item NOT APPROVED. Do not publish or connect any account.",
  "inputs": [
@@ -16,7 +16,7 @@
  "needs_owner": null,
  "due": null,
  "created": "2026-12-16T15:30:01+05:30",
- "updated": "2026-12-18T09:20:29+05:30",
+ "updated": "2026-12-20T09:19:31+05:30",
  "history": [
   {
    "at": "2026-12-16T15:30:01+05:30",
@@ -47,6 +47,12 @@
    "by": "guardian",
    "event": "reopen",
    "note": "round 2/2: round 2/2 WARN: AI label items 2,3; video unverified; tidy Hold line. See out/guardian/2026-12-18.md"
+  },
+  {
+   "at": "2026-12-20T09:19:31+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "open -> done. PASS 20 Dec; NOT APPROVED, owner decides"
   }
  ],
  "maker": "social-publisher"

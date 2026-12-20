@@ -3,7 +3,7 @@
  "title": "AI ki raay launch marketing plan review",
  "from": "chief-of-staff",
  "to": "content-strategist",
- "status": "open",
+ "status": "done",
  "priority": "high",
  "brief": "Draft plan out/content/2026-12-15-ai-raay-marketing-plan.md hai. Isse 6 creatives ke scripts aur 2-hafte ka calendar banao (Hinglish, short). Claims Guardian se check karwao: AI teacher ki jagah nahi, 'sahi/galat' ka claim nahi.",
  "inputs": [],
@@ -13,7 +13,7 @@
  "needs_owner": null,
  "due": null,
  "created": "2026-12-15T15:48:04+05:30",
- "updated": "2026-12-18T09:20:30+05:30",
+ "updated": "2026-12-20T09:19:31+05:30",
  "history": [
   {
    "at": "2026-12-15T15:48:04+05:30",
@@ -32,6 +32,12 @@
    "by": "guardian",
    "event": "reopen",
    "note": "round 1/2: FAIL: invented 24 ghante number, invented testimonial script 5, no AI label scripts 1,3,4,5, script 4 Imran sahab words w/o consent, unsourced Ramadan date/Indonesia claim/FREE7/100 lessons, child recording risk. See out/guardian/2026-12-18.md"
+  },
+  {
+   "at": "2026-12-20T09:19:31+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "open -> done. plan PASS, scripts WARN fixed 20 Dec; script 4 blocked, 5 hold"
   }
  ],
  "maker": "content-strategist"

@@ -3,7 +3,7 @@ Date: 16 Dec 2026. Task: 20261215-154804-ai-ki-raay-launch-marketing-plan-review
 Source: out/content/2026-12-15-ai-raay-marketing-plan.md, brain/, trend memo, audience input.
 
 ## Guardrails (har script par lagu)
-- AI teacher ki jagah nahi. Sirf recording-quality ka naram feedback; teacher (Imran sahab) phir bhi sunte hain.
+- AI teacher ki jagah nahi. Sirf recording-quality ka naram feedback; teacher feedback dete hain (owner confirm kare ki har recording teacher sunta hai, tab "sunte hain" likhein).
 - Kabhi mat bolo: "AI ne sahi/galat bataya", "AI Quran sikhata hai", "100% accurate", fatwa/scholar claim.
 - Koi number, % ya reply-time claim nahi jab tak asli data na ho. "Lifetime" word nahi; "Learn for as long as you need. No expiry."
 - Sirf Eid / Ramzan / Bakrid themes. Koi urgency, scarcity, bachchon ko target nahi. Learner ka naam/phone/email nahi.
@@ -15,7 +15,7 @@ Source: out/content/2026-12-15-ai-raay-marketing-plan.md, brain/, trend memo, au
 ### 1. Recording -> Clear card -> Teacher reply (FMT-screen, HOOK-sawal) 15s
 - Hook (0-2s) text+VO: "Padha toh... par recording theek gayi?"
 - Visual: screen-recording: record dabao -> card "Recording clear hai" -> teacher reply aata hai.
-- VO: "Recording bhejte hi pehla feedback. Phir teacher khud sunte hain."
+- VO: "Recording bhejte hi pehla feedback. Phir teacher feedback dete hain."
 - End card (3s): "AI madad karta hai, teacher sikhate hain." AI-assisted video. CTA: Join Course.
 - Asset: `screenshots/ai-raay-20261215/4-learner-app-recording-check-preview.png` + asli screen capture (video-studio).
 - Format: voice-over (approved voice cedar). Fallback: text-only.
@@ -31,8 +31,9 @@ Source: out/content/2026-12-15-ai-raay-marketing-plan.md, brain/, trend memo, au
 - Hook: "Sirf rangeen padhna hai."
 - Visual: lesson screen, laal/rangeen huroof par ishara (zoom).
 - VO: "Rangeen huroof wale sabaq mein dhyan se wahi padhiye jahan ishara hai. Pehle dheere, phir roz thoda."
-- End card: "Recording bhejiye, teacher sunenge." AI-assisted video. CTA: Join Course.
+- End card: "Recording bhejiye, teacher feedback denge." AI-assisted video. CTA: Join Course.
 - Koi tajweed ruling nahi, sirf app ka ishara dikhana. Quran text ho toh source cite + scholar review.
+- Scholar review: haan, release se pehle.
 
 ### 4. Imran sahab (FMT-face, HOOK-founder) 10s
 - BLOCKED, Imran sahab ki likhit consent + owner yes tak record/avatar nahi. Teacher practice ka koi claim/line abhi nahi likhi.
@@ -49,7 +50,7 @@ Source: out/content/2026-12-15-ai-raay-marketing-plan.md, brain/, trend memo, au
 ## Test plan (audience input ke hisaab se)
 - Content ko purchase-intent par judge karo, clicks par nahi (CTR aur purchases ulte chale).
 - Hook/format tag har ad name mein. Winner: kam cost per purchase + pehli-recording rate.
-- Hypothesis, proof nahi: ad-level export abhi nahi mila. MISSING: Meta Ads Manager ad-level 30d CSV (hook rate, CTR, purchases, age/gender/placement). Owner ya local session se. content-results.md abhi nahi hai, to winner abhi koi nahi; ~30% posts test (script 4 = naya format test, consent ke baad).
+- Hypothesis, proof nahi: ad-level export abhi nahi mila. MISSING: Meta Ads Manager ad-level 30d CSV (hook rate, CTR, purchases, age/gender/placement). Owner ya local session se. content-results.md abhi nahi hai, to winner abhi koi nahi; kuch posts naye format ka test (script 4 = naya format test, consent ke baad).
 - Gadget/tohfa angle dohrana nahi.
 - FREE7: pehle owner se confirm karein, tab hi hook.
 
@@ -60,7 +61,7 @@ Source: out/content/2026-12-15-ai-raay-marketing-plan.md, brain/, trend memo, au
 | 2 | Script 6 carousel | - | Release note (3 line) | - |
 | 3 | Script 3 | Ad test B: Script 3 | - | Script 3 |
 | 4 | - | - | - | - |
-| 5 | Script 2 (agar reply-time confirm) warna Script 1 repost | Ad test C: Script 2/6 | - | - |
+| 5 | Script 2 | Ad test C: Script 2/6 | - | - |
 | 6 | Script 3 variant, sahur-time schedule test | - | - | - |
 | 7 | Review: top creative dugna (proposal, owner karega), loser pause proposal | | | |
 | 8 | Script 4 sirf Imran sahab ki likhit consent + owner yes ke baad, warna Script 1 naya hook | Winner ka naya hook | - | - |
