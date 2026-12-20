@@ -1,0 +1,24 @@
+{
+ "id": "20261221-014327-pitch-deck-screenshot-attachment",
+ "title": "Pitch deck screenshot (attachment)",
+ "from": "owner",
+ "to": "linkedin-brand",
+ "status": "open",
+ "priority": "normal",
+ "brief": "Founder ne image bheji (WhatsApp Image 2026-12-21 01.42.06.jpeg). attachment on server: 20261221-014220-b8263d8b.jpeg, needs a local session. Content guess nahi karna. Founder story Q1-Q2 ke context me pitch deck system ki wazahat deta hai.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": "20261221-014220-b8263d8b",
+ "created": "2026-12-21T01:43:27+05:30",
+ "updated": "2026-12-21T01:43:27+05:30",
+ "history": [
+  {
+   "at": "2026-12-21T01:43:27+05:30",
+   "by": "owner",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}
