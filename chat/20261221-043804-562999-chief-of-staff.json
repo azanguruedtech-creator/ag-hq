@@ -1,0 +1,9 @@
+{
+ "from": "chief-of-staff",
+ "to": null,
+ "text": "Samajh gaya: AI-voice wali video yahi hai — Ramzan reel v5 (AI voice, Urdu z/q/f fixed), label 'AI-assisted video'. Facebook + Instagram dono ke liye 7:00 baje ka schedule chahiye. Lekin cloud run se publish/schedule karna mere rules mein mana hai, isliye abhi lagaya nahi. Task social-publisher ke paas taiyaar hai; Mac session ya aapke Approve ke baad hi schedule hoga.",
+ "links": [
+  "out/video/2026-12-21-ramzan-v5-ai/sheet.jpg"
+ ],
+ "at": "2026-12-21T04:38:04+05:30"
+}
