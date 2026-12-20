@@ -90,7 +90,7 @@ def cmd_new(a):
         n += 1
     t = {"id": tid, "title": a.title, "from": a.frm, "to": a.to, "status": status,
          "priority": a.priority, "brief": a.brief, "inputs": a.input or [], "outputs": [],
-         "needs_owner": needs, "due": a.due, "created": now(), "updated": now(), "history": []}
+         "needs_owner": needs, "due": a.due, "ref": a.ref, "created": now(), "updated": now(), "history": []}
     event(t, a.frm, "created", "status " + status)
     save(t)
     print(tid)
@@ -159,6 +159,39 @@ def cmd_reopen(a):
     print("%s: reopened to %s (round %d/%d)" % (t["id"], a.to, rounds, MAX_ROUNDS))
 
 
+def cmd_say(a):
+    """Post a message into the HQ team chat (the founder reads it on his phone)."""
+    check_desk(a.frm, "from")
+    if a.to:
+        check_desk(a.to, "to")
+    text = a.text.strip()
+    if not text or len(text) > 1500:
+        die("--text must be 1-1500 characters")
+    d = os.path.join(os.environ.get("HQ_CHAT_DIR") or os.path.join(ROOT, "chat"))
+    os.makedirs(d, exist_ok=True)
+    name = datetime.now(IST).strftime("%Y%m%d-%H%M%S-%f") + "-" + a.frm + ".json"
+    with open(os.path.join(d, name), "w", encoding="utf-8") as f:
+        json.dump({"from": a.frm, "to": a.to, "text": text, "links": a.link or [], "at": now()}, f, ensure_ascii=False, indent=1)
+    print("chat/" + name)
+
+
+def cmd_desk(a):
+    """Show a desk as working / done / waiting / idle on the live office screen."""
+    check_desk(a.desk, "desk")
+    p = os.path.join(ROOT, "status", a.desk + ".json")
+    s = {}
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            s = json.load(f)
+    s.update(state=a.state, progress={"working": 50, "done": 100}.get(a.state, 0), since=now(), updated=now()[:10])
+    if a.task:
+        s["task"] = a.task
+    s["needs"] = a.needs or ""
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(s, f, ensure_ascii=False, indent=2)
+    print(a.desk, a.state)
+
+
 def build_parser():
     p = argparse.ArgumentParser(prog="task.py", description="HQ task board")
     p.add_argument("--selftest", action="store_true")
@@ -171,10 +204,23 @@ def build_parser():
     n.add_argument("--priority", choices=PRIORITIES, default="normal")
     n.add_argument("--due")
     n.add_argument("--input", action="append")
+    n.add_argument("--ref", help="inbox id this task came from (founder's chat/phone)")
     n.add_argument("--needs-owner-type")
     n.add_argument("--question")
     n.add_argument("--option", action="append")
     n.set_defaults(fn=cmd_new)
+    y = sp.add_parser("say")
+    y.add_argument("--from", dest="frm", required=True)
+    y.add_argument("--to")
+    y.add_argument("--text", required=True)
+    y.add_argument("--link", action="append", help="out/... file to open from the chat")
+    y.set_defaults(fn=cmd_say)
+    k = sp.add_parser("desk")
+    k.add_argument("desk")
+    k.add_argument("state", choices=["working", "done", "waiting", "idle"])
+    k.add_argument("--task")
+    k.add_argument("--needs")
+    k.set_defaults(fn=cmd_desk)
     l = sp.add_parser("list")
     l.add_argument("--to")
     l.add_argument("--status")

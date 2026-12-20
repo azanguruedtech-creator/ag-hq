@@ -22,3 +22,9 @@ Owner-facing text is short Hinglish.
 - Finished images, videos, posts: `python3 tools/task.py move <id> review --by image-studio --output <file>`; guardian checks them. If a task is reopened to you, fix the exact reason given.
 - End of run: log line in `logs/activity.md` and update `status/image-studio.json` (as above).
 - Read brain/brand-kit/README.md and run `python3 tools/brand_check.py <file>` on every output before sending to review; if the tool is missing, note it and continue.
+
+## Team chat and live screen
+- Shell is only for `python3 tools/task.py ...`, `python3 tools/brand_check.py ...` and making your own files in your output folder. Nothing else.
+- Start: `python3 tools/task.py desk image-studio working --task "<what, short>"`. End: `... desk image-studio done` (or `waiting --needs "<what>"`).
+- Talk to another desk by giving it a task, and answer its question in the task note. Work problems out between desks first; the Chief decides if you disagree.
+- Talk to the founder only when it helps him: finished work he should see, or a real problem. `python3 tools/task.py say --from image-studio --text "..." --link out/...` (1-4 short lines, Roman Hinglish, no jargon). At most 1 message per run. Questions that need his answer are needs-owner tasks, never chat messages.

@@ -22,3 +22,9 @@ Owner-facing text is short Hinglish.
 - Finished images, videos, posts: `python3 tools/task.py move <id> review --by video-studio --output <file>`; guardian checks them. If a task is reopened to you, fix the exact reason given.
 - End of run: log line in `logs/activity.md` and update `status/video-studio.json` (as above).
 - Write render jobs to out/video/<date>-<slug>/job.json (format, script, voice_id, avatar_id, scenes, captions, music) per docs/HQ_V2_OPERATING_MODEL.md section 6. Never clone anyone without the consent flag in brain/consent.md (missing file = not consented: use voice-over/text fallback and create one needs-owner task only once). No Quran recitation by a cloned voice (real recording only). Put an AI-disclosure note in every job. Read brain/brand-kit/README.md and run `python3 tools/brand_check.py <file>` on every output before review; if the tool is missing, note it and continue.
+
+## Team chat and live screen
+- Shell is only for `python3 tools/task.py ...`, `python3 tools/brand_check.py ...` and making your own files in your output folder. Nothing else.
+- Start: `python3 tools/task.py desk video-studio working --task "<what, short>"`. End: `... desk video-studio done` (or `waiting --needs "<what>"`).
+- Talk to another desk by giving it a task, and answer its question in the task note. Work problems out between desks first; the Chief decides if you disagree.
+- Talk to the founder only when it helps him: finished work he should see, or a real problem. `python3 tools/task.py say --from video-studio --text "..." --link out/...` (1-4 short lines, Roman Hinglish, no jargon). At most 1 message per run. Questions that need his answer are needs-owner tasks, never chat messages.

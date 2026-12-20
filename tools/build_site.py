@@ -18,7 +18,7 @@ FOLDER = {"chief-of-staff": "brief", "data-analyst": "data", "trend-scout": "tre
           "video-studio": "video", "image-studio": "image", "social-publisher": "social", "seo-blog": "seo",
           "performance-marketing": "ads", "lifecycle-crm": "crm", "teaching-quality": "teaching", "support-insights": "support",
           "finance": "finance", "investor-readiness": "investor", "linkedin-brand": "linkedin", "guardian": "guardian"}
-LIVE = """<div id="money"></div><div id="givework"></div><div id="sent"></div><div id="alerts" style="margin-top:12px"></div>
+LIVE = """<div id="money"></div><div id="chatgo"></div><section id="office"><h2>The office <span class="upd" id="hours"></span></h2><div class="officegrid" id="desks"></div></section><div id="alerts" style="margin-top:12px"></div>
 <h2>Charts</h2><div class="toolbar"><span class="upd">Period is set at the top. Tap a bar or point for values; tap again for the day's details.</span></div>
 <div class="card chartcard" id="ch1"></div><div class="card chartcard" id="ch2"></div><div class="card chartcard" id="ch3"></div>
 <div id="camps" style="margin-top:12px"></div>
@@ -26,6 +26,10 @@ LIVE = """<div id="money"></div><div id="givework"></div><div id="sent"></div><d
 <h2>More numbers</h2><div id="other"></div>"""
 LABEL = {"working": "Working", "done": "Done", "waiting": "Needs you", "idle": "Not started"}
 e = html.escape
+
+def fresh(iso, hours=3):
+    try: return (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(str(iso))).total_seconds() < hours * 3600
+    except (TypeError, ValueError): return False
 
 def inline(t):
     t = e(t)
@@ -133,23 +137,25 @@ def main():
         s_ = json.loads(p.read_text()) if p.exists() else {}
         needles = (key, name.lower(), key.replace("-", " "))
         lg = [re.sub(r"[*`]", "", l) for l in acts_all if any(n in l.lower() for n in needles)][:8]
+        doing = next((t for t in tasks if t.get("status") == "doing" and t.get("to") == key and fresh(t.get("updated"))), None)
+        if s_.get("state") == "working" and not fresh(s_.get("since")): s_ = {**s_, "state": "idle"}
+        if doing: s_ = {**s_, "state": "working", "task": doing.get("title", "")}
         desk_data.append({"key": key, "name": name, "state": s_.get("state", "idle"), "progress": int(s_.get("progress", 0) or 0),
                           "task": s_.get("task", ""), "needs": s_.get("needs", ""), "updated": s_.get("updated", ""),
                           "docs": [[t, u] for t, u in docs.get(FOLDER[key], [])], "log": lg})
-    order_ = {"waiting": 0, "working": 1, "done": 2, "idle": 3}
-    desk_data.sort(key=lambda d: order_.get(d["state"], 9))
+    order_ = {"working": 0, "waiting": 1, "done": 2, "idle": 3}
+    desk_data.sort(key=lambda d: (d["key"] != "chief-of-staff", order_.get(d["state"], 9)))
     blob = json.dumps({"desks": desk_data, "needs": [re.sub(r"[*`]", "", a) for a in appr], "log": [re.sub(r"[*`]", "", a) for a in acts], "tasks": tasks}).replace("<", "\\u003c")
-    shutil.copy(ASSETS / "app.js", SITE / "app.js")
+    for fn in ("app.js", "people.js", "chat.js", "chat.css"): shutil.copy(ASSETS / fn, SITE / fn)
+    chat_blob = json.dumps({"desks": [{k: d[k] for k in ("key", "name", "state")} for d in sorted(desk_data, key=lambda d: list(NAMES).index(d["key"]))]}).replace("<", "\\u003c")
+    (SITE / "chat.html").write_text((ASSETS / "chat.html").read_text().replace("__DATA__", chat_blob))
     for fn in ("manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "login.html"):
         if (ASSETS / fn).exists(): shutil.copy(ASSETS / fn, SITE / fn)
-    extra = f'<script type="application/json" id="hqdata">{blob}</script><script src="app.js"></script>'
-    body = (LIVE + f'<h2>Needs your decision ({len(appr)})</h2><div id="needs"></div>'
-            '<div id="tasks"></div>'
-            '<h2>The office: 16 desks</h2><div class="grid" id="desks"></div>'
+    extra = f'<script type="application/json" id="hqdata">{blob}</script><script src="people.js"></script><script src="app.js"></script>'
+    body = (LIVE + '<div id="tasks"></div>'
             '<h2>Today\'s work log</h2><div class="card" id="worklog"></div>'
             f'<h2>Made by the studios</h2><div class="grid">{gallery}</div>'
-            f'<h2>Numbers</h2><div class="card small">{mlinks}</div>'
-            '<h2>How to give work</h2><div class="card small"><p>Open the ag-hq folder in Claude Code and type <code>/hq-week</code>, or ask Claude: "HQ: &lt;desk&gt; se ye kaam karwao". Approve items by telling Claude yes/no; nothing is published or sent without you.</p></div>')
+            f'<h2>Numbers</h2><div class="card small">{mlinks}</div>')
     (SITE / "index.html").write_text(page("AzanGuru HQ · Office", body, extra))
     print("built", sum(1 for _ in SITE.rglob("*") if _.is_file()), "files")
 

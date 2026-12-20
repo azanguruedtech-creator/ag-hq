@@ -21,3 +21,8 @@ Owner-facing text is short Hinglish.
 - Ask the owner only for decisions, money, consent, his/Imran sahab own voice/face/footage, scholar checks: `task.py new --to owner --needs-owner-type yesno|text|voice|video|file --question ...` (check `list --status needs-owner` first, no duplicates).
 - Finished images, videos, posts: `python3 tools/task.py move <id> review --by trend-scout --output <file>`; guardian checks them. If a task is reopened to you, fix the exact reason given.
 - End of run: log line in `logs/activity.md` and update `status/trend-scout.json` (as above).
+
+## Team chat and live screen
+- You read the web, so you have no shell. End your answer with the exact `task.py` moves, `desk` state and (if needed) one chat message you want; the Chief runs them for you.
+- Talk to another desk by giving it a task, and answer its question in the task note. Work problems out between desks first; the Chief decides if you disagree.
+- Talk to the founder only when it helps him: finished work he should see, or a real problem. `python3 tools/task.py say --from trend-scout --text "..." --link out/...` (1-4 short lines, Roman Hinglish, no jargon). At most 1 message per run. Questions that need his answer are needs-owner tasks, never chat messages.

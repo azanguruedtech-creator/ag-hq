@@ -214,14 +214,23 @@ function renderOther(){var el=$('other');if(!el)return;el.replaceChildren();var 
  if((d.learning_7d||[]).length){var tb=h('table');d.learning_7d.forEach(function(r){var tr=tb.insertRow();tr.insertCell().textContent=r.type;tr.insertCell().textContent=r.users+' learners';tr.insertCell().textContent=r.hours+' hrs'});el.append(h('div',{class:'card wrap',style:'margin-top:10px'},h('div',{class:'small'},'Learning, last 7 days'),tb))}}
 
 /* ---------- desks / needs / tasks ---------- */
-var LBL={working:'Working',done:'Done',waiting:'Needs you',idle:'Not started'};
+var LBL={working:'Working',done:'Done',waiting:'Needs you',idle:'Free'};
 function deskDlg(d){var n=[h('div',{class:'val'},LBL[d.state]||d.state),h('div',{class:'bar'},h('i',{style:'width:'+(+d.progress||0)+'%'})),
   h('dl',null,h('dt',null,'Task'),h('dd',null,d.task||'–'),h('dt',null,'Progress'),h('dd',null,(d.progress||0)+'%'),h('dt',null,'Needs'),h('dd',null,d.needs||'Kuch nahi'),h('dt',null,'Updated'),h('dd',null,d.updated||'–'))];
  if(d.docs.length){var p=h('p');d.docs.forEach(function(l,i){if(i)p.append(' · ');p.append(h('a',{href:l[1]},l[0]))});n.push(h('h4',null,'Docs'),p)}
  n.push(h('h4',null,'Last log lines'));if(d.log.length){var u=h('ul',{class:'feed'});d.log.forEach(function(l){u.append(h('li',null,l))});n.push(u)}else n.push(h('div',{class:'small'},'Is desk ki koi log line nahi.'));
+ n.unshift(HQPeople.node(HQPeople.desk(d.key,d.state,!officeOpen()),'sc'),h('p',null,h('a',{class:'msgto',href:'chat.html?to='+d.key},'Message '+d.name)));
  openDlg(d.name,n)}
-function renderDesks(){var el=$('desks');if(!el)return;(HQ.desks||[]).forEach(function(d){el.append(h('button',{class:'cardbtn desk-btn',on:{click:function(){deskDlg(d)}}},
-  h('div',{class:'top',style:'display:flex;justify-content:space-between;gap:8px'},h('b',null,d.name),h('span',{class:'pill '+d.state},LBL[d.state]||d.state)),h('div',{class:'bar'},h('i',{style:'width:'+(+d.progress||0)+'%'})),h('div',{class:'small'},d.task||''),d.needs?h('div',{class:'needs'},'Needs: '+d.needs):null))})}
+function officeOpen(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).split(':'),m=+p[0]*60+ +p[1];return m>=555&&m<1200}
+function renderDesks(){var el=$('desks');if(!el)return;el.replaceChildren();var open=officeOpen(),hr=$('hours');if(hr)hr.textContent=open?'Open till 8:00 PM':'Closed. Opens 9:15 AM';
+ (HQ.desks||[]).forEach(function(d){var say=d.state==='waiting'?(d.needs||d.task):d.task;
+  el.append(h('button',{class:'cardbtn person',on:{click:function(){deskDlg(d)}}},HQPeople.node(HQPeople.desk(d.key,d.state,!open),'sc'),
+   h('span',{class:'ph'},h('b',null,d.name),h('span',{class:'pill '+d.state},LBL[d.state]||d.state)),say?h('span',{class:'ps'},say):null))})}
+var chatN=0;
+function chatBtn(){var c=$('chatgo');if(!c)return;c.replaceChildren(h('a',{class:'chatgo',href:'chat.html'},h('span',{class:'faces'},['chief-of-staff','image-studio','video-studio'].map(function(k){return HQPeople.node(HQPeople.head(k),'fc')})),h('span',{class:'ct'},h('b',null,'Team chat'),h('span',null,S.chatQ?S.chatQ+' sawaal aapke jawab ke intezaar mein':'Chief se baat karein, kaam dein')),chatN?h('span',{class:'nb'},chatN>99?'99+':String(chatN)):null))}
+function loadChat(){var seen=0;try{seen=+localStorage.getItem('hq_chat_seen')||0}catch(e){}
+ fetch('api/chat?after='+seen,{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json()}).then(function(d){if(!d.ok)return;chatN=d.items.filter(function(i){return i.kind!=='upd'&&i.from!=='owner'}).length;S.chatQ=(d.queue||[]).length;chatBtn();
+  var ch=false;(HQ.desks||[]).forEach(function(k){var v=(d.desks||{})[k.key];if(v&&v!==k.state){k.state=v;ch=true}});if(ch)renderDesks()}).catch(function(){})}
 /* ---------- inbox (phone -> office) ---------- */
 var ANSWERED={};
 function loadRecent(){fetch('api/inbox?action=recent',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
@@ -264,14 +273,6 @@ function answerArea(taskId,kind){return answerForm(taskId,kind||'yesno')}
 function needKey(q,i){var s=0;for(var k=0;k<q.length;k++)s=(s*31+q.charCodeAt(k))|0;return 'need-'+i+'-'+(s>>>0).toString(16)}
 function needKind(q){return /voice|record|audio/i.test(q)?'voice':/video/i.test(q)?'video':/upload|file|photo|logo|image/i.test(q)?'file':/approve|yes|no\?|ok\?/i.test(q)?'yesno':'text'}
 function needDlg(q,key){openDlg('Needs you',[h('div',{class:'val'},q),h('dl',null,h('dt',null,'Kya karein'),h('dd',null,'Neeche se jawab bhejo. Office apne agle run mein ise utha lega. Kuch publish ya send nahi hota jab tak aap haan na bolo.')),answerArea(key,needKind(q))])}
-function giveWork(){var desks=[['chief-of-staff','Chief of Staff decides']].concat((HQ.desks||[]).filter(function(d){return d.key!=='chief-of-staff'}).map(function(d){return [d.key,d.name]}));
- var sel=h('select',{style:'width:100%'},desks.map(function(d){return h('option',{value:d[0]},d[1])})),title=h('input',{type:'text',maxlength:'200',placeholder:'Title (chhota)',style:'width:100%;box-sizing:border-box'}),
-  text=h('textarea',{rows:'4',placeholder:'Details: kya karwana hai',style:'width:100%;box-sizing:border-box'}),pr=h('select',null,[['normal','Normal'],['high','High'],['low','Low']].map(function(p){return h('option',{value:p[0]},p[1])})),
-  file=null,fi=h('input',{type:'file',accept:'.webm,.ogg,.mp3,.m4a,.wav,.aac,.mp4,.mov,.jpg,.jpeg,.png,.webp,.heic,.pdf'}),msg=h('div',{class:'small',role:'status'}),bar=h('progress',{max:'100',value:'0',style:'width:100%;display:none'}),send=h('button',{type:'button',class:'primary'},'Send to office');
- fi.addEventListener('change',function(){file=fi.files[0]||null});
- send.addEventListener('click',function(){if(!title.value.trim()){msg.textContent='Title likho.';return}var fd=new FormData();fd.append('to',sel.value);fd.append('title',title.value.trim());fd.append('text',text.value.slice(0,8000));fd.append('priority',pr.value);if(file)fd.append('file',file,file.name);
-  send.disabled=true;bar.style.display=file?'block':'none';msg.textContent='Sending…';xhrSend('task',fd,bar,function(err){if(err){msg.textContent='Error: '+err;send.disabled=false;return}msg.textContent='Received ✓ — office next run me uthayega';loadRecent()})});
- openDlg('Give work',[h('dl',null,h('dt',null,'Kya hai'),h('dd',null,'Office ko naya kaam do. Kisi desk ko chuno, ya Chief of Staff ko decide karne do.')),h('div',null,'Desk'),sel,h('div',{style:'margin-top:8px'},'Title'),title,h('div',{style:'margin-top:8px'},'Details'),text,h('div',{style:'margin-top:8px'},'Priority'),pr,h('div',{style:'margin-top:8px'},'Optional file'),fi,h('div',{style:'margin-top:8px'},'Or record a voice note'),recorder(function(f){file=f}),h('div',{class:'btns act',style:'margin-top:10px'},send),bar,msg])}
 function renderNeeds(){var el=$('needs');if(!el)return;if(!(HQ.needs||[]).length){el.append(h('div',{class:'empty'},'Abhi koi decision pending nahi.'));return}
  HQ.needs.forEach(function(q,i){var k=needKey(q,i);el.append(h('button',{class:'alert','data-need':k,on:{click:function(){needDlg(q,k)}}},h('b',{class:'ans'}),q))})}
 var COLS=['open','doing','review','needs-owner','blocked','done'];
@@ -286,9 +287,9 @@ function renderLog(){var el=$('worklog');if(!el)return;var u=h('ul',{class:'feed
 /* ---------- boot ---------- */
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDlg()});
 document.querySelectorAll('[data-info]').forEach(function(b){b.addEventListener('click',function(){explain(EX[b.getAttribute('data-info')])})});
-var gw=$('givework');if(gw)gw.append(h('button',{class:'primary giveb',on:{click:giveWork}},'Give work'));
+chatBtn();loadChat();setInterval(loadChat,60000);
 renderDesks();renderNeeds();loadRecent();renderTasks();renderLog();
 renderAll();loadLive();loadSlow();
 setInterval(loadLive,60000);setInterval(loadSlow,300000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)loadLive()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){loadLive();loadChat()}});
 })();
