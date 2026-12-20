@@ -2,23 +2,44 @@
  "id": "20261221-020111-founder-story-hq-link-aur-pehle-ke-input",
  "title": "Founder story: HQ link aur pehle ke input ki pushti",
  "from": "owner",
- "to": "trend-scout",
- "status": "open",
+ "to": "guardian",
+ "status": "done",
  "priority": "normal",
  "brief": "Chat/HQ record mein founder ka dala link aur Trend Scout ka pichhla input dhoondho; exact URL + kya verify hota hai + source LinkedIn Brand ko do. Nayi web search nahi.",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/trends/founder-link-check-20261221.md"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": "20261221-020002-d75d15ce",
  "created": "2026-12-21T02:01:11+05:30",
- "updated": "2026-12-21T02:01:11+05:30",
+ "updated": "2026-12-21T02:01:40+05:30",
  "history": [
   {
    "at": "2026-12-21T02:01:11+05:30",
    "by": "owner",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-21T02:01:29+05:30",
+   "by": "trend-scout",
+   "event": "move",
+   "note": "open -> doing. "
+  },
+  {
+   "at": "2026-12-21T02:01:29+05:30",
+   "by": "trend-scout",
+   "event": "move",
+   "note": "doing -> review. Link records mein nahi mila"
+  },
+  {
+   "at": "2026-12-21T02:01:40+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. PASS: koi invented claim nahi, sirf gap likha"
   }
- ]
+ ],
+ "maker": "trend-scout"
 }
