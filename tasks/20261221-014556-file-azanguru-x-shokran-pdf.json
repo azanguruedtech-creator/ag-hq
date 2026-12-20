@@ -1,0 +1,24 @@
+{
+ "id": "20261221-014556-file-azanguru-x-shokran-pdf",
+ "title": "File: AzanGuru x Shokran.pdf",
+ "from": "owner",
+ "to": "investor-readiness",
+ "status": "open",
+ "priority": "normal",
+ "brief": "Founder ne PDF 'AzanGuru x Shokran.pdf' bheji (bina text ke). attachment on server: 20261221-014522-ef98ce0b.pdf, needs a local session. Content guess nahi karna; local session me padhkar founder se poochna ki isse kya karna hai.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": "20261221-014522-ef98ce0b",
+ "created": "2026-12-21T01:45:56+05:30",
+ "updated": "2026-12-21T01:45:56+05:30",
+ "history": [
+  {
+   "at": "2026-12-21T01:45:56+05:30",
+   "by": "owner",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}
