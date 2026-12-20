@@ -2,23 +2,38 @@
  "id": "20261221-050847-search-console-redirect-alert-check-kare",
  "title": "Search Console redirect alert check karein",
  "from": "owner",
- "to": "seo-blog",
- "status": "open",
+ "to": "guardian",
+ "status": "done",
  "priority": "normal",
  "brief": "Founder ke screenshot mein Search Console alert: 'Page with redirect' sitemap indexing. Findings do: kaunse URLs redirect, sitemap update chahiye?, next step. Koi site change/publish nahi. Screenshot on server: /var/www/ag_hq/htdocs/data/up/20261221-0507-88c30b6fe510ecf2.png (needs local session).",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/seo/redirect-alert-2026-12-21.md"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": "20261221-050730-cf94f995",
  "created": "2026-12-21T05:08:47+05:30",
- "updated": "2026-12-21T05:08:47+05:30",
+ "updated": "2026-12-21T05:10:36+05:30",
  "history": [
   {
    "at": "2026-12-21T05:08:47+05:30",
    "by": "owner",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-21T05:10:16+05:30",
+   "by": "seo-blog",
+   "event": "move",
+   "note": "open -> review. Screenshot server-only, azanguru.com fetch blocked, OpenSEO not connected: redirecting URLs unknown. Cause checklist + next steps."
+  },
+  {
+   "at": "2026-12-21T05:10:36+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. checked"
   }
- ]
+ ],
+ "maker": "seo-blog"
 }

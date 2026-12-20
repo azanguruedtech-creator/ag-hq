@@ -54,3 +54,5 @@
 - 02:28 cloud founder-requests: 1 chat task (Social Publisher connection) MAC: task banaya for chief-of-staff, cloud mein koi kaam nahi
 - 02:30 IST cloud founder-requests: Ramzan reel v3 (label, hook, tight cuts) banaya, guardian PASS; zwaad/transition limits noted
 - 04:38 cloud founder-requests: publish order (v5 AI video FB+IG 7am) logged as task, not published (cloud rule); video confirmed in chat
+- 2026-12-21 guardian: redirect alert draft (out/seo/redirect-alert-2026-12-21.md) PASS, task 20261221-050847 done; brand_check.py image-only, manual check used; nothing published
+- 05:11 cloud founder-requests: 2 tasks (SEO redirect findings draft, guardian pass; Group reminder for 22 Dec set)

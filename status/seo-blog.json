@@ -1,8 +1,8 @@
 {
-  "state": "working",
-  "progress": 50,
+  "state": "waiting",
+  "progress": 0,
   "task": "Search Console redirect check",
-  "needs": "",
+  "needs": "Search Console Examples list ya azanguru.com allow",
   "updated": "2026-12-21",
-  "since": "2026-12-21T05:08:51+05:30"
+  "since": "2026-12-21T05:11:28+05:30"
 }
