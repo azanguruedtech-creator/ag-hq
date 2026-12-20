@@ -50,6 +50,10 @@ dialog{border:0;border-radius:16px;padding:0;margin:auto;width:min(640px,calc(10
 .dh{display:flex;align-items:center;gap:10px;padding:12px 12px 8px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}.dh b{flex:1}.dh button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff}
 .db{padding:10px 18px 20px;overflow-wrap:anywhere}.db h2{font-size:19px}.db h3,.db h4{font-size:16px}.db table{border-collapse:collapse;font-size:14px}.db td,.db th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.db .wrap{overflow-x:auto}
 .ql{display:flex;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 0;align-items:center}.ql .av{width:38px;height:38px}.ql small{display:block;color:var(--mut)}
+#recbar{display:flex;align-items:center;gap:6px}#recbar[hidden]{display:none}#recbar+.row{display:none}#recbar[hidden]+.row{display:flex}
+.rl{flex:1;display:flex;align-items:center;gap:10px;min-width:0;height:44px;padding:0 14px;border-radius:22px;background:#fdf0ee;color:#7a2118;font-size:15px}.rl b{font-variant-numeric:tabular-nums}
+#rdot{width:10px;height:10px;border-radius:50%;background:#c0392b;animation:bl 1.2s infinite}#recbar.paused #rdot{animation:none;background:#b6c1bb}#recbar.paused .rl{background:#f1f4f2;color:var(--mut)}
+textarea:disabled{opacity:.7}
 @media(max-width:819px){#side{display:none;width:100%;border:0}body.list #side{display:flex}body.list #pane{display:none}#tolist{display:block}}
 @media(min-width:820px) and (max-width:1050px){#side{width:310px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}

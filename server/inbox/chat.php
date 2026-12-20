@@ -20,6 +20,12 @@ function out(int $code, array $body): void { http_response_code($code); echo jso
 if (!is_file('/etc/ag-hq/chat.enabled')) out(503, ['ok' => false, 'error' => 'Chat is switched off']);
 if ((string)($_SERVER['REMOTE_USER'] ?? '') === '') out(401, ['ok' => false, 'error' => 'Login required']);
 
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && isset($_GET['draft'])) {   // voice note turned into text for the message box
+	$id = (string)$_GET['draft'];
+	if (!preg_match('/^[a-z0-9]{8,32}$/', $id)) out(400, ['ok' => false, 'error' => 'Bad id']);
+	$d = json_decode((string)@file_get_contents(CHAT . "/drafts/$id.json"), true);
+	out(200, is_array($d) ? $d : ['ok' => true, 'pending' => true]);
+}
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
 	$after = max(0, (int)($_GET['after'] ?? 0));
 	$items = [];
@@ -63,10 +69,12 @@ if (!empty($_FILES['audio']['name'])) {
 	$audio = "$cid.$ext";
 	if (!move_uploaded_file($f['tmp_name'], CHAT . "/in/$audio")) out(500, ['ok' => false, 'error' => 'Could not save voice note']);
 }
+$draft = ($_POST['draft'] ?? '') === '1';
+if ($draft && $audio === '') out(400, ['ok' => false, 'error' => 'No audio']);
 if ($text === '' && $btn === '' && $audio === '') out(400, ['ok' => false, 'error' => 'Kuch likhein']);
 
 $now = new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata'));
-$rec = ['cid' => $cid, 'at' => $now->format(DATE_ATOM), 'to' => $to, 'room' => $room, 'btn' => $btn, 'ref' => $ref, 'text' => $text, 'audio' => $audio];
+$rec = ['cid' => $cid, 'at' => $now->format(DATE_ATOM), 'to' => $to, 'room' => $room, 'btn' => $btn, 'ref' => $ref, 'text' => $text, 'audio' => $audio, 'draft' => $draft];
 $name = CHAT . '/in/' . $now->format('Ymd-His-v') . "-$cid.json";
 if (file_put_contents("$name.tmp", json_encode($rec, JSON_UNESCAPED_UNICODE)) === false || !rename("$name.tmp", $name)) out(500, ['ok' => false, 'error' => 'Could not save']);
 out(200, ['ok' => true]);

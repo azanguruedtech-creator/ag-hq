@@ -111,15 +111,36 @@ text.addEventListener('keydown',function(e){if(tagList.length){if(e.key==='Arrow
  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();send()}});
 $('composer').addEventListener('submit',function(e){e.preventDefault();send()});
 function send(){var t=text.value.trim();if(!t)return;var o={text:t,to:reply||room?'':tagged(t).join(',')};if(reply){o.ref=reply.id;o.btn=reply.btn}text.value='';reply=null;fit();ctx();say(o)}
-var mr=null,chunks=[],t0=0,tick=null;
-$('mic').addEventListener('click',function(){if(mr&&mr.state==='recording'){mr.stop();return}
+/* voice: record, pause, then the words appear in the box to check and edit; nothing is sent until Send */
+var mr=null,chunks=[],used=0,from=0,tick=null,keep=false;
+function secs(){return used+(mr&&mr.state==='recording'?Date.now()-from:0)}
+function recUi(on){$('recbar').hidden=!on;$('recbar').classList.remove('paused');$('rstate').textContent='Recording';$('rpause').setAttribute('aria-label','Pause');$('rpause').innerHTML='<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>'}
+function showTime(){var n=Math.floor(secs()/1000);$('rtime').textContent=Math.floor(n/60)+':'+('0'+n%60).slice(-2);if(n>=300)finish(true)}
+function finish(k){if(!mr||mr.state==='inactive')return;keep=k;if(mr.state==='recording')used+=Date.now()-from;mr.stop()}
+$('mic').addEventListener('click',function(){if(mr&&mr.state!=='inactive')return;
  if(!navigator.mediaDevices||!window.MediaRecorder){dlg('Voice',el('div','db','Is browser mein recording nahi chalti. Keyboard ka mic istemaal karein.'));return}
- navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){var mt=['audio/mp4','audio/webm','audio/ogg'].filter(function(x){return MediaRecorder.isTypeSupported(x)})[0];mr=mt?new MediaRecorder(s,{mimeType:mt}):new MediaRecorder(s);chunks=[];
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){var mt=['audio/mp4','audio/webm','audio/ogg'].filter(function(x){return MediaRecorder.isTypeSupported(x)})[0];mr=mt?new MediaRecorder(s,{mimeType:mt}):new MediaRecorder(s);chunks=[];used=0;keep=false;
   mr.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
-  mr.onstop=function(){clearInterval(tick);s.getTracks().forEach(function(x){x.stop()});$('mic').classList.remove('rec');$('mic').setAttribute('aria-label','Record a voice message');ctx();var ty=mr.mimeType||'audio/webm',ex=/mp4/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm';if(Date.now()-t0<900)return;
-   var o={audio:new File([new Blob(chunks,{type:ty})],'v.'+ex,{type:ty})};if(reply)o.ref=reply.id;reply=null;ctx();say(o)};
-  mr.start();t0=Date.now();$('mic').classList.add('rec');$('mic').setAttribute('aria-label','Stop and send');var show=function(){var n=Math.floor((Date.now()-t0)/1000);text.placeholder='Recording '+Math.floor(n/60)+':'+('0'+n%60).slice(-2)+' · tap to send';if(n>=300)mr.stop()};show();tick=setInterval(show,500)
+  mr.onstop=function(){clearInterval(tick);s.getTracks().forEach(function(x){x.stop()});recUi(false);var ty=mr.mimeType||'audio/webm',ex=/mp4/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm';
+   if(!keep||used<900){fit();return}
+   toText(new File([new Blob(chunks,{type:ty})],'v.'+ex,{type:ty}))};
+  mr.start();from=Date.now();recUi(true);showTime();tick=setInterval(showTime,500)
  }).catch(function(){dlg('Mic',el('div','db','Mic ki permission nahi mili. Browser settings mein allow karein.'))})});
+$('rpause').addEventListener('click',function(){if(!mr)return;var b=$('recbar');
+ if(mr.state==='recording'&&mr.pause){used+=Date.now()-from;mr.pause();b.classList.add('paused');$('rstate').textContent='Ruka hua';this.setAttribute('aria-label','Continue recording');this.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>'}
+ else if(mr.state==='paused'){mr.resume();from=Date.now();recUi(true)}});
+$('rdone').addEventListener('click',function(){finish(true)});
+$('rcancel').addEventListener('click',function(){finish(false)});
+function toText(file){var id=cid(),f=new FormData(),before=text.value,tries=0;f.append('cid',id);f.append('draft','1');f.append('audio',file,file.name);
+ text.disabled=true;text.placeholder='Aapki baat likh raha hoon…';$('mic').hidden=true;
+ var done=function(t,err){text.disabled=false;if(t){text.value=(before.trim()?before.replace(/\s*$/,' '):'')+t.trim()}else text.value=before;ctx();fit();text.focus();text.setSelectionRange(text.value.length,text.value.length);
+  if(err)dlg('Voice',el('div','db',err))};
+ fetch('api/chat',{method:'POST',body:f,credentials:'same-origin',headers:{'X-AG-HQ':'1'}}).then(function(r){if(r.redirected||r.status===401){location.href='login.html';throw 0}return r.json()}).then(function(d){if(!d.ok)throw{m:d.error};
+  (function ask(){fetch('api/chat?draft='+id,{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+   if(d.pending){if(++tries<90)return setTimeout(ask,1000);throw{m:'Abhi likh nahi paaya. Dobara bolein, ya hath se likhein.'}}
+   if(!d.ok)throw{m:d.error==='silent'?'Recording mein awaaz nahi aayi. Mic check karke dobara bolein.':'Abhi likh nahi paaya. Dobara bolein, ya hath se likhein.'};done(d.text)
+  }).catch(function(e){done('',(e&&e.m)||'Network nahi mila. Dobara try karein.')})})()
+ }).catch(function(e){done('',(e&&e.m)||'Network nahi mila. Dobara try karein.')})}
 function pick(f,accept){fileFor=f;var i=$('file');i.value='';i.accept=accept||'.webm,.ogg,.mp3,.m4a,.wav,.aac,.mp4,.mov,.jpg,.jpeg,.png,.webp,.heic,.pdf';i.click()}
 $('attach').addEventListener('click',function(){pick({to:room||tagged(text.value)[0]||CHIEF})});
 $('file').addEventListener('change',function(){var f=this.files[0];if(!f)return;var fd=new FormData(),act,note=text.value.trim();fd.append('file',f,f.name);

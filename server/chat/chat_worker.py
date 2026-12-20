@@ -296,6 +296,15 @@ class Chat:
         tags = [k for k in dict.fromkeys(str(m.get("to", "")).split(",")) if k in NAMES] if not self.room else []
         to = self.room or (tags[0] if len(tags) == 1 else "")
         voice = False
+        if m.get("draft"):  # only turn speech into text for his message box; nothing goes into the chat
+            with as_web():
+                with open(CHAT + "/in/" + os.path.basename(m["audio"]), "rb") as f: raw = f.read()
+            r = self.llm({"op": "transcribe", "ext": m["audio"].rsplit(".", 1)[-1], "audio": base64.b64encode(raw).decode()})
+            if not os.path.isdir(CHAT + "/drafts"):
+                os.makedirs(CHAT + "/drafts", 0o750)
+                if os.geteuid() == 0: os.chown(CHAT + "/drafts", 0, grp.getgrnam("aghq").gr_gid)
+            atomic("%s/drafts/%s.json" % (CHAT, m["cid"]), json.dumps({"ok": True, "text": r["text"]} if r.get("ok") else {"ok": False, "error": "silent" if r.get("error") == "silent" else "failed"}, ensure_ascii=False))
+            return
         if m.get("audio"):
             self.set_typing(self.room or CHIEF)
             with as_web():
@@ -636,6 +645,8 @@ RULES: never use the word lifetime; call to action is "Join Course"; no Quran re
                 with as_web():
                     for f in glob.glob(CHAT + "/in/done/*"):
                         if time.time() - os.path.getmtime(f) > 172800: os.unlink(f)
+                for f in glob.glob(CHAT + "/drafts/*.json"):
+                    if time.time() - os.path.getmtime(f) > 3600: os.unlink(f)
             try: self.step()
             except Exception: log("step", traceback.format_exc()[-1500:]); time.sleep(5)
             time.sleep(0.7)
