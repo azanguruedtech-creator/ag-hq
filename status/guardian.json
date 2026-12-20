@@ -1,7 +1,8 @@
 {
- "state": "done",
- "progress": 100,
- "task": "19 Dec re-check: week-v3 PASS, caption PASS, queue WARN, ai-raay scripts WARN, plan WARN, approve 17/21 Dec tasks FAIL (v2 output), Ramzan reel video pending",
- "needs": "Owner: Mac par Ramzan video dekho, Ramzan date do, approve v3 par; content-strategist: 17/21 Dec task output v3 karein",
- "updated": "2026-12-19"
+  "state": "working",
+  "progress": 50,
+  "task": "Board ke purane/duplicate kaam ki list",
+  "needs": "",
+  "updated": "2026-12-20",
+  "since": "2026-12-20T23:01:46+05:30"
 }
