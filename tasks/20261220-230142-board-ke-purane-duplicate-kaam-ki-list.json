@@ -3,7 +3,7 @@
  "title": "Board ke purane/duplicate kaam ki list",
  "from": "owner",
  "to": "guardian",
- "status": "open",
+ "status": "review",
  "priority": "normal",
  "brief": "Khule kaam dekho; purane/duplicate ki chhoti list out/guardian/ mein, har item ka kaaran. Board par kuch band/edit nahi.",
  "inputs": [],
@@ -12,13 +12,26 @@
  "due": null,
  "ref": "20261220-230034-052d6104",
  "created": "2026-12-20T23:01:42+05:30",
- "updated": "2026-12-20T23:01:42+05:30",
+ "updated": "2026-12-20T23:02:07+05:30",
  "history": [
   {
    "at": "2026-12-20T23:01:42+05:30",
    "by": "owner",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-20T23:01:50+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "open -> doing. "
+  },
+  {
+   "at": "2026-12-20T23:02:07+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "doing -> review. "
   }
- ]
+ ],
+ "maker": "guardian"
 }

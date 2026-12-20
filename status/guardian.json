@@ -1,8 +1,8 @@
 {
-  "state": "working",
-  "progress": 50,
+  "state": "idle",
+  "progress": 0,
   "task": "Board ke purane/duplicate kaam ki list",
   "needs": "",
   "updated": "2026-12-20",
-  "since": "2026-12-20T23:01:46+05:30"
+  "since": "2026-12-20T23:02:07+05:30"
 }
