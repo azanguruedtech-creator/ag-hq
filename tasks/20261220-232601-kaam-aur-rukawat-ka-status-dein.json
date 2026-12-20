@@ -3,22 +3,30 @@
  "title": "Kaam aur rukawat ka status dein",
  "from": "owner",
  "to": "seo-blog",
- "status": "open",
+ "status": "done",
  "priority": "normal",
  "brief": "Founder ne SEO & Blog desk ki haazri/status manga. Apna kaam, drafts, blockers ka chhota status. Naya draft/publish nahi.",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/seo/status-2026-12-20.md"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": "20261220-232451-cc9e6646",
  "created": "2026-12-20T23:26:01+05:30",
- "updated": "2026-12-20T23:26:01+05:30",
+ "updated": "2026-12-20T23:26:16+05:30",
  "history": [
   {
    "at": "2026-12-20T23:26:01+05:30",
    "by": "owner",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-20T23:26:16+05:30",
+   "by": "seo-blog",
+   "event": "move",
+   "note": "open -> done. Status posted"
   }
  ]
 }

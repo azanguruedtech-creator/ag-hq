@@ -1,8 +1,8 @@
 {
-  "state": "working",
-  "progress": 50,
+  "state": "idle",
+  "progress": 0,
   "task": "Ramzan reel preview",
   "needs": "",
   "updated": "2026-12-20",
-  "since": "2026-12-20T23:26:04+05:30"
+  "since": "2026-12-20T23:26:16+05:30"
 }

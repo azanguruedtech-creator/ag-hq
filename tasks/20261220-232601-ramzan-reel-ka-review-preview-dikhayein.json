@@ -3,22 +3,30 @@
  "title": "Ramzan reel ka review preview dikhayein",
  "from": "owner",
  "to": "video-studio",
- "status": "open",
+ "status": "done",
  "priority": "high",
  "brief": "Founder ne 17 Dec Ramzan reel nahi dekhi; chat mein dekhna chahte hain. Mac par AG-video-17Dec/ramzan_reel.mp4 review ke qaabil dikhayein ya agla step batayein. Publish nahi.",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/video/2026-12-17-ramzan-reel-review-note.md"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": "20261220-232451-bdc92e4b",
  "created": "2026-12-20T23:26:01+05:30",
- "updated": "2026-12-20T23:26:01+05:30",
+ "updated": "2026-12-20T23:26:16+05:30",
  "history": [
   {
    "at": "2026-12-20T23:26:01+05:30",
    "by": "owner",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-20T23:26:16+05:30",
+   "by": "video-studio",
+   "event": "move",
+   "note": "open -> done. Reel Mac par; upload ke liye local session chahiye. Note: out/video/2026-12-17-ramzan-reel-review-note.md"
   }
  ]
 }
