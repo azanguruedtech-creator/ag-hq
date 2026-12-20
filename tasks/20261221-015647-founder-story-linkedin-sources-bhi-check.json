@@ -3,7 +3,7 @@
  "title": "Founder story: LinkedIn sources bhi check karein",
  "from": "owner",
  "to": "linkedin-brand",
- "status": "open",
+ "status": "doing",
  "priority": "normal",
  "brief": "Founder story research (task 20261221-014605-founder-story-q2-q4-research-se-drafts) aage badhao: LinkedIn par Sufiyan Safe aur AzanGuru ke pages/posts dhoondho. Public links, dates aur har source se mile founder/company facts note karo; purana data 'purana' mark karo, kuch assume mat karo, jo verify na ho use alag likho. Founder: 'LinkedIn pe hi search kar lein Sufiyan, Sufiyan Safe aur Azan Guru page, wahan kaafi cheezein milengi.' Output out/linkedin/ me, research-based mark, guardian review.",
  "inputs": [],
@@ -12,13 +12,19 @@
  "due": null,
  "ref": "20261221-015540-4f3038a9",
  "created": "2026-12-21T01:56:47+05:30",
- "updated": "2026-12-21T01:56:47+05:30",
+ "updated": "2026-12-21T01:56:54+05:30",
  "history": [
   {
    "at": "2026-12-21T01:56:47+05:30",
    "by": "owner",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-21T01:56:54+05:30",
+   "by": "linkedin-brand",
+   "event": "move",
+   "note": "open -> doing. "
   }
  ]
 }
