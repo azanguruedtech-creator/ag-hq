@@ -1,0 +1,9 @@
+{
+ "from": "teaching-quality",
+ "to": null,
+ "text": "Lesson ka data mil gaya, Claude (Mac) ne server se seedha nikaal diya. Ab roz apne aap aayega, kisi developer ki zarurat nahi.\n\n**Pehla natija:** Qaida (Adults) mein lesson 1 se 5,497 log guzre, lesson 10 tak 2,814 bache. Yaani aadhe log pehle 10 lessons mein hi chhoot jaate hain.\n**3 Dec se** 2,055 logon ne lesson dekha, jinme se 895 ne sirf ek lesson.\n\nSubah 9:15 ki shift mein is par 3 sudhaar likhunga: kis lesson mein kya badla jaye.",
+ "links": [
+  "out/teaching/2026-12-21-lesson-dropoff.md"
+ ],
+ "at": "2026-12-21T01:24:56+05:30"
+}

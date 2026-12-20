@@ -30,7 +30,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
 	$pub = json_decode((string)@file_get_contents(CHAT . '/public.json'), true) ?: [];
 	clearstatcache();
 	out(200, ['ok' => true, 'alive' => time() - (int)@filemtime(CHAT . '/heartbeat') < 100, 'typing' => $pub['typing'] ?? '',
-	          'queue' => $pub['queue'] ?? [], 'desks' => $pub['desks'] ?? new stdClass(), 'epoch' => $pub['epoch'] ?? '', 'items' => $items]);
+	          'queue' => $pub['queue'] ?? [], 'desks' => $pub['desks'] ?? new stdClass(), 'jobs' => ($pub['jobs'] ?? []) ?: new stdClass(), 'epoch' => $pub['epoch'] ?? '', 'items' => $items]);
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(405, ['ok' => false, 'error' => 'POST only']);
@@ -40,8 +40,9 @@ if ($origin !== '' && $origin !== 'https://hq.azanguru.com') out(403, ['ok' => f
 
 $cid = (string)($_POST['cid'] ?? '');
 if (!preg_match('/^[a-z0-9]{8,32}$/', $cid)) out(400, ['ok' => false, 'error' => 'Bad message id']);
-$to = (string)($_POST['to'] ?? '');
-if ($to !== '' && !in_array($to, DESKS, true)) out(400, ['ok' => false, 'error' => 'Unknown desk']);
+$to = (string)($_POST['to'] ?? '');       // tagged people in the group, comma separated
+$room = (string)($_POST['room'] ?? '');   // private chat with one person; '' = group
+if (($to !== '' && array_diff(explode(',', $to), DESKS)) || ($room !== '' && !in_array($room, DESKS, true))) out(400, ['ok' => false, 'error' => 'Unknown desk']);
 $btn = (string)($_POST['btn'] ?? '');
 if (!in_array($btn, BTNS, true)) out(400, ['ok' => false, 'error' => 'Bad button']);
 $ref = (string)($_POST['ref'] ?? '');
@@ -65,7 +66,7 @@ if (!empty($_FILES['audio']['name'])) {
 if ($text === '' && $btn === '' && $audio === '') out(400, ['ok' => false, 'error' => 'Kuch likhein']);
 
 $now = new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata'));
-$rec = ['cid' => $cid, 'at' => $now->format(DATE_ATOM), 'to' => $to, 'btn' => $btn, 'ref' => $ref, 'text' => $text, 'audio' => $audio];
+$rec = ['cid' => $cid, 'at' => $now->format(DATE_ATOM), 'to' => $to, 'room' => $room, 'btn' => $btn, 'ref' => $ref, 'text' => $text, 'audio' => $audio];
 $name = CHAT . '/in/' . $now->format('Ymd-His-v') . "-$cid.json";
 if (file_put_contents("$name.tmp", json_encode($rec, JSON_UNESCAPED_UNICODE)) === false || !rename("$name.tmp", $name)) out(500, ['ok' => false, 'error' => 'Could not save']);
 out(200, ['ok' => true]);

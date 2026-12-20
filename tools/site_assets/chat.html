@@ -11,27 +11,34 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="chat.css">
-<title>HQ Team chat</title>
+<title>AzanGuru HQ chat</title>
 </head>
 <body>
-<header>
- <a class="back" href="index.html" aria-label="Back to office">‹</a>
- <div class="ttl"><b>HQ Team</b><span id="sub">Connecting…</span></div>
- <button id="qbtn" type="button" hidden></button>
-</header>
-<nav id="people" aria-label="Team"></nav>
-<main id="log" aria-live="polite"></main>
-<button id="down" type="button" hidden aria-label="Go to newest">↓</button>
-<form id="composer" autocomplete="off">
- <div id="ctx" hidden></div>
- <div class="row">
-  <button type="button" id="attach" class="ic" aria-label="Attach a file"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-  <textarea id="text" rows="1" maxlength="6000" placeholder="Message" aria-label="Message"></textarea>
-  <button type="button" id="mic" class="ic" aria-label="Record a voice message"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
-  <button type="submit" id="send" class="ic go" aria-label="Send" hidden><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button>
- </div>
- <input type="file" id="file" hidden>
-</form>
+<aside id="side" aria-label="Chats">
+ <div class="bar"><a class="back" href="index.html" aria-label="Back to office">‹</a><b class="brand">AzanGuru HQ</b></div>
+ <nav id="list"></nav>
+</aside>
+<section id="pane">
+ <header class="bar">
+  <button id="tolist" class="back" type="button" aria-label="All chats">‹</button>
+  <span id="face"></span>
+  <div class="ttl"><b id="who"></b><span id="sub">Connecting…</span></div>
+  <button id="qbtn" type="button" hidden></button>
+ </header>
+ <main id="log" aria-live="polite"></main>
+ <button id="down" type="button" hidden aria-label="Go to newest">↓</button>
+ <form id="composer" autocomplete="off">
+  <div id="tagbox" role="listbox" aria-label="Tag someone" hidden></div>
+  <div id="ctx" hidden></div>
+  <div class="row">
+   <button type="button" id="attach" class="ic" aria-label="Attach a file"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+   <textarea id="text" rows="1" maxlength="6000" aria-label="Message"></textarea>
+   <button type="button" id="mic" class="ic" aria-label="Record a voice message"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+   <button type="submit" id="send" class="ic go" aria-label="Send" hidden><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button>
+  </div>
+  <input type="file" id="file" hidden>
+ </form>
+</section>
 <dialog id="dlg"></dialog>
 <script type="application/json" id="hqdata">__DATA__</script>
 <script src="people.js"></script>

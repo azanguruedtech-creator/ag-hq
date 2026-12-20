@@ -17,7 +17,7 @@ if [ ! -d "$R/.git" ]; then
 fi
 run git -C "$R" pull -q --ff-only origin main
 install -d -o aghqgit -g aghqgit "$R/data" "$R/inbox/answers" "$R/inbox/tasks"
-for f in metrics live ads; do
+for f in metrics live ads lessons; do
   [ -f "$D/$f.json" ] && install -o aghqgit -g aghqgit -m 644 "$D/$f.json" "$R/data/$f.json"
 done
 for k in answers tasks; do

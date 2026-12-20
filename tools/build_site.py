@@ -18,6 +18,11 @@ FOLDER = {"chief-of-staff": "brief", "data-analyst": "data", "trend-scout": "tre
           "video-studio": "video", "image-studio": "image", "social-publisher": "social", "seo-blog": "seo",
           "performance-marketing": "ads", "lifecycle-crm": "crm", "teaching-quality": "teaching", "support-insights": "support",
           "finance": "finance", "investor-readiness": "investor", "linkedin-brand": "linkedin", "guardian": "guardian"}
+CHAT_ROLE = {"chief-of-staff": "Kaam baantna, roz ka brief, aapke faisle", "data-analyst": "Numbers aur unka matlab", "trend-scout": "Naye trends aur ideas",
+             "content-strategist": "Hooks, scripts aur captions", "video-studio": "Reels aur videos", "image-studio": "Posters, carousels, thumbnails",
+             "social-publisher": "Post ki taiyari aur schedule", "seo-blog": "Google ranking aur blogs", "performance-marketing": "Meta ads ki jaanch aur sujhav",
+             "lifecycle-crm": "Learners ke liye message drafts", "teaching-quality": "Learners kahan aur kyun rukte hain", "support-insights": "Support ke sawaalon se seekh",
+             "finance": "Kamai, kharcha, munafa", "investor-readiness": "Investor ke liye numbers aur pitch", "linkedin-brand": "Aapki LinkedIn posts", "guardian": "Har cheez ki aakhri jaanch"}
 LIVE = """<div id="money"></div><div id="chatgo"></div><section id="office"><h2>The office <span class="upd" id="hours"></span></h2><div class="officegrid" id="desks"></div></section><div id="alerts" style="margin-top:12px"></div>
 <h2>Charts</h2><div class="toolbar"><span class="upd">Period is set at the top. Tap a bar or point for values; tap again for the day's details.</span></div>
 <div class="card chartcard" id="ch1"></div><div class="card chartcard" id="ch2"></div><div class="card chartcard" id="ch3"></div>
@@ -147,7 +152,7 @@ def main():
     desk_data.sort(key=lambda d: (d["key"] != "chief-of-staff", order_.get(d["state"], 9)))
     blob = json.dumps({"desks": desk_data, "needs": [re.sub(r"[*`]", "", a) for a in appr], "log": [re.sub(r"[*`]", "", a) for a in acts], "tasks": tasks}).replace("<", "\\u003c")
     for fn in ("app.js", "people.js", "chat.js", "chat.css"): shutil.copy(ASSETS / fn, SITE / fn)
-    chat_blob = json.dumps({"desks": [{k: d[k] for k in ("key", "name", "state")} for d in sorted(desk_data, key=lambda d: list(NAMES).index(d["key"]))]}).replace("<", "\\u003c")
+    chat_blob = json.dumps({"desks": [{**{k: d[k] for k in ("key", "name", "state")}, "role": CHAT_ROLE.get(d["key"], "")} for d in sorted(desk_data, key=lambda d: list(NAMES).index(d["key"]))]}).replace("<", "\\u003c")
     (SITE / "chat.html").write_text((ASSETS / "chat.html").read_text().replace("__DATA__", chat_blob))
     for fn in ("manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "login.html"):
         if (ASSETS / fn).exists(): shutil.copy(ASSETS / fn, SITE / fn)

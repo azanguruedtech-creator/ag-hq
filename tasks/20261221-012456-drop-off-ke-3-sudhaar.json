@@ -1,0 +1,26 @@
+{
+ "id": "20261221-012456-drop-off-ke-3-sudhaar",
+ "title": "Drop-off ke 3 sudhaar",
+ "from": "chief-of-staff",
+ "to": "teaching-quality",
+ "status": "open",
+ "priority": "high",
+ "brief": "Lesson data aa gaya: ag-hq-data/data/lessons.json (roz naya) aur pehli report out/teaching/2026-12-21-lesson-dropoff.md. Ab 3 thos sudhaar likhein, har ek ke saath: kis lesson par, number kya kehta hai, kya badalna hai, 2 hafte baad kaunsa number dekhenge. Lesson 5 ke baad ki giravat paywall hai, padhai ki kami mat likhein. Founder se koi data na maangein. Output out/teaching/2026-12-21-teen-sudhaar.md, phir guardian.",
+ "inputs": [
+  "out/teaching/2026-12-21-lesson-dropoff.md"
+ ],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2026-12-21T01:24:56+05:30",
+ "updated": "2026-12-21T01:24:56+05:30",
+ "history": [
+  {
+   "at": "2026-12-21T01:24:56+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}

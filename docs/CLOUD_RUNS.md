@@ -13,6 +13,8 @@ to `main` of `ag-hq`. The server pulls `main` every 10 minutes and rebuilds http
   - `data/live.json`: today's orders/revenue snapshot. Hourly.
   - `data/ads.json`: Meta ads snapshot. May be old (see its `generated_at`); Meta tools do not exist in
     the cloud. Say "ads data from <date>" and never invent newer numbers.
+  - `data/lessons.json`: where learners stop, lesson by lesson (counts only, daily 05:20; read its `notes`). Use this for every
+    drop-off question; never ask the founder or a developer for an export.
   - `inbox/answers/*.json`: founder's answers from his phone: `{id, at, task_id, choice
     (approve|change|reject|""), text, file?}`.
   - `inbox/tasks/*.json`: new work from his phone: `{id, at, to (desk), title, text, priority, file?}`.
@@ -42,6 +44,11 @@ money-month; NOT founder-requests) does this, with the job name from its prompt:
 The second account adds `--as backup` to both commands and follows `docs/cloud_jobs/backup.md`.
 Founder requests need no record: the claim in `logs/inbox-processed.txt` does the same job.
 
+## Work only Claude on the Mac can do
+Server, database, app, website, video files, connections: make ONE task for chief-of-staff with a title starting `MAC: ` and a complete
+brief (what, why, what finished means), status open. Cloud runs never work on, close or repeat `MAC:` tasks. Never tell the founder to
+find or write to a developer.
+
 ## Claim first (two runs can be awake at the same time)
 Before doing any work: append the new inbox ids to `logs/inbox-processed.txt`, create/move the tasks, set the desks that will
 work to `doing` + `python3 tools/task.py desk <desk> working --task "..."`, then commit `HQ cloud: claim <job>` and push.
@@ -50,7 +57,8 @@ another run has already claimed. This early push is also what makes the founder 
 
 ## Team chat (https://hq.azanguru.com/chat.html)
 The founder talks to the Chief there like in a WhatsApp group. Messages go out with
-`python3 tools/task.py say --from <desk> --text "..." [--link out/...]`. Task changes, new questions and the daily brief are posted
+`python3 tools/task.py say --from <desk> --text "..." [--link out/...]` (shows in the group; if the order came from a private chat the
+result card shows there too). Say results, not status: what was found or made, with the link. Task changes, new questions and the daily brief are posted
 automatically: do not repeat them. Questions for him stay `needs-owner` tasks: one clear question, answerable from a phone, with the
 draft in `--input` so he can open it. Use yesno with the draft attached whenever possible. Never ask what brain/, the data or
 another desk can answer, and never ask again what he already answered.

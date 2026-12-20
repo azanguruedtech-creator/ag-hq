@@ -5,6 +5,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 * * * * * root flock -n /run/ag-hq-live.lock nice -n 10 /usr/local/lib/ag-hq/run.sh --live >>/var/log/ag-hq.log 2>&1
 */30 * * * * root flock -n /run/ag-hq.lock nice -n 10 /usr/local/lib/ag-hq/run.sh >>/var/log/ag-hq.log 2>&1
 0 9 * * * root flock -w 600 /run/ag-hq.lock nice -n 10 /usr/local/lib/ag-hq/run.sh --alert >>/var/log/ag-hq.log 2>&1
+20 5 * * * root flock -n /run/ag-hq-lessons.lock nice -n 10 /usr/local/lib/ag-hq/run.sh --lessons >>/var/log/ag-hq.log 2>&1
 # GitHub sync (off switch: /etc/ag-hq/sync.enabled). Pull office work + rebuild site; push totals/answers.
 */10 * * * * root nice -n 10 /usr/local/lib/ag-hq/sync.sh >>/var/log/ag-hq.log 2>&1
 10 * * * * root nice -n 10 /usr/local/lib/ag-hq/data_push.sh >>/var/log/ag-hq.log 2>&1

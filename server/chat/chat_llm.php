@@ -19,6 +19,7 @@ if ( 'transcribe' === ( $q['op'] ?? '' ) ) {
 		. "--$b\r\nContent-Disposition: form-data; name=\"file\"; filename=\"v.$ext\"\r\nContent-Type: audio/$ext\r\n\r\n" . base64_decode( (string) $q['audio'] ) . "\r\n--$b--\r\n";
 	$r = wp_remote_post( 'https://api.openai.com/v1/audio/transcriptions', array( 'timeout' => 60, 'headers' => array( 'Authorization' => 'Bearer ' . $key, 'Content-Type' => 'multipart/form-data; boundary=' . $b ), 'body' => $body ) );
 	$d = is_wp_error( $r ) ? null : json_decode( wp_remote_retrieve_body( $r ), true );
+	if ( isset( $d['text'] ) && '' === trim( (string) $d['text'] ) ) { $say( array( 'ok' => false, 'error' => 'silent' ) ); return; }
 	if ( empty( $d['text'] ) ) { $say( array( 'ok' => false, 'error' => is_wp_error( $r ) ? 'transport' : 'http_' . wp_remote_retrieve_response_code( $r ) ) ); return; }
 	$say( array( 'ok' => true, 'text' => (string) $d['text'] ) );
 	return;
