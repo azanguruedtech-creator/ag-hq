@@ -1,0 +1,21 @@
+# Team chat (https://hq.azanguru.com/chat.html)
+
+Founder ↔ Chief of Staff and 15 desks, like a WhatsApp group.
+
+| Part | File | Where it runs |
+|---|---|---|
+| Page | tools/site_assets/chat.{html,css,js}, people.js (drawn people) | browser |
+| API (feed + drop message) | server/inbox/chat.php | `aghq` PHP pool, no network, no WordPress |
+| Chief (logic) | server/chat/chat_worker.py | systemd `ag-hq-chat` |
+| AI call | server/chat/chat_llm.php | `agprod` via wp-cli; key stays in WordPress; model gpt-6-luna |
+
+Flow: message → chat/in → worker. Buttons, haan/nahi, question queue, status, undo = code. Free text = AI, which can only answer,
+read files, create tasks, or propose a yes/no that needs one tap. Work/answers → inbox/*.json → after 40 s quiet (Undo window)
+data_push.sh → ag-hq-data push → GitHub trigger starts "Founder requests" in the cloud → result commits → sync.sh → shown in chat.
+AI down or 200 calls/day reached: the message becomes a task for the Chief; buttons and "status" still work.
+
+Office hours: office day 09:15, shifts 11:15 / 14:15 / 17:15 / 19:15 (`.claude/commands/hq-shift.md`), backup request runs 13:15, 21:15.
+
+- Off: `sudo rm /etc/ag-hq/chat.enabled; sudo systemctl stop ag-hq-chat`. Shifts off: pause them at claude.ai/code/routines.
+- Logs: `journalctl -u ag-hq-chat`. Data: /var/lib/ag-hq/chat (feed.jsonl, state.json).
+- Worker update: copy chat_worker.py to /usr/local/lib/ag-hq/, `systemctl restart ag-hq-chat`. Page update: tools/publish_hq.sh.
