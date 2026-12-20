@@ -2,25 +2,40 @@
  "id": "20261220-233138-blog-ko-azanguru-ke-hisaab-se-dobara-lik",
  "title": "Blog ko AzanGuru ke hisaab se dobara likhein",
  "from": "owner",
- "to": "seo-blog",
- "status": "open",
+ "to": "guardian",
+ "status": "done",
  "priority": "high",
  "brief": "Founder: Online vs In-Person blog generic/AI-jaisa hai, publish nahi. Rewrite from AzanGuru real teaching, no invented facts; list what founder must supply; tools needed/available/missing + founder help. Draft only, no publish. 'Chepna nahi hai; next level ka kaam chahiye.'",
  "inputs": [
   "out/seo/2026-12-17-online-vs-in-person-quran-learning.md"
  ],
- "outputs": [],
+ "outputs": [
+  "out/seo/2026-12-20-blog3-rewrite-azanguru-voice.md"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": "20261220-233032-42c6ee89",
  "created": "2026-12-20T23:31:38+05:30",
- "updated": "2026-12-20T23:31:38+05:30",
+ "updated": "2026-12-20T23:33:44+05:30",
  "history": [
   {
    "at": "2026-12-20T23:31:38+05:30",
    "by": "owner",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-20T23:32:23+05:30",
+   "by": "seo-blog",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-20T23:33:44+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
   }
- ]
+ ],
+ "maker": "seo-blog"
 }

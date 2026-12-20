@@ -1,0 +1,30 @@
+{
+ "id": "20261220-233344-blog-rewrite-aap-ke-jawab-chahiye",
+ "title": "Blog rewrite: aap ke jawab chahiye",
+ "from": "seo-blog",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Rewrite draft ready; AzanGuru ke asli teaching tareeqe wale slots aap/teacher ke bina nahin bharenge. Tools/access list bhi hai.",
+ "inputs": [
+  "out/seo/2026-12-20-blog3-rewrite-azanguru-voice.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "text",
+  "question": "Blog ke [FOUNDER] slots: AzanGuru ka teaching tareeqa, recitation feedback kaun deta hai, shuruaat ka flow. Voice/text mein bhej dein. Aur OpenSEO credits + GA4 connect kar sakte hain? (list: out/seo/2026-12-20-seo-tools-and-access.md)",
+  "options": []
+ },
+ "due": null,
+ "ref": "20261220-233032-42c6ee89",
+ "created": "2026-12-20T23:33:44+05:30",
+ "updated": "2026-12-20T23:33:44+05:30",
+ "history": [
+  {
+   "at": "2026-12-20T23:33:44+05:30",
+   "by": "seo-blog",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}
