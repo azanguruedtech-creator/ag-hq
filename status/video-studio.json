@@ -1,8 +1,8 @@
 {
-  "state": "working",
-  "progress": 50,
+  "state": "waiting",
+  "progress": 0,
   "task": "Ramzan v5 review",
-  "needs": "",
+  "needs": "logo contrast engine fix (MAC task)",
   "updated": "2026-12-21",
-  "since": "2026-12-21T11:56:21+05:30"
+  "since": "2026-12-21T11:57:55+05:30"
 }

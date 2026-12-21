@@ -1,0 +1,24 @@
+{
+ "id": "20261221-115755-mac-video-engine-logo-contrast-cream-bad",
+ "title": "MAC: video engine logo contrast (cream badge behind logo)",
+ "from": "video-studio",
+ "to": "chief-of-staff",
+ "status": "open",
+ "priority": "high",
+ "brief": "Guardian FAIL on Ramzan v5 (out/video/2026-12-21-ramzan-v5-ai): logo contrast 1.1-1.4:1 (needs 3:1) where green logo sits on green bg (end card, app scenes, corner bug). Fix in tools/video/studio.py logo(): add cream badge/plate behind logo, then re-render v5 and re-run guardian. Finished = brand_check PASS.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2026-12-21T11:57:55+05:30",
+ "updated": "2026-12-21T11:57:55+05:30",
+ "history": [
+  {
+   "at": "2026-12-21T11:57:55+05:30",
+   "by": "video-studio",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}

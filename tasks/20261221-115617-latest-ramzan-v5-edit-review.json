@@ -7,18 +7,33 @@
  "priority": "high",
  "brief": "Founder ne kaha Ramzan AI-voice v5 edit ho chuki hai. out/video/2026-12-21-ramzan-v5-ai/v5-ai-voice.mp4 (24.9s) kholkar edit aur playback check karein; batayein theek chalti hai ya koi dikkat. Publish/schedule nahi. Founder: \"ARE V5 DEKHO EDIT HO CHUKA HAI\"",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/video/2026-12-21-ramzan-v5-ai/v5-ai-voice.mp4"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": "20261221-115501-71cb5743",
  "created": "2026-12-21T11:56:17+05:30",
- "updated": "2026-12-21T11:56:17+05:30",
+ "updated": "2026-12-21T11:56:53+05:30",
  "history": [
   {
    "at": "2026-12-21T11:56:17+05:30",
    "by": "owner",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-21T11:56:41+05:30",
+   "by": "video-studio",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-21T11:56:53+05:30",
+   "by": "guardian",
+   "event": "reopen",
+   "note": "round 1/2: brand_check FAIL: logo contrast 1.1-1.4:1 (need 3:1) in frames f01,f02,f05-f10 (green logo on green arch/app/end screens). Put logo on cream badge there. Rest OK: no lifetime, CTA Join Course, AI label present, no invented claims."
   }
- ]
+ ],
+ "maker": "video-studio"
 }

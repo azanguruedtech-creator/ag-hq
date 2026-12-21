@@ -2,13 +2,14 @@
  "id": "20261217-091939-ramzan-reel-17-dec-mac-par-dekh-ke-ok",
  "title": "Ramzan reel: dekh ke OK?",
  "from": "chief-of-staff",
- "to": "video-studio",
- "status": "open",
+ "to": "guardian",
+ "status": "review",
  "priority": "high",
  "brief": "Reel ab chat mein chalti hai (halki copy). Poori quality wali file Mac par Downloads mein hai. Aapki haan ke bina post nahi hogi.",
  "inputs": [],
  "outputs": [
-  "out/video/2026-12-17-ramzan-reel/v2.mp4"
+  "out/video/2026-12-17-ramzan-reel/v2.mp4",
+  "out/video/2026-12-21-ramzan-v5-ai/v5-ai-voice.mp4"
  ],
  "needs_owner": {
   "type": "yesno",
@@ -20,7 +21,7 @@
  },
  "due": null,
  "created": "2026-12-17T09:19:39+05:30",
- "updated": "2026-12-21T11:56:17+05:30",
+ "updated": "2026-12-21T11:56:41+05:30",
  "history": [
   {
    "at": "2026-12-17T09:19:39+05:30",
@@ -45,6 +46,13 @@
    "by": "chief-of-staff",
    "event": "reopen",
    "note": "round 1/2: Founder: CHANGE KAR DIYA GYA HAI (v5 edit ho chuki; review task alag se)"
+  },
+  {
+   "at": "2026-12-21T11:56:41+05:30",
+   "by": "video-studio",
+   "event": "move",
+   "note": "open -> review. "
   }
- ]
+ ],
+ "maker": "video-studio"
 }
