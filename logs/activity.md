@@ -64,3 +64,5 @@
 2026-12-21 | guardian | round 2 recheck of weekly plan 21-27 Dec: PASS, task done (out/guardian/2026-12-21-content-week.md) | blocked: none
 2026-12-21 | chief-of-staff | weekly content note out/brief/2026-12-21-content-week.md + 6 post approval tasks | blocked: video render/clone consent, insights export
 - 10:10 IST cloud content-week: analytics, trends, 6-post plan, 10 carousel slides, 4 video scripts; guardian pass (1 fix round); 6 approval tasks; nothing published
+- 2026-12-21 11:20 IST performance-marketing: ads keep/question note banaya (out/ads/2026-12-21-shift-1115.md); blocked: ad-level aur campaign day-wise data nahi hai
+- 11:15 IST cloud office-shift: trend-scout (3 ideas), data-analyst (20 Dec spike 18 orders), performance-marketing (ads keep/question); no inbox; nothing published

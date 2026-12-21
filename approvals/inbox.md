@@ -11,3 +11,5 @@
 - 2026-12-20: Brief out/brief/2026-12-20.md. Owner decisions pehle se tasks mein; approve 17/21 Dec week-v3 par.
 - 2026-12-21: Brief out/brief/2026-12-21.md. Naye owner yesno: v5 video post time, week-v3 approve, drop-off 3 sudhaar.
 - 2026-12-21: Content week 21-27 Dec draft ready (out/content/2026-12-21-week.md): 6 posts approve/change karein. Post-level insights export missing.
+
+- [2026-12-21 performance-marketing] Ads: "Sales / scale / 19dec2026" 7d Rs 2,240 per purchase (purana Rs 679-911). Aur App install Rs 1,859 (7d). Pause ya budget kam karna hai? Proposal: out/ads/2026-12-21-shift-1115.md. Mai kuch change nahi karta.
