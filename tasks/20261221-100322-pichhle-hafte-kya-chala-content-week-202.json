@@ -1,0 +1,24 @@
+{
+ "id": "20261221-100322-pichhle-hafte-kya-chala-content-week-202",
+ "title": "Pichhle hafte kya chala (content week 2026-12-21)",
+ "from": "chief-of-staff",
+ "to": "data-analyst",
+ "status": "open",
+ "priority": "normal",
+ "brief": "Read ag-hq-data/data/*.json (ads data dated 2026-12-21). What worked last week: top posts/ads/learning signals. Write out/analytics/2026-12-21-last-week.md, short. No invented numbers.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2026-12-21T10:03:22+05:30",
+ "updated": "2026-12-21T10:03:22+05:30",
+ "history": [
+  {
+   "at": "2026-12-21T10:03:22+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}
