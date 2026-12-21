@@ -1,0 +1,24 @@
+{
+ "id": "20261221-115617-latest-ramzan-v5-edit-review",
+ "title": "Latest Ramzan v5 edit review",
+ "from": "owner",
+ "to": "video-studio",
+ "status": "open",
+ "priority": "high",
+ "brief": "Founder ne kaha Ramzan AI-voice v5 edit ho chuki hai. out/video/2026-12-21-ramzan-v5-ai/v5-ai-voice.mp4 (24.9s) kholkar edit aur playback check karein; batayein theek chalti hai ya koi dikkat. Publish/schedule nahi. Founder: \"ARE V5 DEKHO EDIT HO CHUKA HAI\"",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": "20261221-115501-71cb5743",
+ "created": "2026-12-21T11:56:17+05:30",
+ "updated": "2026-12-21T11:56:17+05:30",
+ "history": [
+  {
+   "at": "2026-12-21T11:56:17+05:30",
+   "by": "owner",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}
