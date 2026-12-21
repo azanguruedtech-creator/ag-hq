@@ -3,7 +3,7 @@
  "title": "Approve content 17 Dec",
  "from": "content-strategist",
  "to": "guardian",
- "status": "review",
+ "status": "done",
  "priority": "normal",
  "brief": "See out/content/2026-12-15-week.md",
  "inputs": [
@@ -24,7 +24,7 @@
  },
  "due": "2026-12-17",
  "created": "2026-12-14T23:58:43+05:30",
- "updated": "2026-12-20T09:19:31+05:30",
+ "updated": "2026-12-21T09:18:58+05:30",
  "history": [
   {
    "at": "2026-12-14T23:58:43+05:30",
@@ -55,6 +55,12 @@
    "by": "chief-of-staff",
    "event": "move",
    "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-21T09:18:58+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. PASS week-v3 (20 Dec check, no lifetime, Join Course). Owner approval alag needs-owner task mein; v2 use mat karo."
   }
  ],
  "maker": "chief-of-staff"

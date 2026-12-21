@@ -9,3 +9,4 @@
 - 2026-12-18: Naye owner tasks: Ramzan date, AI-raay script 4 consent, FREE7/100 lessons source. Ramzan video Mac par dekhna baaki.
 - 2026-12-19: Brief out/brief/2026-12-19.md. Owner decisions pehle se tasks mein: Ramzan date, video OK, script 4 consent, FREE7 source, screenshots.
 - 2026-12-20: Brief out/brief/2026-12-20.md. Owner decisions pehle se tasks mein; approve 17/21 Dec week-v3 par.
+- 2026-12-21: Brief out/brief/2026-12-21.md. Naye owner yesno: v5 video post time, week-v3 approve, drop-off 3 sudhaar.

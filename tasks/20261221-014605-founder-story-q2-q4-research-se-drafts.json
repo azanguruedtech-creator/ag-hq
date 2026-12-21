@@ -2,23 +2,38 @@
  "id": "20261221-014605-founder-story-q2-q4-research-se-drafts",
  "title": "Founder story: Q2-Q4 research se, drafts",
  "from": "chief-of-staff",
- "to": "linkedin-brand",
- "status": "open",
+ "to": "guardian",
+ "status": "done",
  "priority": "normal",
  "brief": "Founder ne kaha: jo kaha wo brain/data/founder-answers.md me hai, baaki bahar se research karke bharo, aur sawal nahi. Q1 uske shabdon me use karo; Q2-Q4 public research se, 'research-based' mark karo, kuch invent nahi. Tone: purane tareeqon ko bura/purana nahi kehna. Pitch deck screenshot abhi local session ka intezar.",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/linkedin/2026-12-21-founder-story-draft.md"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": "20261221-014438-631849a5",
  "created": "2026-12-21T01:46:05+05:30",
- "updated": "2026-12-21T01:46:05+05:30",
+ "updated": "2026-12-21T09:18:58+05:30",
  "history": [
   {
    "at": "2026-12-21T01:46:05+05:30",
    "by": "chief-of-staff",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-21T09:18:31+05:30",
+   "by": "linkedin-brand",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-21T09:18:58+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. PASS 21 Dec: sirf founder ke shabd + App Store fact, research-based marked, Q3/Q4 bina source nahi likha, CTA Join Course. LinkedIn cloud se publish nahi."
   }
- ]
+ ],
+ "maker": "linkedin-brand"
 }

@@ -2,25 +2,40 @@
  "id": "20261221-043804-ai-voice-ramzan-v5-video-fb-ig-7am-sched",
  "title": "AI-voice Ramzan v5 video: FB+IG 7am schedule",
  "from": "owner",
- "to": "social-publisher",
- "status": "open",
+ "to": "guardian",
+ "status": "done",
  "priority": "high",
  "brief": "Founder wants out/video/2026-12-21-ramzan-v5-ai/v5-ai-voice.mp4 scheduled on Facebook and Instagram at 7:00 IST. Cloud runs cannot publish or schedule; prepared for his Approve / Mac session.",
  "inputs": [
   "out/video/2026-12-21-ramzan-v5-ai/v5-ai-voice.mp4"
  ],
- "outputs": [],
+ "outputs": [
+  "out/social/2026-12-21-v5-ai-schedule-draft.md"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": "20261221-043644-0d45c8ba",
  "created": "2026-12-21T04:38:04+05:30",
- "updated": "2026-12-21T04:38:04+05:30",
+ "updated": "2026-12-21T09:18:58+05:30",
  "history": [
   {
    "at": "2026-12-21T04:38:04+05:30",
    "by": "owner",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-21T09:18:31+05:30",
+   "by": "social-publisher",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-21T09:18:58+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. Draft PASS (caption = queue Item 1). Cloud publish/schedule nahi kar sakta; 7am nikal chuka. Owner approve+time task bana; Mac session mein schedule. Video suna/dekha nahi (unverified)."
   }
- ]
+ ],
+ "maker": "social-publisher"
 }

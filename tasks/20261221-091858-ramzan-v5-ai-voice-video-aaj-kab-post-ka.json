@@ -1,0 +1,34 @@
+{
+ "id": "20261221-091858-ramzan-v5-ai-voice-video-aaj-kab-post-ka",
+ "title": "Ramzan v5 AI-voice video: aaj kab post karein?",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "high",
+ "brief": "7am nikal chuka (cloud publish nahi karta). Caption draft out/social/2026-12-21-v5-ai-schedule-draft.md, video out/video/2026-12-21-ramzan-v5-ai/v5-ai-voice.mp4. Approve = aaj 19:00 IST FB+IG, Mac session mein schedule. Pehle video suniye (awaaz, label, end card).",
+ "inputs": [
+  "out/social/2026-12-21-v5-ai-schedule-draft.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "v5 AI-voice video aaj 19:00 IST par FB+IG ke liye approve? (caption draft dekh lein)",
+  "options": [
+   "Approve",
+   "Change",
+   "Reject"
+  ]
+ },
+ "due": null,
+ "ref": null,
+ "created": "2026-12-21T09:18:58+05:30",
+ "updated": "2026-12-21T09:18:58+05:30",
+ "history": [
+  {
+   "at": "2026-12-21T09:18:58+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}
