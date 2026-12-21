@@ -1,0 +1,48 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    116,
+    529,
+    847,
+    102
+   ],
+   "text": "Roz ek fixed waqt",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    339,
+    649,
+    400,
+    102
+   ],
+   "text": "chuniye",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    227,
+    782,
+    625,
+    59
+   ],
+   "text": "(subah ya Isha ke baad)",
+   "fg": "#E8EEE0"
+  },
+  {
+   "box": [
+    449,
+    1243,
+    181,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#E2B860"
+  }
+ ]
+}

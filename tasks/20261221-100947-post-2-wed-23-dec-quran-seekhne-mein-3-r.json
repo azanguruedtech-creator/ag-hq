@@ -1,0 +1,33 @@
+{
+ "id": "20261221-100947-post-2-wed-23-dec-quran-seekhne-mein-3-r",
+ "title": "Post 2 (Wed 23 Dec): Quran seekhne mein 3 rukawatein, 3 hal",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Draft, publish nahi hua. Carousel 5 slides",
+ "inputs": [
+  "out/image/2026-12-23-carousel-A"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Post 2 (Wed 23 Dec): Quran seekhne mein 3 rukawatein, 3 hal: approve?",
+  "options": [
+   "Approve",
+   "Change"
+  ]
+ },
+ "due": null,
+ "ref": null,
+ "created": "2026-12-21T10:09:47+05:30",
+ "updated": "2026-12-21T10:09:47+05:30",
+ "history": [
+  {
+   "at": "2026-12-21T10:09:47+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

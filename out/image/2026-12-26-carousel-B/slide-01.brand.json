@@ -1,0 +1,55 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    184,
+    559,
+    712,
+    78
+   ],
+   "text": "Winter chhutti",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    212,
+    679,
+    655,
+    103
+   ],
+   "text": "mein ghar ka",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    195,
+    799,
+    690,
+    89
+   ],
+   "text": "Quran routine",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    449,
+    1243,
+    181,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#E2B860"
+  }
+ ],
+ "logo": [
+  420,
+  80,
+  240,
+  206
+ ],
+ "logo_badge": true
+}

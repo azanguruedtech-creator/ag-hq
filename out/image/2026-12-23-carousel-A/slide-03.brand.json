@@ -1,0 +1,48 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    121,
+    554,
+    838,
+    102
+   ],
+   "text": "Sharm ya jhijhak",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    184,
+    694,
+    711,
+    52
+   ],
+   "text": "Ghar par, apni privacy mein",
+   "fg": "#E8EEE0"
+  },
+  {
+   "box": [
+    419,
+    764,
+    242,
+    39
+   ],
+   "text": "seekhein.",
+   "fg": "#E8EEE0"
+  },
+  {
+   "box": [
+    449,
+    1243,
+    181,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#E2B860"
+  }
+ ]
+}

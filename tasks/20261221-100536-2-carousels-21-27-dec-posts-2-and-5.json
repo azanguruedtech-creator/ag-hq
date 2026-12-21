@@ -1,0 +1,42 @@
+{
+ "id": "20261221-100536-2-carousels-21-27-dec-posts-2-and-5",
+ "title": "2 carousels 21-27 Dec (posts 2 and 5)",
+ "from": "content-strategist",
+ "to": "guardian",
+ "status": "done",
+ "priority": "normal",
+ "brief": "Make 2 IG carousels, 5 slides each, 1080x1350 px, deep green background + warm gold accents, AzanGuru logo mark (../azanguru/assets/images/azanguru_mark_exact.png) small on slide 1 and 5. Large readable Hinglish text, Roman script, exactly as written. CAROUSEL A (post 2, Wed 23 Dec): S1 'Quran seekhne mein 3 rukawatein, 3 hal' | S2 'Waqt nahi milta' + 'Chhota lesson, roz, apne waqt par.' | S3 'Sharm ya jhijhak' + 'Ghar par, apni privacy mein seekhein.' | S4 'Kahan se shuru karein' + 'Pehle lesson se, step by step.' | S5 'Aaj pehla lesson shuru kijiye' + gold button 'Join Course'. CAROUSEL B (post 5, Sat 26 Dec, for parents, no children imagery): S1 'Winter chhutti mein ghar ka Quran routine' | S2 'Roz ek fixed waqt chuniye' + '(subah ya Isha ke baad)' | S3 'Pehle khud ek lesson dekhiye, phir ghar mein saath baithiye' | S4 'Chhota target: roz ek lesson. Yahi istiqamah hai' | S5 'Aaj shuru kijiye' + gold button 'Join Course'. Rules: no lifetime word, no numbers/prices/claims, no Quran verse text, no learner names. Run tools/brand_check.py on outputs; then move to review.",
+ "inputs": [
+  "out/content/2026-12-21-week.md"
+ ],
+ "outputs": [
+  "out/image/2026-12-23-carousel-A",
+  "out/image/2026-12-26-carousel-B"
+ ],
+ "needs_owner": null,
+ "due": null,
+ "ref": "20261221-100443-weekly-plan-21-27-dec-monday-21-dec",
+ "created": "2026-12-21T10:05:36+05:30",
+ "updated": "2026-12-21T10:07:41+05:30",
+ "history": [
+  {
+   "at": "2026-12-21T10:05:36+05:30",
+   "by": "content-strategist",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-21T10:06:23+05:30",
+   "by": "image-studio",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-21T10:07:41+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
+  }
+ ],
+ "maker": "image-studio"
+}

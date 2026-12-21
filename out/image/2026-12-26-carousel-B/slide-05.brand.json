@@ -1,0 +1,47 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    161,
+    569,
+    758,
+    102
+   ],
+   "text": "Aaj shuru kijiye",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    376,
+    760,
+    328,
+    44
+   ],
+   "text": "Join Course",
+   "fg": "#041E16",
+   "bg": "#E2B860"
+  },
+  {
+   "box": [
+    449,
+    1243,
+    181,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#E2B860"
+  }
+ ],
+ "logo": [
+  420,
+  80,
+  240,
+  206
+ ],
+ "logo_badge": true,
+ "cta": "Join Course"
+}

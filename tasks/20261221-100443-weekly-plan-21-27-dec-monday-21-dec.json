@@ -1,0 +1,51 @@
+{
+ "id": "20261221-100443-weekly-plan-21-27-dec-monday-21-dec",
+ "title": "Weekly plan 21-27 Dec (Monday 21 Dec)",
+ "from": "chief-of-staff",
+ "to": "guardian",
+ "status": "done",
+ "priority": "normal",
+ "brief": "Read out/analytics/2026-12-21-last-week.md, out/trends/2026-12-21-week.md, brain/. Write out/content/2026-12-21-week.md: 5-7 posts, format per post, hooks, full scripts, captions. Images -> task to image-studio, video scripts -> task to video-studio (task.py new; rendering/voice/face clone happen in a local session). No invented numbers; CTA Join Course; never the word lifetime; no scholar-check topics (Quran audio, Shab-e-Barat) without flag. Then move this task to review.",
+ "inputs": [],
+ "outputs": [
+  "out/content/2026-12-21-week.md"
+ ],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2026-12-21T10:04:43+05:30",
+ "updated": "2026-12-21T10:08:41+05:30",
+ "history": [
+  {
+   "at": "2026-12-21T10:04:43+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-21T10:05:39+05:30",
+   "by": "content-strategist",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-21T10:07:41+05:30",
+   "by": "guardian",
+   "event": "reopen",
+   "note": "round 1/2: Post 5 title says 'Quran ka 3 minute routine' (calendar row + heading). 3 minute is not in brain/ or data = invented number. Remove '3 minute' (slides already dropped it), e.g. 'Winter chhutti: ghar par Quran routine'. Everything else passes."
+  },
+  {
+   "at": "2026-12-21T10:08:20+05:30",
+   "by": "content-strategist",
+   "event": "move",
+   "note": "open -> review. Round 2: removed invented '3 minute' from post 5 title"
+  },
+  {
+   "at": "2026-12-21T10:08:41+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
+  }
+ ],
+ "maker": "content-strategist"
+}

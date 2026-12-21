@@ -1,0 +1,38 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    141,
+    589,
+    796,
+    102
+   ],
+   "text": "Waqt nahi milta",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    101,
+    731,
+    877,
+    50
+   ],
+   "text": "Chhota lesson, roz, apne waqt par.",
+   "fg": "#E8EEE0"
+  },
+  {
+   "box": [
+    449,
+    1243,
+    181,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#E2B860"
+  }
+ ]
+}

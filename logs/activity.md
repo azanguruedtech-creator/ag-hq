@@ -57,3 +57,10 @@
 - 2026-12-21 guardian: redirect alert draft (out/seo/redirect-alert-2026-12-21.md) PASS, task 20261221-050847 done; brand_check.py image-only, manual check used; nothing published
 - 05:11 cloud founder-requests: 2 tasks (SEO redirect findings draft, guardian pass; Group reminder for 22 Dec set)
 - 09:25 IST cloud office-day: 3 tasks (drop-off fixes, v5 schedule draft, founder story) draft+guardian PASS; 3 owner yesno tasks bane; kuch publish nahi
+- 2026-12-21 content-strategist: made out/content/2026-12-21-week.md (6 posts) + image and video hand-off tasks; blocked: post-level insights export, owner approval
+- 2026-12-21 image-studio: carousels A (23 Dec) and B (26 Dec), 10 slides, all brand_check PASS; logo from brain/brand-kit badge (../azanguru path missing); Poppins Light missing, SemiBold used for sub text
+2026-12-21 | video-studio | wrote scripts/shot lists posts 1,3,4,6 (out/video/2026-12-21-week-scripts.md); blocked: render/AI voice/face clone need local session + consent
+2026-12-21 | guardian | reviewed 5 content-week tasks: 4 PASS, weekly plan reopened (invented '3 minute') | out/guardian/2026-12-21-content-week.md | blocked: none
+2026-12-21 | guardian | round 2 recheck of weekly plan 21-27 Dec: PASS, task done (out/guardian/2026-12-21-content-week.md) | blocked: none
+2026-12-21 | chief-of-staff | weekly content note out/brief/2026-12-21-content-week.md + 6 post approval tasks | blocked: video render/clone consent, insights export
+- 10:10 IST cloud content-week: analytics, trends, 6-post plan, 10 carousel slides, 4 video scripts; guardian pass (1 fix round); 6 approval tasks; nothing published

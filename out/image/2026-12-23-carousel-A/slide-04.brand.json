@@ -1,0 +1,48 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    155,
+    535,
+    769,
+    72
+   ],
+   "text": "Kahan se shuru",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    381,
+    649,
+    318,
+    78
+   ],
+   "text": "karein",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    173,
+    791,
+    734,
+    50
+   ],
+   "text": "Pehle lesson se, step by step.",
+   "fg": "#E8EEE0"
+  },
+  {
+   "box": [
+    449,
+    1243,
+    181,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#E2B860"
+  }
+ ]
+}

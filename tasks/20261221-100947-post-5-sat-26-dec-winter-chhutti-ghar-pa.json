@@ -1,0 +1,33 @@
+{
+ "id": "20261221-100947-post-5-sat-26-dec-winter-chhutti-ghar-pa",
+ "title": "Post 5 (Sat 26 Dec): Winter chhutti: ghar par Quran routine",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Draft, publish nahi hua. Carousel 5 slides (parents, test)",
+ "inputs": [
+  "out/image/2026-12-26-carousel-B"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Post 5 (Sat 26 Dec): Winter chhutti: ghar par Quran routine: approve?",
+  "options": [
+   "Approve",
+   "Change"
+  ]
+ },
+ "due": null,
+ "ref": null,
+ "created": "2026-12-21T10:09:47+05:30",
+ "updated": "2026-12-21T10:09:47+05:30",
+ "history": [
+  {
+   "at": "2026-12-21T10:09:47+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

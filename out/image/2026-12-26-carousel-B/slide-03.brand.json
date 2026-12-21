@@ -1,0 +1,58 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    197,
+    465,
+    685,
+    72
+   ],
+   "text": "Pehle khud ek",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    157,
+    579,
+    765,
+    102
+   ],
+   "text": "lesson dekhiye,",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    175,
+    699,
+    730,
+    103
+   ],
+   "text": "phir ghar mein",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    180,
+    819,
+    718,
+    102
+   ],
+   "text": "saath baithiye",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    449,
+    1243,
+    181,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#E2B860"
+  }
+ ]
+}

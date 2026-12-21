@@ -1,0 +1,33 @@
+{
+ "id": "20261221-100947-post-1-tue-22-dec-ek-lesson-se-shuru-kar",
+ "title": "Post 1 (Tue 22 Dec): Ek lesson se shuru karein",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Draft, publish nahi hua. Face-avatar 30s, plan out/content/2026-12-21-week.md; script out/video/2026-12-21-week-scripts.md",
+ "inputs": [
+  "out/content/2026-12-21-week.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Post 1 (Tue 22 Dec): Ek lesson se shuru karein: approve?",
+  "options": [
+   "Approve",
+   "Change"
+  ]
+ },
+ "due": null,
+ "ref": null,
+ "created": "2026-12-21T10:09:47+05:30",
+ "updated": "2026-12-21T10:09:47+05:30",
+ "history": [
+  {
+   "at": "2026-12-21T10:09:47+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}
