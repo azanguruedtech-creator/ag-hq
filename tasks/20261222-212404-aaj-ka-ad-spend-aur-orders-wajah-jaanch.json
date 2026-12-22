@@ -1,0 +1,24 @@
+{
+ "id": "20261222-212404-aaj-ka-ad-spend-aur-orders-wajah-jaanch",
+ "title": "Aaj ka ad spend aur orders: wajah jaanch",
+ "from": "owner",
+ "to": "performance-marketing",
+ "status": "open",
+ "priority": "high",
+ "brief": "Aaj (22 Dec) Meta snapshot 21:05 IST: spend ₹6,325 (GST ke bina), 2 Meta-attributed purchases, purchase value ₹1,948. Server metrics 21:22 IST: 5 total paid orders, ₹3,677 revenue. Founder pooch rahe hain ki spend ke muqable orders/revenue kam kyun lag rahe hain aur dikkat kahan hai. Campaign/ad set/ad-level data jitna uplabdh ho, usse aaj aur pichhle 7-8 din ka diagnosis karein: kharch kis campaign/ad mein ja raha hai, purchase cost/trend, click se purchase tak koi dikhne wala breakdown, aur Meta vs total paid orders ka attribution gap. Likely causes ko evidence ke saath alag karein; data na ho to saaf batayein kya missing hai. Sirf jaanch aur recommendation—campaign, budget, audience ya ads mein koi badlav nahi.\n\nFounder ke apne shabd (chat): \"मेरा कहने का मतलब ये है कि ऐड पर खर्चा बहुत हो रहा है और ऑर्डर्स पाँच ही आए हैं, साढ़े तीन हज़ार समथिंग का रेवेन्यू है, और आप देखेंगे अगर तो ऐड स्पेंड जो है साढ़े सात हज़ार से ऊपर का है, तो मतलब क्या दिक्कत है, कहाँ दिक्कत हो रही है?\"",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": "20261222-212255-95af6d59",
+ "created": "2026-12-22T21:24:04+05:30",
+ "updated": "2026-12-22T21:24:04+05:30",
+ "history": [
+  {
+   "at": "2026-12-22T21:24:04+05:30",
+   "by": "owner",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}
