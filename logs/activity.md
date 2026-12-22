@@ -75,3 +75,5 @@
 - 11:18 cloud office-shift: trend-scout 3 ideas, data-analyst yesterday numbers, performance-marketing ads proposals (ads data 22 Dec); inbox empty, video v5 blocked on MAC task
 - 14:20 IST cloud office-shift: no new inbox; 23 owner sawal + drafts already waiting, so no new desk work (rule 3); nothing published
 - 19:20 IST cloud office-shift: no new inbox; 23 owner sawal + drafts already waiting (rule 3), only review item is Ramzan reel (blocked on MAC logo task); no new desk work; nothing published
+2026-12-22 | guardian | Re-review spend-vs-orders diagnosis: PASS (AOV ~960/loss ~1240, revenue 13-16k verified vs data). Blocked: none
+- 21:26 cloud founder-requests: ad spend vs orders diagnosis (performance-marketing, guardian PASS), no changes made
