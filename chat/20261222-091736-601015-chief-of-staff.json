@@ -1,0 +1,9 @@
+{
+ "from": "chief-of-staff",
+ "to": null,
+ "text": "Subah bakhair! Yaad dehani: Search Console 'Page with redirect' email par baat karni hai. Findings: out/seo/redirect-alert-2026-12-21.md. Sitemap ke kaunse URLs redirect ho rahe hain, woh cloud se dekh nahi paaya, Search Console ki Examples list chahiye.",
+ "links": [
+  "out/seo/redirect-alert-2026-12-21.md"
+ ],
+ "at": "2026-12-22T09:17:36+05:30"
+}

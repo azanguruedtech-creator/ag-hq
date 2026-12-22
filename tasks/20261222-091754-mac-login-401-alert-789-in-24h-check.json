@@ -1,0 +1,24 @@
+{
+ "id": "20261222-091754-mac-login-401-alert-789-in-24h-check",
+ "title": "MAC: Login 401 alert (789 in 24h) check",
+ "from": "chief-of-staff",
+ "to": "chief-of-staff",
+ "status": "open",
+ "priority": "normal",
+ "brief": "ag-hq-data metrics.json alert (22 Dec 09:10 IST): login errors (401) in last 24h = 789. Reasons: no_header 527, jwt_expired_legacy 226, jwt_expired_session 20, bad_header 7. Also 2 failed orders today, e502 razorpay_creation_failed x3. Why: learners may be getting logged out or blocked. Finished = Mac session follows docs/AUTH_401_429_RUNBOOK.md, says whether this is normal baseline or a regression, and notes the result in the task. No code or server change without owner OK.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2026-12-22T09:17:54+05:30",
+ "updated": "2026-12-22T09:17:54+05:30",
+ "history": [
+  {
+   "at": "2026-12-22T09:17:54+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}
