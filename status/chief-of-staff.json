@@ -1,8 +1,8 @@
 {
-  "state": "done",
-  "progress": 100,
+  "state": "idle",
+  "progress": 0,
   "task": "Office day brief 23 Dec",
   "needs": "",
   "updated": "2026-12-23",
-  "since": "2026-12-23T09:17:30+05:30"
+  "since": "2026-12-23T19:17:11+05:30"
 }
