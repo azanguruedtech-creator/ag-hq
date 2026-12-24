@@ -1,0 +1,30 @@
+{
+ "id": "20261224-100502-blog-4-approve-quran-padhna-seekhne-ka-t",
+ "title": "Blog 4 approve? Quran Padhna Seekhne Ka Tarika",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Hinglish blog draft, 4-hafte routine adults ke liye. Publish se pehle: [SCHOLAR] lines ka scholar/teacher check, aur confirm ki lessons harf se shuru hote hain. Guardian PASS. Cloud se kuch publish nahi hota.",
+ "inputs": [
+  "out/seo/2026-12-24-quran-padhna-seekhne-ka-tarika.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Blog 'Quran Padhna Seekhne Ka Tarika' scholar check ke baad publish ke liye approve karein?",
+  "options": []
+ },
+ "due": null,
+ "ref": null,
+ "created": "2026-12-24T10:05:02+05:30",
+ "updated": "2026-12-24T10:05:02+05:30",
+ "history": [
+  {
+   "at": "2026-12-24T10:05:02+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

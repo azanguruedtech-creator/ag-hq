@@ -2,23 +2,38 @@
  "id": "20261224-100313-blog-4-draft-24-dec",
  "title": "Blog 4 draft (24 Dec)",
  "from": "chief-of-staff",
- "to": "seo-blog",
- "status": "open",
+ "to": "guardian",
+ "status": "done",
  "priority": "normal",
  "brief": "One new helpful blog draft in out/seo/2026-12-24-<slug>.md. Topic from out/seo/opportunities-2026-12-14.md not yet covered by blog 1-3. Google-policy-safe, no keyword stuffing, no invented facts/numbers, no Search Console numbers (connector unavailable), no 'lifetime', CTA Join Course. WebSearch for research.",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/seo/2026-12-24-quran-padhna-seekhne-ka-tarika.md"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": null,
  "created": "2026-12-24T10:03:13+05:30",
- "updated": "2026-12-24T10:03:13+05:30",
+ "updated": "2026-12-24T10:04:48+05:30",
  "history": [
   {
    "at": "2026-12-24T10:03:13+05:30",
    "by": "chief-of-staff",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-24T10:04:25+05:30",
+   "by": "seo-blog",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-24T10:04:48+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
   }
- ]
+ ],
+ "maker": "seo-blog"
 }

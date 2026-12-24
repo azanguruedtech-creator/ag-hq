@@ -1,0 +1,30 @@
+{
+ "id": "20261224-100502-linkedin-2-posts-approve-24-dec",
+ "title": "LinkedIn 2 posts approve? (24 Dec)",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Do post drafts aapke apne shabdon par based (dincharya mein fit, evolve karna). Guardian PASS. Approve ke baad aap khud LinkedIn par post karenge, cloud se nahi hota.",
+ "inputs": [
+  "out/linkedin/2026-12-24.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Ye 2 LinkedIn posts approve karein?",
+  "options": []
+ },
+ "due": null,
+ "ref": null,
+ "created": "2026-12-24T10:05:02+05:30",
+ "updated": "2026-12-24T10:05:02+05:30",
+ "history": [
+  {
+   "at": "2026-12-24T10:05:02+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

@@ -2,23 +2,38 @@
  "id": "20261224-100313-2-linkedin-posts-24-dec",
  "title": "2 LinkedIn posts (24 Dec)",
  "from": "chief-of-staff",
- "to": "linkedin-brand",
- "status": "open",
+ "to": "guardian",
+ "status": "done",
  "priority": "normal",
  "brief": "2 post drafts for founder in out/linkedin/2026-12-24.md, founder voice from brain/founder.md + brain/data/founder-answers.md. No unconfirmed numbers/claims. CTA Join Course. Different from earlier drafts in out/linkedin/.",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/linkedin/2026-12-24.md"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": null,
  "created": "2026-12-24T10:03:13+05:30",
- "updated": "2026-12-24T10:03:13+05:30",
+ "updated": "2026-12-24T10:04:48+05:30",
  "history": [
   {
    "at": "2026-12-24T10:03:13+05:30",
    "by": "chief-of-staff",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-24T10:03:48+05:30",
+   "by": "linkedin-brand",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-24T10:04:48+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
   }
- ]
+ ],
+ "maker": "linkedin-brand"
 }
