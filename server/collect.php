@@ -98,8 +98,24 @@ if ( $avg( 'learners' ) > 0 && $y['learners'] < 0.5 * $avg( 'learners' ) ) $aler
 $n401 = array_sum( array_column( $auth401, 'n' ) );
 if ( $n401 > 500 ) $alerts[] = "Login errors (401) in the last 24 h: $n401. Check docs/AUTH_401_429_RUNBOOK.md.";
 
+// Paid orders and revenue by source (Google Ads, YouTube Ads, Facebook...), last 95 days.
+// The one classifier lives in the theme; this runs with --skip-themes, so load that file here.
+$sources = null;
+$src_file = WP_CONTENT_DIR . '/themes/AzanGuru/admin-app-analytics.php';
+try {
+	if ( ! function_exists( 'ag_order_sources_by_day' ) && is_readable( $src_file ) ) require_once $src_file;
+	if ( function_exists( 'ag_order_sources_by_day' ) ) {
+		$sources = array( 'labels' => ag_order_reporting_source_labels(), 'days' => array() );
+		foreach ( ag_order_sources_by_day( $series[0]['day'], $now->format( 'Y-m-d' ) ) as $r ) {
+			$r['revenue'] = (int) round( $r['revenue'] );
+			$sources['days'][] = $r;
+		}
+	}
+} catch ( Throwable $e ) { $sources = null; }
+
 $out = array(
 	'generated_at' => $now->format( DATE_ATOM ),
+	'sources'      => $sources,
 	'series'       => $series,
 	'learning_7d'  => $learning,
 	'shorts_7d'    => $shorts,

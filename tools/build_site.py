@@ -26,6 +26,7 @@ CHAT_ROLE = {"chief-of-staff": "Kaam baantna, roz ka brief, aapke faisle", "data
 LIVE = """<div id="money"></div><div id="chatgo"></div><section id="office"><h2>The office <span class="upd" id="hours"></span></h2><div class="officegrid" id="desks"></div></section><div id="alerts" style="margin-top:12px"></div>
 <h2>Charts</h2><div class="toolbar"><span class="upd">Period is set at the top. Tap a bar or point for values; tap again for the day's details.</span></div>
 <div class="card chartcard" id="ch1"></div><div class="card chartcard" id="ch2"></div><div class="card chartcard" id="ch3"></div>
+<div id="sources" style="margin-top:12px"></div>
 <div id="camps" style="margin-top:12px"></div>
 <div id="topads" style="margin-top:12px"></div>
 <h2>More numbers</h2><div id="other"></div>"""

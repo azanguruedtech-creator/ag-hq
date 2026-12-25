@@ -37,6 +37,7 @@ var EX={
  c_ord:{title:'Orders and Cost per purchase (per day)',what:'Upar: roz ke paid orders. Neeche: roz ka blended cost per purchase (spend ÷ orders).',how:'Orders: hamare server. CPP: Meta spend ÷ hamare orders.',why:'Orders badhein aur CPP gire to ads accha chal rahe hain.',todo:'CPP achanak upar jaye to us din ki spend aur orders dekho.'},
  c_sig:{title:'Signups and Learners (per day)',what:'Upar: roz ke naye signups. Neeche: us din kitne learners ne app/site use kiya.',how:'Hamare server ke metrics (30 min mein refresh).',why:'Growth aur engagement ek saath dikhta hai.',todo:'Signup badhe par learners na badhein to onboarding sudharo.'},
  gst:{title:'Ad spend: With / Without GST',what:'Meta ke spend number mein GST shamil hota hai ya nahi, yeh switch tay karta hai.',how:'With GST = Meta ka spend x 1.18. Without GST = Meta ka asli number.',why:"Meta 'Amount spent' me GST shamil nahi hota; India me Meta 18% GST upar se lagata hai. Asli kitna paisa gaya = With GST.",todo:'Agar ad account par GSTIN hai to CA se poochein, 18% input credit mil sakta hai. Exact paid amount: Meta Billing & payments ke invoice me. Revenue ke numbers par is switch ka asar nahi hota.'},
+ src:{title:'Sales by source',what:'Kharidne wala kahan se aaya: Google Ads, YouTube Ads, Facebook, Instagram, seedha ya app.',how:'Har order par darj aakhri ad ya link se (30 din tak yaad rehta hai). Har 30 minute mein naya.',why:'Isse pata chalta hai kis jagah ka paisa sale la raha hai.',todo:'Google ka kharcha abhi Google Ads mein dekhein; wahan ka kharcha aur yahan ki sale milakar faisla karein.'},
  camp:{title:'Campaigns',what:'Har Meta campaign ka spend, purchases aur cost per purchase (7 aur 30 din).',how:'Meta se; purchases Meta ke attribution ke hisaab se hain.',why:'Sabse mehnge campaign yahin pakde jaate hain. Laal rows sabse kharab CPP wale hain.',todo:'Laal rows par creative/audience badlo ya pause karo (pehle Ads desk se baat karo). Header par tap karke sort karo.'}
 };
 var PERIODS={today:'Today',yesterday:'Yesterday',7:'Last 7 days',30:'Last 30 days',month:'This month',lastmonth:'Last month',custom:'Custom'};
@@ -48,7 +49,7 @@ function getJ(u){return fetch(u+'?'+Date.now(),{cache:'no-store'}).then(function
 function loadLive(){getJ('data/live.json').then(function(d){S.live=d;S.stamp.live=d.generated_at;renderMoney();renderStamp()}).catch(function(){S.live=null;renderMoney();renderStamp()})}
 function loadSlow(){getJ('data/metrics.json').then(function(d){S.metrics=d;S.stamp.metrics=d.generated_at;renderAll()}).catch(function(){S.metrics=null;renderAll()});
  getJ('data/ads.json').then(function(d){S.ads=d;S.adsMissing=false;S.stamp.ads=d.generated_at;renderAll()}).catch(function(){S.ads=null;S.adsMissing=true;renderAll()})}
-function renderAll(){renderMoney();renderAlerts();renderCharts();renderCamps();renderTopAds();renderOther();renderStamp()}
+function renderAll(){renderMoney();renderAlerts();renderCharts();renderSources();renderCamps();renderTopAds();renderOther();renderStamp()}
 function renderStamp(){var t=$('stamp');if(!t)return;var p=[];if(S.stamp.live)p.push('live '+hhmm(S.stamp.live));if(S.stamp.metrics)p.push('data '+hhmm(S.stamp.metrics));if(S.stamp.ads)p.push('ads '+hhmm(S.stamp.ads));t.textContent=p.length?'Updated '+p.join(' · '):'Loading…'}
 
 /* ---------- data helpers ---------- */
@@ -157,6 +158,15 @@ function renderCharts(){
  chartCard('ch2',EX.c_ord,[{label:'Orders per day',yfmt:num,h:140,series:[{key:'orders',label:'Orders',type:'bar',color:CH.blue,fmt:num}]},{label:'Cost per purchase',yfmt:inr,h:140,series:[{key:'cpp',label:'Cost per purchase',type:'line',color:CH.gold,fmt:inr}],empty:'Cost per purchase ke liye ads.json chahiye (Ad spend not connected yet).'}]);
  chartCard('ch3',EX.c_sig,[{label:'Signups',yfmt:num,h:130,series:[{key:'signups',label:'Signups',type:'bar',color:CH.green,fmt:num}]},{label:'Learners',yfmt:num,h:130,series:[{key:'learners',label:'Learners',type:'line',color:CH.purple,fmt:num}]}])}
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(renderCharts,200)});
+
+/* ---------- sales by source ---------- */
+function renderSources(){var el=$('sources');if(!el)return;el.replaceChildren();var s=S.metrics&&S.metrics.sources;if(!s||!s.days)return;
+ var r=range(),t={};s.days.forEach(function(x){if(x.day<r.from||x.day>r.to)return;var o=t[x.source]=t[x.source]||{k:x.source,paid:0,rev:0,st:0};o.paid+=x.paid;o.rev+=x.revenue;o.st+=x.started});
+ ['google_ads','youtube_ads'].forEach(function(k){if(!t[k])t[k]={k:k,paid:0,rev:0,st:0}});
+ var rows=Object.keys(t).map(function(k){return t[k]}).sort(function(a,b){return b.rev-a.rev||b.st-a.st});
+ var tb=h('table'),hr=tb.createTHead().insertRow();['Source','Paid orders','Revenue','Orders started'].forEach(function(x){hr.append(h('th',null,x))});
+ var bd=tb.createTBody();rows.forEach(function(o){var tr=bd.insertRow();[s.labels[o.k]||o.k,num(o.paid),inr(o.rev),num(o.st)].forEach(function(v){tr.insertCell().textContent=v})});
+ el.append(h('div',{class:'hd',style:'display:flex;justify-content:space-between;gap:8px'},h('h2',{style:'margin:0 0 8px'},'Sales by source'),h('button',{class:'info',style:'align-self:center',on:{click:function(){explain(EX.src)}}},'What is this?')),h('div',{class:'small',style:'margin-bottom:6px'},rangeLabel()),h('div',{class:'card wrap'},tb))}
 
 /* ---------- campaigns ---------- */
 function renderCamps(){var el=$('camps');if(!el)return;el.replaceChildren();
