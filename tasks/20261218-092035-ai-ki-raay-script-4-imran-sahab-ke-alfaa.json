@@ -3,7 +3,7 @@
  "title": "AI ki raay script 4: Imran sahab ke alfaaz, consent hai?",
  "from": "chief-of-staff",
  "to": "owner",
- "status": "needs-owner",
+ "status": "done",
  "priority": "high",
  "brief": "Guardian: script 4 mein Imran sahab ke naam se lines hain, consent likhit nahi. Bina consent hata denge.",
  "inputs": [],
@@ -18,13 +18,19 @@
  },
  "due": null,
  "created": "2026-12-18T09:20:35+05:30",
- "updated": "2026-12-18T09:20:35+05:30",
+ "updated": "2026-12-27T05:08:36+05:30",
  "history": [
   {
    "at": "2026-12-18T09:20:35+05:30",
    "by": "chief-of-staff",
    "event": "created",
    "note": "status needs-owner"
+  },
+  {
+   "at": "2026-12-27T05:08:36+05:30",
+   "by": "chief-of-staff",
+   "event": "move",
+   "note": "needs-owner -> done. owner: Consent hai, rakho (chat). Script 4 stays; not published"
   }
  ]
 }
