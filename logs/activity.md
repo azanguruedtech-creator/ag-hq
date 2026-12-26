@@ -102,3 +102,6 @@
 2026-12-27 | guardian | verdict conversion-scripts PASS (2 tiny fixes) -> out/guardian/2026-12-27-conversion-scripts-verdict.md | blocked: none
 - 05:03 cloud founder-requests: 4 conversion scripts made by content-strategist, guardian pass, task done
 - 05:08 cloud founder-requests: 2 approvals (Post 6, AI ki raay script 4) closed done
+2026-12-27 | content-strategist | 12 conversion scripts pack (out/content/2026-12-27-conversion-scripts-pack.md), draft; blocked: JawanGuru naam/link, free-lesson wording, real lesson screens, Makharij scholar check
+2026-12-27 | guardian | scripts-pack review verdict (out/guardian/2026-12-27-scripts-pack-review.md): FAIL fixable, 7 scripts need edits; S10 needs scholar review | blocked: owner/content-strategist edits
+- 05:12 cloud founder-requests: 4 chat items; trend-scout source check, 12-script pack (content-strategist), guardian FAIL->edits->PASS; Chief ko jawab. Kuch publish nahi.

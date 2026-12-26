@@ -1,8 +1,8 @@
 {
-  "state": "working",
-  "progress": 50,
+  "state": "done",
+  "progress": 100,
   "task": "JawanGuru/AzanGuru source check",
   "needs": "",
   "updated": "2026-12-27",
-  "since": "2026-12-27T05:05:52+05:30"
+  "since": "2026-12-27T05:12:52+05:30"
 }

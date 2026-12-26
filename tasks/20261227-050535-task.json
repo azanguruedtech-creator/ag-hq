@@ -3,7 +3,7 @@
  "title": "जीव साहब, आप ध्यान नहीं दे रहे कंटेंट स्ट्रेटेजिस्ट कुछ भी लिख दे रहे हैं। आपने…",
  "from": "owner",
  "to": "chief-of-staff",
- "status": "open",
+ "status": "done",
  "priority": "high",
  "brief": "जीव साहब, आप ध्यान नहीं दे रहे कंटेंट स्ट्रेटेजिस्ट कुछ भी लिख दे रहे हैं। आपने टोका भी नहीं। ये क्या तरीका है? खुली बेइज्जती कर दे लोग।",
  "inputs": [],
@@ -12,13 +12,25 @@
  "due": null,
  "ref": "20261227-050424-fd66a8de",
  "created": "2026-12-27T05:05:35+05:30",
- "updated": "2026-12-27T05:05:35+05:30",
+ "updated": "2026-12-27T05:06:06+05:30",
  "history": [
   {
    "at": "2026-12-27T05:05:35+05:30",
    "by": "owner",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-27T05:05:56+05:30",
+   "by": "chief-of-staff",
+   "event": "move",
+   "note": "open -> doing. "
+  },
+  {
+   "at": "2026-12-27T05:06:06+05:30",
+   "by": "chief-of-staff",
+   "event": "move",
+   "note": "doing -> done. Founder ko jawab diya; process: research pehle, phir scripts, phir guardian review. Pichli 4-script pack replace hoga."
   }
  ]
 }
