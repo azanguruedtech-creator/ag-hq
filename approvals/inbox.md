@@ -15,3 +15,4 @@
 - [2026-12-21 performance-marketing] Ads: "Sales / scale / 19dec2026" 7d Rs 2,240 per purchase (purana Rs 679-911). Aur App install Rs 1,859 (7d). Pause ya budget kam karna hai? Proposal: out/ads/2026-12-21-shift-1115.md. Mai kuch change nahi karta.
 - 2026-12-22: Brief out/brief/2026-12-22.md. Owner decisions pehle se tasks mein (23 open); naya kuch nahi joda.
 - 2026-12-25: Brief out/brief/2026-12-25.md. Owner decisions pehle se tasks mein; naya kuch nahi joda.
+- 2026-12-26: Brief out/brief/2026-12-26.md. Owner decisions pehle se tasks mein; naya kuch nahi joda.
