@@ -16,3 +16,4 @@
 - 2026-12-22: Brief out/brief/2026-12-22.md. Owner decisions pehle se tasks mein (23 open); naya kuch nahi joda.
 - 2026-12-25: Brief out/brief/2026-12-25.md. Owner decisions pehle se tasks mein; naya kuch nahi joda.
 - 2026-12-26: Brief out/brief/2026-12-26.md. Owner decisions pehle se tasks mein; naya kuch nahi joda.
+- 2026-12-27: Brief out/brief/2026-12-27.md. Owner decisions pehle se tasks mein; naya kuch nahi joda.
