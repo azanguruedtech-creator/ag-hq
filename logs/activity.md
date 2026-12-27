@@ -106,3 +106,5 @@
 2026-12-27 | guardian | scripts-pack review verdict (out/guardian/2026-12-27-scripts-pack-review.md): FAIL fixable, 7 scripts need edits; S10 needs scholar review | blocked: owner/content-strategist edits
 - 05:12 cloud founder-requests: 4 chat items; trend-scout source check, 12-script pack (content-strategist), guardian FAIL->edits->PASS; Chief ko jawab. Kuch publish nahi.
 - 09:17 cloud office-day: inbox pehle se claimed; brief likha, koi dispatch nahi (open tasks MAC/attachment), guardian ke liye naya item nahi
+- 11:20 cloud performance-marketing: ads proposal out/ads/2026-12-27-shift-1115.md (keep 19dec, Android app install pause sawaal, Oct29 wapas sawaal); blocked: ad-level/install data local session
+- 11:2x IST cloud office-shift: trend-scout, data-analyst, performance-marketing drafts done (out/trends, out/analytics, out/ads); no inbox

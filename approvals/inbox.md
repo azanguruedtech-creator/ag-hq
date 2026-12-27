@@ -17,3 +17,4 @@
 - 2026-12-25: Brief out/brief/2026-12-25.md. Owner decisions pehle se tasks mein; naya kuch nahi joda.
 - 2026-12-26: Brief out/brief/2026-12-26.md. Owner decisions pehle se tasks mein; naya kuch nahi joda.
 - 2026-12-27: Brief out/brief/2026-12-27.md. Owner decisions pehle se tasks mein; naya kuch nahi joda.
+- [2026-12-27 performance-marketing] Ads: 19dec campaign abhi Rs 1,385/purchase (7d), purana Oct29 Rs 679. Android app install Rs 13,077 mein 1 purchase: pause? Oct29 wapas chalana hai? Proposal: out/ads/2026-12-27-shift-1115.md. Mai kuch change nahi karta.
