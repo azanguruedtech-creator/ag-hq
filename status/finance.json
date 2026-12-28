@@ -1,7 +1,8 @@
 {
- "state": "done",
- "progress": 80,
- "task": "Money sheet; CAC/LTV blocked",
- "needs": "Refunds, fees, salaries, AI cost",
- "updated": "2026-12-14"
+  "state": "working",
+  "progress": 50,
+  "task": "Weekly money check (Mon)",
+  "needs": "",
+  "updated": "2026-12-28",
+  "since": "2026-12-28T19:17:11+05:30"
 }
