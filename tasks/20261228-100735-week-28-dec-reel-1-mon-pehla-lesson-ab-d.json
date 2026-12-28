@@ -1,0 +1,41 @@
+{
+ "id": "20261228-100735-week-28-dec-reel-1-mon-pehla-lesson-ab-d",
+ "title": "Week 28 Dec: reel 1 (Mon) pehla lesson, ab doosra",
+ "from": "content-strategist",
+ "to": "guardian",
+ "status": "done",
+ "priority": "normal",
+ "brief": "Script/shot list/caption: out/content/2026-12-28-week.md post 1 (face-avatar 30s, fallback voice-over cedar). DRAFT only. Rendering/voice/face clone local session mein hoga (free path pilot/FREE_STACK.md); yahan sirf script, shot list, caption. Label AI-assisted video. CTA Join Course. No 'lifetime'.",
+ "inputs": [
+  "out/content/2026-12-28-week.md"
+ ],
+ "outputs": [
+  "out/video/2026-12-28-reel1-pehla-lesson-ab-doosra.md"
+ ],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2026-12-28T10:07:35+05:30",
+ "updated": "2026-12-28T10:10:05+05:30",
+ "history": [
+  {
+   "at": "2026-12-28T10:07:35+05:30",
+   "by": "content-strategist",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-28T10:08:15+05:30",
+   "by": "video-studio",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-28T10:10:05+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
+  }
+ ],
+ "maker": "video-studio"
+}

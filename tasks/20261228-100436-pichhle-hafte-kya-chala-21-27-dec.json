@@ -3,22 +3,30 @@
  "title": "Pichhle hafte kya chala (21-27 Dec)",
  "from": "chief-of-staff",
  "to": "data-analyst",
- "status": "open",
+ "status": "done",
  "priority": "normal",
  "brief": "Read ag-hq-data/data/*.json. What worked last week; say ads data date. Write out/analysis/2026-12-28-last-week.md. Hand to content-strategist.",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/data/2026-12-28-last-week.md"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": null,
  "created": "2026-12-28T10:04:36+05:30",
- "updated": "2026-12-28T10:04:36+05:30",
+ "updated": "2026-12-28T10:05:20+05:30",
  "history": [
   {
    "at": "2026-12-28T10:04:36+05:30",
    "by": "chief-of-staff",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-28T10:05:20+05:30",
+   "by": "data-analyst",
+   "event": "move",
+   "note": "open -> done. "
   }
  ]
 }

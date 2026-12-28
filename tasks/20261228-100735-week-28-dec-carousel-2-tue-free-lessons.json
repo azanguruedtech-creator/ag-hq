@@ -1,0 +1,41 @@
+{
+ "id": "20261228-100735-week-28-dec-carousel-2-tue-free-lessons",
+ "title": "Week 28 Dec: carousel 2 (Tue) free lessons ke baad agla step",
+ "from": "content-strategist",
+ "to": "guardian",
+ "status": "done",
+ "priority": "normal",
+ "brief": "Post 2, 5 slides text-only, green/gold, logo mark. Draft for guardian review.",
+ "inputs": [
+  "out/content/2026-12-28-week.md"
+ ],
+ "outputs": [
+  "out/image/2026-12-29-carousel-2/slide-01.png"
+ ],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2026-12-28T10:07:35+05:30",
+ "updated": "2026-12-28T10:10:05+05:30",
+ "history": [
+  {
+   "at": "2026-12-28T10:07:35+05:30",
+   "by": "content-strategist",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-28T10:08:27+05:30",
+   "by": "image-studio",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-28T10:10:05+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
+  }
+ ],
+ "maker": "image-studio"
+}

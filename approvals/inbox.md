@@ -19,3 +19,5 @@
 - 2026-12-27: Brief out/brief/2026-12-27.md. Owner decisions pehle se tasks mein; naya kuch nahi joda.
 - [2026-12-27 performance-marketing] Ads: 19dec campaign abhi Rs 1,385/purchase (7d), purana Oct29 Rs 679. Android app install Rs 13,077 mein 1 purchase: pause? Oct29 wapas chalana hai? Proposal: out/ads/2026-12-27-shift-1115.md. Mai kuch change nahi karta.
 - 2026-12-28: Brief out/brief/2026-12-28.md. Owner decisions pehle se tasks mein; naya kuch nahi joda.
+- 2026-12-28 content-strategist: Week 28 Dec-3 Jan plan (7 posts) approve? File out/content/2026-12-28-week.md. Post 7 (Quran line) scholar check pending.
+- 2026-12-28 image-studio: Post 2 slides mein 'free' shabd nahi rakha; 'pehle 4 lessons free' likhna hai? Card 7 sirf fallback, Quran line scholar check ke baad.

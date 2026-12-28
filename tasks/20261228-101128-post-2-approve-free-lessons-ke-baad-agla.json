@@ -1,0 +1,33 @@
+{
+ "id": "20261228-101128-post-2-approve-free-lessons-ke-baad-agla",
+ "title": "Post 2 approve? Free lessons ke baad agla step (Tue 29 Dec)",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Carousel 5 slides, text-only. Abhi 'free' shabd nahi rakha. Draft hai.",
+ "inputs": [
+  "out/content/2026-12-28-week.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Post 2 carousel approve karein, aur kya slide mein 'pehle 4 lessons free' publicly likhna hai?",
+  "options": [
+   "Haan, approve",
+   "Nahi / badlav chahiye"
+  ]
+ },
+ "due": null,
+ "ref": null,
+ "created": "2026-12-28T10:11:28+05:30",
+ "updated": "2026-12-28T10:11:28+05:30",
+ "history": [
+  {
+   "at": "2026-12-28T10:11:28+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    115,
+    580,
+    849,
+    69
+   ],
+   "text": "Pehle khud lesson",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    82,
+    689,
+    916,
+    98
+   ],
+   "text": "dekhein, phir saath",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    325,
+    804,
+    430,
+    75
+   ],
+   "text": "baith kar",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    282,
+    919,
+    515,
+    98
+   ],
+   "text": "dohrayein.",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    449,
+    1253,
+    181,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#E2B860"
+  }
+ ],
+ "logo": [
+  410,
+  70,
+  260,
+  223
+ ]
+}

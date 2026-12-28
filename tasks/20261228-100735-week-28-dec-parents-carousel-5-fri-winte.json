@@ -1,0 +1,54 @@
+{
+ "id": "20261228-100735-week-28-dec-parents-carousel-5-fri-winte",
+ "title": "Week 28 Dec: parents carousel 5 (Fri) winter chhutti 15 min",
+ "from": "content-strategist",
+ "to": "guardian",
+ "status": "done",
+ "priority": "normal",
+ "brief": "Post 5, 5 slides text-only, parents ko target, bachchon ko nahi. School dates slide mein nahi.",
+ "inputs": [
+  "out/content/2026-12-28-week.md"
+ ],
+ "outputs": [
+  "out/image/2027-01-01-parents-carousel-5/slide-01.png",
+  "out/image/2027-01-01-parents-carousel-5/"
+ ],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2026-12-28T10:07:35+05:30",
+ "updated": "2026-12-28T10:10:57+05:30",
+ "history": [
+  {
+   "at": "2026-12-28T10:07:35+05:30",
+   "by": "content-strategist",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-28T10:08:27+05:30",
+   "by": "image-studio",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-28T10:10:05+05:30",
+   "by": "guardian",
+   "event": "reopen",
+   "note": "round 1/2: Slide 4 'Chhote, baar-baar sessions ek lambe session se behtar rehte hain' ek unsourced effectiveness claim hai (plan khud kehta hai kamzor saboot). Slide hatao ya soft non-claim line se badlo (e.g. 'Roz thoda waqt, aaram se.') ya cited source do; slide numbering/caption plan ke hisaab se update. Baaki slides OK."
+  },
+  {
+   "at": "2026-12-28T10:10:35+05:30",
+   "by": "image-studio",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-28T10:10:57+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
+  }
+ ],
+ "maker": "image-studio"
+}

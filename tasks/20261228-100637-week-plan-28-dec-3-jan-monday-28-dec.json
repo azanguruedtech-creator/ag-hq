@@ -1,0 +1,39 @@
+{
+ "id": "20261228-100637-week-plan-28-dec-3-jan-monday-28-dec",
+ "title": "Week plan 28 Dec - 3 Jan (Monday 28 Dec)",
+ "from": "chief-of-staff",
+ "to": "guardian",
+ "status": "done",
+ "priority": "normal",
+ "brief": "Read out/data/2026-12-28-last-week.md, out/trends/2026-12-28-trends.md, out/content/2026-12-21-week.md, brain/. Write out/content/2026-12-28-week.md: 5-7 posts, format per post, hooks, scripts, caption. Images -> task.py new to image-studio; video scripts -> video-studio (scripts, shot lists, captions only; rendering/voice/face clone happens in a local session). No unsourced numbers/claims, never the word lifetime, CTA 'Join Course'. Quran/hadith lines need scholar check; Rajab/Ramzan dates: India not confirmed, say so.",
+ "inputs": [],
+ "outputs": [
+  "out/content/2026-12-28-week.md"
+ ],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2026-12-28T10:06:37+05:30",
+ "updated": "2026-12-28T10:10:05+05:30",
+ "history": [
+  {
+   "at": "2026-12-28T10:06:37+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-28T10:07:42+05:30",
+   "by": "content-strategist",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-28T10:10:05+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
+  }
+ ],
+ "maker": "content-strategist"
+}

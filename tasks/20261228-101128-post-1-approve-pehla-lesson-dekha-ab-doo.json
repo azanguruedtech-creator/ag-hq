@@ -1,0 +1,33 @@
+{
+ "id": "20261228-101128-post-1-approve-pehla-lesson-dekha-ab-doo",
+ "title": "Post 1 approve? Pehla lesson dekha, ab doosra (Mon 28 Dec)",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Face-avatar reel 30s, sirf script. Render/voice/face clone local session mein. Draft hai, publish nahi.",
+ "inputs": [
+  "out/content/2026-12-28-week.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Post 1 (Pehla lesson dekha? Ab doosra) reel script approve karein?",
+  "options": [
+   "Haan, approve",
+   "Nahi / badlav chahiye"
+  ]
+ },
+ "due": null,
+ "ref": null,
+ "created": "2026-12-28T10:11:28+05:30",
+ "updated": "2026-12-28T10:11:28+05:30",
+ "history": [
+  {
+   "at": "2026-12-28T10:11:28+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

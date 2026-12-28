@@ -1,8 +1,8 @@
 {
   "state": "done",
   "progress": 100,
-  "task": "office day brief",
-  "needs": "",
+  "task": "weekly content note + 6 approvals",
+  "needs": "owner yes on posts 1-6",
   "updated": "2026-12-28",
-  "since": "2026-12-28T09:17:47+05:30"
+  "since": "2026-12-28T10:11:30+05:30"
 }

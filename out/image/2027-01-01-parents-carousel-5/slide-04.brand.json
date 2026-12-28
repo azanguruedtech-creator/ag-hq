@@ -1,0 +1,54 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    158,
+    645,
+    764,
+    91
+   ],
+   "text": "Tip: roz ek hi waqt",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    89,
+    750,
+    901,
+    91
+   ],
+   "text": "rakhein, jaise namaz",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    94,
+    860,
+    892,
+    86
+   ],
+   "text": "ke baad ya sham ko.",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    449,
+    1253,
+    181,
+    25
+   ],
+   "text": "AzanGuru",
+   "fg": "#E2B860"
+  }
+ ],
+ "logo": [
+  410,
+  70,
+  260,
+  223
+ ]
+}

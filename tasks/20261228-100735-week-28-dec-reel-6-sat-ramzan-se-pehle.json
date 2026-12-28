@@ -1,0 +1,48 @@
+{
+ "id": "20261228-100735-week-28-dec-reel-6-sat-ramzan-se-pehle",
+ "title": "Week 28 Dec: reel 6 (Sat) Ramzan se pehle",
+ "from": "content-strategist",
+ "to": "guardian",
+ "status": "done",
+ "priority": "normal",
+ "brief": "Post 6 face-avatar 30s. Koi Hijri/Ramzan date nahi (India unconfirmed). DRAFT only. Rendering/voice/face clone local session mein hoga (free path pilot/FREE_STACK.md); yahan sirf script, shot list, caption. Label AI-assisted video. CTA Join Course. No 'lifetime'.",
+ "inputs": [
+  "out/content/2026-12-28-week.md"
+ ],
+ "outputs": [
+  "out/video/2026-01-02-reel6-ramzan-se-pehle.md",
+  "out/video/2027-01-02-reel6-ramzan-se-pehle.md"
+ ],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2026-12-28T10:07:35+05:30",
+ "updated": "2026-12-28T10:10:05+05:30",
+ "history": [
+  {
+   "at": "2026-12-28T10:07:35+05:30",
+   "by": "content-strategist",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-28T10:08:15+05:30",
+   "by": "video-studio",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-28T10:08:17+05:30",
+   "by": "video-studio",
+   "event": "move",
+   "note": "review -> review. "
+  },
+  {
+   "at": "2026-12-28T10:10:05+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
+  }
+ ],
+ "maker": "video-studio"
+}

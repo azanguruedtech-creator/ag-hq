@@ -1,0 +1,46 @@
+{
+ "canvas": [
+  1080,
+  1350
+ ],
+ "texts": [
+  {
+   "box": [
+    97,
+    644,
+    886,
+    98
+   ],
+   "text": "Parents ke liye: aaj",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    226,
+    759,
+    627,
+    75
+   ],
+   "text": "shuru karein.",
+   "fg": "#FAF3E0"
+  },
+  {
+   "box": [
+    382,
+    1218,
+    315,
+    43
+   ],
+   "text": "Join Course",
+   "fg": "#041E16",
+   "bg": "#E2B860"
+  }
+ ],
+ "logo": [
+  410,
+  70,
+  260,
+  223
+ ],
+ "cta": "Join Course"
+}

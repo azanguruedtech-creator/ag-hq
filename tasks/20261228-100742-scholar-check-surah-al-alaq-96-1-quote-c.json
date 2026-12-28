@@ -1,0 +1,31 @@
+{
+ "id": "20261228-100742-scholar-check-surah-al-alaq-96-1-quote-c",
+ "title": "Scholar check: Surah Al-Alaq 96:1 quote card + week plan approve",
+ "from": "content-strategist",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Week plan: out/content/2026-12-28-week.md. Post 7 mein Quran ayat (96:1) ka tarjuma scholar se check chahiye.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Kya scholar se Surah Al-Alaq 96:1 ka tarjuma check karwa denge, aur week plan (7 posts) approve hai?",
+  "options": [
+   "Haan",
+   "Nahi"
+  ]
+ },
+ "due": null,
+ "ref": null,
+ "created": "2026-12-28T10:07:42+05:30",
+ "updated": "2026-12-28T10:07:42+05:30",
+ "history": [
+  {
+   "at": "2026-12-28T10:07:42+05:30",
+   "by": "content-strategist",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

@@ -112,3 +112,13 @@
 - 17:2x IST cloud office-shift: koi naya kaam nahi (22 owner sawaal open, naya draft nahi banaya); koi desk dispatch nahi
 - 19:2x IST cloud office-shift: koi inbox nahi; chief ne 4 purane post sawaal (23-26 Dec, date nikal gayi) band kiye; guardian ke liye review mein naya kuch nahi; koi desk dispatch nahi
 - 09:20 IST cloud office-day: no new inbox; no dispatch (open tasks MAC/attachment only); brief 2026-12-28 written; nothing published
+2026-12-28 | data-analyst | out/data/2026-12-28-last-week.md (21-27 Dec vs prior week; ads data 28 Dec 09:05 IST) | blocked: ad-level creative data, signup spike reason
+2026-12-28 | trend-scout | out/trends/2026-12-28-trends.md (Hijri dates, Ramzan 2027, holidays, formats, 5 ideas; web only) | blocked: India Rajab/Shaban committee dates, Google Trends numbers, Meta data; task.py move to review not run (no shell)
+2026-12-28 | content-strategist | Week plan 28 Dec-3 Jan (7 posts) + 7 handoff tasks video/image-studio, 1 owner task | blocked: creative-level data, scholar check, India Rajab/Ramzan dates
+2026-12-28 | video-studio | wrote 4 reel scripts/shot lists/captions (reels 1,3,4,6) in out/video/; no render/voice/face (local session)
+2026-12-28 | image-studio | carousel 2 (5 slides), parents carousel 5 (5 slides), quote card 7 fallback (no Quran line); all brand_check PASS, in review | blocked: card 7 Quran version scholar HOLD
+2026-12-28 | guardian | reviewed 9 week-28-Dec tasks: 8 PASS, 1 FAIL (parents carousel 5 slide 4 unsourced claim, reopened) | blocked: card 7 Quran version on scholar hold
+2026-12-28 | image-studio | parents carousel 5 slide 4 replaced with fixed-time tip (no claim), all 5 PASS | blocked: none
+2026-12-28 | guardian | Re-check parents carousel 5 round 2: PASS, moved done | blocked: none
+- 2026-12-28 | chief-of-staff | out/brief/2026-12-28-content-week.md + 6 needs-owner approval tasks (posts 1-6); blocked: owner yes, free-lessons/payment-refund facts, owner voice, scholar check post 7
+- 10:11 cloud content-week: data+trends+7-post plan, 3 image sets PASS, 4 reel scripts, 6 approval tasks; carousel 5 fixed in round 2; nothing published

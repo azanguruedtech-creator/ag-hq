@@ -1,0 +1,33 @@
+{
+ "id": "20261228-101128-post-6-approve-ramzan-se-pehle-sahi-padh",
+ "title": "Post 6 approve? Ramzan se pehle sahi padhna seekhein (Sat 2 Jan)",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Face-avatar reel 30s, script only; koi Ramzan date nahi likhi. Voice: cedar ya owner ki apni awaaz. Render local session mein.",
+ "inputs": [
+  "out/content/2026-12-28-week.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Post 6 script approve karein, aur reel mein apni awaaz record karoge (haan) ya cedar voice chalegi (nahi)?",
+  "options": [
+   "Haan, approve",
+   "Nahi / badlav chahiye"
+  ]
+ },
+ "due": null,
+ "ref": null,
+ "created": "2026-12-28T10:11:28+05:30",
+ "updated": "2026-12-28T10:11:28+05:30",
+ "history": [
+  {
+   "at": "2026-12-28T10:11:28+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

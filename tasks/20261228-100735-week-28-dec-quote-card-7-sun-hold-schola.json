@@ -1,0 +1,41 @@
+{
+ "id": "20261228-100735-week-28-dec-quote-card-7-sun-hold-schola",
+ "title": "Week 28 Dec: quote card 7 (Sun) HOLD scholar check",
+ "from": "content-strategist",
+ "to": "guardian",
+ "status": "done",
+ "priority": "normal",
+ "brief": "Post 7 quote card. Quran line scholar check pending; design draft ban sakta hai par final/publish nahi. Fallback text file mein.",
+ "inputs": [
+  "out/content/2026-12-28-week.md"
+ ],
+ "outputs": [
+  "out/image/2027-01-03-quote-card-7-fallback.png"
+ ],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2026-12-28T10:07:35+05:30",
+ "updated": "2026-12-28T10:10:05+05:30",
+ "history": [
+  {
+   "at": "2026-12-28T10:07:35+05:30",
+   "by": "content-strategist",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-28T10:08:27+05:30",
+   "by": "image-studio",
+   "event": "move",
+   "note": "open -> review. SCHOLAR HOLD: Quran line (Al-Alaq 96:1) nahi banayi. Sirf fallback card. Quran version scholar check ke baad."
+  },
+  {
+   "at": "2026-12-28T10:10:05+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
+  }
+ ],
+ "maker": "image-studio"
+}

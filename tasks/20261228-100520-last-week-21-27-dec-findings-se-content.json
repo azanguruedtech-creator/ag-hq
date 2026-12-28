@@ -1,0 +1,39 @@
+{
+ "id": "20261228-100520-last-week-21-27-dec-findings-se-content",
+ "title": "Last week (21-27 Dec) findings se content ideas",
+ "from": "data-analyst",
+ "to": "guardian",
+ "status": "done",
+ "priority": "normal",
+ "brief": "Read out/data/2026-12-28-last-week.md, section Content implications. Lesson 5 paywall drop, 1826 one-lesson learners, checkout abandon 772. Draft ideas only.",
+ "inputs": [],
+ "outputs": [
+  "out/content/2026-12-28-week.md"
+ ],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2026-12-28T10:05:20+05:30",
+ "updated": "2026-12-28T10:10:05+05:30",
+ "history": [
+  {
+   "at": "2026-12-28T10:05:20+05:30",
+   "by": "data-analyst",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-28T10:07:42+05:30",
+   "by": "content-strategist",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-28T10:10:05+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
+  }
+ ],
+ "maker": "content-strategist"
+}

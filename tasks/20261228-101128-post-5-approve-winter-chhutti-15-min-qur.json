@@ -1,0 +1,33 @@
+{
+ "id": "20261228-101128-post-5-approve-winter-chhutti-15-min-qur",
+ "title": "Post 5 approve? Winter chhutti 15 min Quran routine (Fri 1 Jan)",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Parents carousel 5 slides (test). Target parents, bachche nahi. Draft hai.",
+ "inputs": [
+  "out/content/2026-12-28-week.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Post 5 parents carousel approve karein?",
+  "options": [
+   "Haan, approve",
+   "Nahi / badlav chahiye"
+  ]
+ },
+ "due": null,
+ "ref": null,
+ "created": "2026-12-28T10:11:28+05:30",
+ "updated": "2026-12-28T10:11:28+05:30",
+ "history": [
+  {
+   "at": "2026-12-28T10:11:28+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}
