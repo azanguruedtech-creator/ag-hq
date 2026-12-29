@@ -305,7 +305,7 @@ table(["Word", "Meaning"], [
     ["Desk / agent", "One AI worker with one job."],
     ["Cron", "A server timer that runs a job automatically (every minute, every 30 minutes, daily)."],
     ["Cost per purchase", "Ad spend divided by purchases. 'Ours' uses AzanGuru's real paid orders; 'Meta' uses purchases Meta counts for its ads."],
-    ["ROAS", "Revenue divided by ad spend. 2.0 means Rs 2 of sales for every Rs 1 of ads."],
+    ["ROAS", "New sales divided by ad spend. 2.0 means Rs 2 of new sales for every Rs 1 of ads. Monthly fees of old learners (recurring) are not counted."],
     ["GST on ads", "Meta adds 18% GST to ad spend in India; 'With GST' shows the real money paid."],
     ["Token / API key", "A digital pass that lets HQ read or post on a platform. Never shared in chat."],
     ["Sonnet / Haiku / Opus", "Claude AI models: Haiku light, Sonnet main worker, Opus the most capable (used only for design)."],

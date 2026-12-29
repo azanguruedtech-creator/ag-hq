@@ -430,8 +430,10 @@ class Chat:
         l, m, a = (read_json("%s/%s.json" % (LIVE, n)) or {} for n in ("live", "metrics", "ads"))
         s, ad = m.get("series", []), a.get("days", [])
         add = lambda rows, ks: {k: round(sum(float(r.get(k) or 0) for r in rows)) for k in ks}
+        split = bool(s) and "new_revenue" in s[-1]
+        K = ("orders", "revenue", "signups") + (("new_orders", "new_revenue", "rec_orders", "rec_revenue") if split else ())
         o = {"live_at": l.get("generated_at"), "today": l.get("today"), "yesterday": l.get("yesterday"), "last_paid": l.get("last_paid"),
-             "last7days_incl_today": add(sorted(s, key=lambda r: r["day"])[-7:], ("orders", "revenue", "signups")), "last30days_incl_today": add(sorted(s, key=lambda r: r["day"])[-30:], ("orders", "revenue", "signups")),
+             "last7days_incl_today": add(sorted(s, key=lambda r: r["day"])[-7:], K), "last30days_incl_today": add(sorted(s, key=lambda r: r["day"])[-30:], K), "sales_note": "new_* = new sales; rec_* = monthly fees of old learners; orders/revenue = both together. For sales, cost per purchase and ROAS use new_* only and name recurring apart." if split else None,
              "free_pass": m.get("free_pass"), "periods": m.get("periods"), "alerts": m.get("alerts"),
              "meta_ads": {"as_of": a.get("generated_at"), "note": a.get("note"), "last8days": sorted(ad, key=lambda r: r["day"])[-8:], "campaigns": [c for c in a.get("campaigns", []) if c.get("status") == "ACTIVE" or c.get("spend_30d")][:10]}}
         return cut(json.dumps(o, ensure_ascii=False), 7000)

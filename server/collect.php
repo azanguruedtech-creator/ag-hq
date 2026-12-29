@@ -17,6 +17,12 @@ $day = static function ( int $ago ) use ( $now, $utc ) {
 $paid = "status IN ('wc-completed','wc-processing') AND type='shop_order'";
 $q = static function ( $sql, ...$a ) use ( $wpdb ) { return $a ? $wpdb->prepare( $sql, ...$a ) : $sql; };
 
+// New sales and recurring money apart: mu-plugin ag-sale-type.php (switch ag_sale_split). Without it only the old totals are sent.
+$split = function_exists( 'ag_sale_split_on' ) && ag_sale_split_on() ? ag_sales_by_day( $now->modify( '-94 day' )->format( 'Y-m-d' ), $now->format( 'Y-m-d' ) ) : null;
+$parts = static function ( string $day ) use ( $split ) {
+	return null === $split ? array() : array_map( static function ( $v ) { return (int) round( $v ); }, $split[ $day ] ?? array( 'new_orders' => 0, 'new_revenue' => 0, 'rec_orders' => 0, 'rec_revenue' => 0 ) );
+};
+
 // --live: small, fast snapshot for the page (every minute): today + yesterday, last paid order time/amount.
 if ( array_intersect( array( 'live', '--live' ), (array) ( $args ?? array() ) ) ) {
 	$rows = array();
@@ -30,7 +36,7 @@ if ( array_intersect( array( 'live', '--live' ), (array) ( $args ?? array() ) ) 
 			'pending' => (int) $wpdb->get_var( $q( "SELECT COUNT(*) FROM {$p}wc_orders WHERE type='shop_order' AND status='wc-pending' AND date_created_gmt>=%s AND date_created_gmt<%s", $from, $to ) ),
 			'failed'  => (int) $wpdb->get_var( $q( "SELECT COUNT(*) FROM {$p}wc_orders WHERE type='shop_order' AND status='wc-failed' AND date_created_gmt>=%s AND date_created_gmt<%s", $from, $to ) ),
 			'signups' => (int) $wpdb->get_var( $q( "SELECT COUNT(*) FROM {$wpdb->users} WHERE user_registered>=%s AND user_registered<%s", $from, $to ) ),
-		);
+		) + $parts( $label );
 	}
 	$last = $wpdb->get_row( "SELECT date_created_gmt t, total_amount r FROM {$p}wc_orders WHERE $paid ORDER BY date_created_gmt DESC LIMIT 1" );
 	echo wp_json_encode( array(
@@ -55,7 +61,7 @@ for ( $i = 94; $i >= 0; $i-- ) {
 		'failed'   => (int) $wpdb->get_var( $q( "SELECT COUNT(*) FROM {$p}wc_orders WHERE type='shop_order' AND status='wc-failed' AND date_created_gmt>=%s AND date_created_gmt<%s", $from, $to ) ),
 		'signups'  => (int) $wpdb->get_var( $q( "SELECT COUNT(*) FROM {$wpdb->users} WHERE user_registered>=%s AND user_registered<%s", $from, $to ) ),
 		'learners' => (int) $wpdb->get_var( $q( "SELECT COUNT(DISTINCT user_id) FROM {$p}ag_journey_activity_sessions WHERE started_at_utc>=%s AND started_at_utc<%s", $from, $to ) ),
-	);
+	) + $parts( $label );
 }
 
 // Small period filters for the "more numbers" tiles: today, yesterday, last 7 and 30 days (IST). Unique counts are per period.
@@ -91,9 +97,11 @@ $y     = $series[ count( $series ) - 2 ];
 $prev  = array_slice( $series, -9, 7 );
 $avg   = static function ( $k ) use ( $prev ) { return array_sum( array_column( $prev, $k ) ) / max( 1, count( $prev ) ); };
 $alerts = array();
-if ( $avg( 'revenue' ) > 0 && $y['revenue'] < 0.5 * $avg( 'revenue' ) ) $alerts[] = sprintf( 'Yesterday revenue Rs %s is under half of the 7-day average (Rs %s).', number_format( $y['revenue'] ), number_format( $avg( 'revenue' ) ) );
+$rk     = null === $split ? 'revenue' : 'new_revenue'; // monthly fees must not hide a weak day of sales
+$ok     = null === $split ? 'orders' : 'new_orders';
+if ( $avg( $rk ) > 0 && $y[ $rk ] < 0.5 * $avg( $rk ) ) $alerts[] = sprintf( 'Yesterday %s Rs %s is under half of the 7-day average (Rs %s).', null === $split ? 'revenue' : 'new sales', number_format( $y[ $rk ] ), number_format( $avg( $rk ) ) );
 if ( $y['failed'] >= max( 5, 3 * $avg( 'failed' ) ) ) $alerts[] = sprintf( 'Failed payments yesterday: %d (7-day average %.1f).', $y['failed'], $avg( 'failed' ) );
-if ( $avg( 'orders' ) >= 3 && $y['orders'] === 0 ) $alerts[] = 'No paid orders yesterday.';
+if ( $avg( $ok ) >= 3 && $y[ $ok ] === 0 ) $alerts[] = null === $split ? 'No paid orders yesterday.' : 'No new sale yesterday.';
 if ( $avg( 'learners' ) > 0 && $y['learners'] < 0.5 * $avg( 'learners' ) ) $alerts[] = sprintf( 'Active learners yesterday %d, under half of the 7-day average (%.0f). Check the app.', $y['learners'], $avg( 'learners' ) );
 $n401 = array_sum( array_column( $auth401, 'n' ) );
 if ( $n401 > 500 ) $alerts[] = "Login errors (401) in the last 24 h: $n401. Check docs/AUTH_401_429_RUNBOOK.md.";
@@ -108,6 +116,7 @@ try {
 		$sources = array( 'labels' => ag_order_reporting_source_labels(), 'days' => array() );
 		foreach ( ag_order_sources_by_day( $series[0]['day'], $now->format( 'Y-m-d' ) ) as $r ) {
 			$r['revenue'] = (int) round( $r['revenue'] );
+			if ( isset( $r['rec_revenue'] ) ) $r['rec_revenue'] = (int) round( $r['rec_revenue'] );
 			$sources['days'][] = $r;
 		}
 	}
