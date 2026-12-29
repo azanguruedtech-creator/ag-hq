@@ -11,6 +11,7 @@ to `main` of `ag-hq`. The server pulls `main` every 10 minutes and rebuilds http
   or `find / -maxdepth 4 -type d -name ag-hq-data 2>/dev/null`). READ ONLY: the server writes it.
   - `data/metrics.json`: business totals, 95-day series, periods (today/yesterday/7d/30d). Hourly.
   - `data/live.json`: today's orders/revenue snapshot. Hourly.
+  - **New sale and recurring are separate (owner, 29 Dec 2026).** `new_orders`/`new_revenue` = new sales; `rec_orders`/`rec_revenue` = monthly fees of learners we already had; `orders`/`revenue` = both together. ROAS, cost per purchase and "how were sales" use `new_*` only. Always name recurring on its own line. In `sources.days`, `paid`/`revenue` are already new sales and `rec_revenue` is recurring. Reports before 29 Dec mixed the two; do not compare their revenue with `new_revenue`, take the old days from the series again.
   - `data/ads.json`: Meta ads snapshot. May be old (see its `generated_at`); Meta tools do not exist in
     the cloud. Say "ads data from <date>" and never invent newer numbers.
   - `data/lessons.json`: where learners stop, lesson by lesson (counts only, daily 05:20; read its `notes`). Use this for every
