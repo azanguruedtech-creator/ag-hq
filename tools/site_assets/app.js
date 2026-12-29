@@ -169,7 +169,7 @@ function renderSources(){var el=$('sources');if(!el)return;el.replaceChildren();
  ['google_ads','youtube_ads'].forEach(function(k){if(!t[k])t[k]={k:k,paid:0,rev:0,rec:0,st:0}});
  var rows=Object.keys(t).map(function(k){return t[k]}).sort(function(a,b){return b.rev-a.rev||b.st-a.st});
  var tb=h('table'),hr=tb.createTHead().insertRow();['Source','New orders','New sale','Recurring','Started'].forEach(function(x){hr.append(h('th',{style:'white-space:nowrap'},x))});
- var bd=tb.createTBody();rows.forEach(function(o){var tr=bd.insertRow();[s.labels[o.k]||o.k,num(o.paid),inr(o.rev),inr(o.rec),num(o.st)].forEach(function(v){tr.insertCell().textContent=v})});
+ var bd=tb.createTBody();rows.forEach(function(o){var tr=bd.insertRow();[s.labels[o.k]||o.k,num(o.paid),inr(o.rev),inr(o.rec),num(o.st)].forEach(function(v){var c=tr.insertCell();c.style.whiteSpace='nowrap';c.textContent=v})});
  el.append(h('div',{class:'hd',style:'display:flex;justify-content:space-between;gap:8px'},h('h2',{style:'margin:0 0 8px'},'Sales by source'),h('button',{class:'info',style:'align-self:center',on:{click:function(){explain(EX.src)}}},'What is this?')),h('div',{class:'small',style:'margin-bottom:6px'},rangeLabel()),h('div',{class:'card wrap'},tb))}
 
 /* ---------- campaigns ---------- */
