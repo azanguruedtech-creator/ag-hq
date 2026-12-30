@@ -16,6 +16,9 @@ to `main` of `ag-hq`. The server pulls `main` every 10 minutes and rebuilds http
     the cloud. Say "ads data from <date>" and never invent newer numbers.
   - `data/lessons.json`: where learners stop, lesson by lesson (counts only, daily 05:20; read its `notes`). Use this for every
     drop-off question; never ask the founder or a developer for an export.
+  - `data/usage.json`: Quran+ and Quran Practice per day: people by plan (course, teacher_reply, live, not_paid), guests, minutes,
+    recordings tried and results (counts only; 00:05, 06:05, 13:05, 18:05 IST; read its `notes`). Use this for every
+    question about Quran+ or Practice; never ask the founder or a developer for it.
   - `inbox/answers/*.json`: founder's answers from his phone: `{id, at, task_id, choice
     (approve|change|reject|""), text, file?}`.
   - `inbox/tasks/*.json`: new work from his phone: `{id, at, to (desk), title, text, priority, file?}`.

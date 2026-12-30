@@ -2,7 +2,7 @@
 # AG HQ: push business totals and the founder's phone answers/tasks to the private
 # GitHub repo ag-hq-data, so the cloud AI office can read them. Cron, hourly at :10 IST
 # (server clock is IST), just before the :15 IST office runs. Only the server writes ag-hq-data.
-# What goes: data/{metrics,live,ads}.json (totals only, no learner personal data) and
+# What goes: data/{metrics,live,ads,lessons,usage}.json (totals only, no learner personal data) and
 # inbox/{answers,tasks}/*.json (text), and media/: the founder's chat VIDEO/AUDIO attachments (<=95 MB, last 14 days)
 # so the cloud Video Studio can edit them. Pictures and documents stay on the server (the chat AI reads them there).
 # Off switch: remove /etc/ag-hq/sync.enabled
@@ -18,7 +18,7 @@ if [ ! -d "$R/.git" ]; then
 fi
 run git -C "$R" pull -q --ff-only origin main
 install -d -o aghqgit -g aghqgit "$R/data" "$R/inbox/answers" "$R/inbox/tasks"
-for f in metrics live ads lessons; do
+for f in metrics live ads lessons usage; do
   [ -f "$D/$f.json" ] && install -o aghqgit -g aghqgit -m 644 "$D/$f.json" "$R/data/$f.json"
 done
 for k in answers tasks; do

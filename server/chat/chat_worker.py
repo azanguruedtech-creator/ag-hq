@@ -432,11 +432,14 @@ class Chat:
         add = lambda rows, ks: {k: round(sum(float(r.get(k) or 0) for r in rows)) for k in ks}
         split = bool(s) and "new_revenue" in s[-1]
         K = ("orders", "revenue", "signups") + (("new_orders", "new_revenue", "rec_orders", "rec_revenue") if split else ())
+        u = read_json("%s/usage.json" % LIVE) or {}
+        qp = [{"day": d["day"], "complete": d["complete"], "quran_plus_people": d["quran_plus"]["people"], "guests": d["quran_plus"]["guests_not_logged_in_app_visits"], "read_minutes": d["quran_plus"]["read_minutes"],
+               "practice_people": d["quran_practice"]["tried"]["people"], "practice_with_result": d["quran_practice"]["people_with_a_result_server_count"]} for d in u.get("days", [])[-4:]]
         o = {"live_at": l.get("generated_at"), "today": l.get("today"), "yesterday": l.get("yesterday"), "last_paid": l.get("last_paid"),
              "last7days_incl_today": add(sorted(s, key=lambda r: r["day"])[-7:], K), "last30days_incl_today": add(sorted(s, key=lambda r: r["day"])[-30:], K), "sales_note": "new_* = new sales; rec_* = monthly fees of old learners; orders/revenue = both together. For sales, cost per purchase and ROAS use new_* only and name recurring apart." if split else None,
-             "free_pass": m.get("free_pass"), "periods": m.get("periods"), "alerts": m.get("alerts"),
+             "quran_plus_and_practice": {"as_of": u.get("generated_at"), "note": "people per day (IST) by plan; paid = course + teacher_reply + live; null = 1 to 9", "days": qp}, "free_pass": m.get("free_pass"), "periods": m.get("periods"), "alerts": m.get("alerts"),
              "meta_ads": {"as_of": a.get("generated_at"), "note": a.get("note"), "last8days": sorted(ad, key=lambda r: r["day"])[-8:], "campaigns": [c for c in a.get("campaigns", []) if c.get("status") == "ACTIVE" or c.get("spend_30d")][:10]}}
-        return cut(json.dumps(o, ensure_ascii=False), 7000)
+        return cut(json.dumps(o, ensure_ascii=False), 9000)
 
     def take_files(self, m):
         """move the founder's attachments to UP (served behind the login), look at each one, and describe them for the AI"""
