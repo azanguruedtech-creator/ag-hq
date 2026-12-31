@@ -1,0 +1,34 @@
+{
+ "id": "20261231-100610-approve-blog-5-draft-noon-sakin-tanween",
+ "title": "Approve: Blog 5 draft (Noon sakin & tanween)",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Guardian PASS. Teacher/scholar check of tajweed lines still needed before publish. Nothing published.",
+ "inputs": [
+  "out/seo/2026-12-31-noon-sakin-aur-tanween-ke-rules.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Blog 5 (noon sakin aur tanween ke rules) draft theek hai? Approve ke baad bhi publish se pehle teacher check hoga.",
+  "options": [
+   "approve",
+   "change",
+   "reject"
+  ]
+ },
+ "due": null,
+ "ref": null,
+ "created": "2026-12-31T10:06:10+05:30",
+ "updated": "2026-12-31T10:06:10+05:30",
+ "history": [
+  {
+   "at": "2026-12-31T10:06:10+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

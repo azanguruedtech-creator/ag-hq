@@ -1,0 +1,30 @@
+{
+ "id": "20261231-100419-check-blog-5-linkedin-31-dec-drafts",
+ "title": "Check Blog 5 + LinkedIn 31 Dec drafts",
+ "from": "chief-of-staff",
+ "to": "guardian",
+ "status": "done",
+ "priority": "normal",
+ "brief": "Check out/seo/2026-12-31-noon-sakin-aur-tanween-ke-rules.md and out/linkedin/2026-12-31.md against brain/rules.md and CLOUD_RUNS hard rules. Per task: PASS or FAIL with exact reasons. Tasks: 20261231-100321-blog-5-draft-weekly-seo, 20261231-100321-2-linkedin-post-drafts-for-founder-31-de.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2026-12-31T10:04:19+05:30",
+ "updated": "2026-12-31T10:05:01+05:30",
+ "history": [
+  {
+   "at": "2026-12-31T10:04:19+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status open"
+  },
+  {
+   "at": "2026-12-31T10:05:01+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "open -> done. "
+  }
+ ]
+}

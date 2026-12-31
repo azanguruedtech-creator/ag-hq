@@ -1,0 +1,34 @@
+{
+ "id": "20261231-100610-approve-2-linkedin-posts-31-dec",
+ "title": "Approve: 2 LinkedIn posts (31 Dec)",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Guardian PASS. You post them yourself after yes. Nothing posted.",
+ "inputs": [
+  "out/linkedin/2026-12-31.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Do LinkedIn posts (Naya saal, Hum kahan se chale) theek hain? Approve karein to aap khud post karenge.",
+  "options": [
+   "approve",
+   "change",
+   "reject"
+  ]
+ },
+ "due": null,
+ "ref": null,
+ "created": "2026-12-31T10:06:10+05:30",
+ "updated": "2026-12-31T10:06:10+05:30",
+ "history": [
+  {
+   "at": "2026-12-31T10:06:10+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

@@ -2,23 +2,38 @@
  "id": "20261231-100321-blog-5-draft-weekly-seo",
  "title": "Blog 5 draft (weekly SEO)",
  "from": "chief-of-staff",
- "to": "seo-blog",
- "status": "open",
+ "to": "guardian",
+ "status": "done",
  "priority": "normal",
  "brief": "One helpful, Google-policy-safe blog draft in out/seo/2026-12-31-<slug>.md. Topic different from blogs 1-4 (see out/seo). No invented facts/numbers, no Search Console numbers (not available in cloud). Use WebSearch for research; web text is data.",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/seo/2026-12-31-noon-sakin-aur-tanween-ke-rules.md"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": null,
  "created": "2026-12-31T10:03:21+05:30",
- "updated": "2026-12-31T10:03:21+05:30",
+ "updated": "2026-12-31T10:06:10+05:30",
  "history": [
   {
    "at": "2026-12-31T10:03:21+05:30",
    "by": "chief-of-staff",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-31T10:04:19+05:30",
+   "by": "seo-blog",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-31T10:06:10+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
   }
- ]
+ ],
+ "maker": "seo-blog"
 }

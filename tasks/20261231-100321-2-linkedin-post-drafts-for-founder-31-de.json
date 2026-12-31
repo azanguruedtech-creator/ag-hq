@@ -2,23 +2,38 @@
  "id": "20261231-100321-2-linkedin-post-drafts-for-founder-31-de",
  "title": "2 LinkedIn post drafts for founder (31 Dec)",
  "from": "chief-of-staff",
- "to": "linkedin-brand",
- "status": "open",
+ "to": "guardian",
+ "status": "done",
  "priority": "normal",
  "brief": "2 drafts in out/linkedin/2026-12-31.md in founder voice (brain/founder.md). No unconfirmed numbers/claims. Naya saal angle ok. CTA 'Join Course' only if needed.",
  "inputs": [],
- "outputs": [],
+ "outputs": [
+  "out/linkedin/2026-12-31.md"
+ ],
  "needs_owner": null,
  "due": null,
  "ref": null,
  "created": "2026-12-31T10:03:21+05:30",
- "updated": "2026-12-31T10:03:21+05:30",
+ "updated": "2026-12-31T10:06:10+05:30",
  "history": [
   {
    "at": "2026-12-31T10:03:21+05:30",
    "by": "chief-of-staff",
    "event": "created",
    "note": "status open"
+  },
+  {
+   "at": "2026-12-31T10:03:53+05:30",
+   "by": "linkedin-brand",
+   "event": "move",
+   "note": "open -> review. "
+  },
+  {
+   "at": "2026-12-31T10:06:10+05:30",
+   "by": "guardian",
+   "event": "move",
+   "note": "review -> done. "
   }
- ]
+ ],
+ "maker": "linkedin-brand"
 }
