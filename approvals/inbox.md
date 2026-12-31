@@ -22,3 +22,4 @@
 - 2026-12-28 content-strategist: Week 28 Dec-3 Jan plan (7 posts) approve? File out/content/2026-12-28-week.md. Post 7 (Quran line) scholar check pending.
 - 2026-12-28 image-studio: Post 2 slides mein 'free' shabd nahi rakha; 'pehle 4 lessons free' likhna hai? Card 7 sirf fallback, Quran line scholar check ke baad.
 - 2026-12-30: Brief out/brief/2026-12-30.md. Owner decisions pehle se tasks mein; naya kuch nahi joda.
+- 2026-12-31: Brief out/brief/2026-12-31.md. Owner decisions pehle se tasks mein; naya kuch nahi joda.
