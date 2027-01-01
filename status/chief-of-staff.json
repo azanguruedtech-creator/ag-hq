@@ -1,8 +1,8 @@
 {
-  "state": "idle",
-  "progress": 0,
-  "task": "Office day 2026-12-31",
+  "state": "done",
+  "progress": 100,
+  "task": "Office day 2027-01-01",
   "needs": "",
-  "updated": "2026-12-31",
-  "since": "2026-12-31T10:06:10+05:30"
+  "updated": "2027-01-01",
+  "since": "2027-01-01T09:17:23+05:30"
 }
