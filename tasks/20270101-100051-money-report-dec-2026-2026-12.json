@@ -1,0 +1,24 @@
+{
+ "id": "20270101-100051-money-report-dec-2026-2026-12",
+ "title": "Money report Dec 2026 (2026-12)",
+ "from": "chief-of-staff",
+ "to": "finance",
+ "status": "open",
+ "priority": "normal",
+ "brief": "Write out/finance/2026-12-money.md from ag-hq-data metrics.json + ads.json only. Revenue (new vs recurring separately), orders, ad spend with and without 18% GST, cost per purchase, trend vs Nov. Mark missing/old data. No invented numbers.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2027-01-01T10:00:51+05:30",
+ "updated": "2027-01-01T10:00:51+05:30",
+ "history": [
+  {
+   "at": "2027-01-01T10:00:51+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}

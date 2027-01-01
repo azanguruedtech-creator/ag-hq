@@ -1,0 +1,24 @@
+{
+ "id": "20270101-100051-investor-one-pager-2026-12",
+ "title": "Investor one-pager 2026-12",
+ "from": "chief-of-staff",
+ "to": "investor-readiness",
+ "status": "open",
+ "priority": "normal",
+ "brief": "Write out/investor/2026-12.md from the finance report out/finance/2026-12-money.md. List what is missing for investors. Wait for finance.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": null,
+ "created": "2027-01-01T10:00:51+05:30",
+ "updated": "2027-01-01T10:00:51+05:30",
+ "history": [
+  {
+   "at": "2027-01-01T10:00:51+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}
