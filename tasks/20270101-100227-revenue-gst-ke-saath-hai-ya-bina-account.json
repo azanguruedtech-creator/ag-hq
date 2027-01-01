@@ -1,0 +1,30 @@
+{
+ "id": "20270101-100227-revenue-gst-ke-saath-hai-ya-bina-account",
+ "title": "Revenue GST ke saath hai ya bina? (accountant se confirm)",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Reports mein revenue gross hai, GST treatment source mein nahi likha. ROAS aur investor sheet ke liye zaroori.",
+ "inputs": [
+  "out/finance/2026-12-money.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "text",
+  "question": "Sales revenue (Rs 2,92,924) GST ke saath hai ya GST ke bina? Accountant se pooch kar ek line likh dein.",
+  "options": []
+ },
+ "due": null,
+ "ref": null,
+ "created": "2027-01-01T10:02:27+05:30",
+ "updated": "2027-01-01T10:02:27+05:30",
+ "history": [
+  {
+   "at": "2027-01-01T10:02:27+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

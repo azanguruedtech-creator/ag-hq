@@ -1,0 +1,30 @@
+{
+ "id": "20270101-100227-investor-sheet-monthly-cost-list-do-sala",
+ "title": "Investor sheet: monthly cost list do (salary, tools)",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "normal",
+ "brief": "Profit/margin investor sheet mein tabhi aayega jab costs hon. Missing: salary/other costs. Razorpay, Bunny, AI billing exports alag se desk maangega.",
+ "inputs": [
+  "out/investor/2026-12.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "text",
+  "question": "Investor sheet mein profit dikhane ke liye monthly cost list text mein bhejein (salary aur baaki kharche, jaise ap ko pata ho). Jo nahi pata, likh dein 'nahi pata'.",
+  "options": []
+ },
+ "due": null,
+ "ref": null,
+ "created": "2027-01-01T10:02:27+05:30",
+ "updated": "2027-01-01T10:02:27+05:30",
+ "history": [
+  {
+   "at": "2027-01-01T10:02:27+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}

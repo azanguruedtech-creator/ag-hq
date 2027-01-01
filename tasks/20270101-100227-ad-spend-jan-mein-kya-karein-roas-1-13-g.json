@@ -1,0 +1,33 @@
+{
+ "id": "20270101-100227-ad-spend-jan-mein-kya-karein-roas-1-13-g",
+ "title": "Ad spend: Jan mein kya karein? ROAS 1.13 (GST ke bina)",
+ "from": "chief-of-staff",
+ "to": "owner",
+ "status": "needs-owner",
+ "priority": "high",
+ "brief": "Dec mein ad spend x1.93 hua, new revenue x1.25. ROAS 1.75 se 1.13 (GST ke saath 0.96). Decision: spend kam karein ya same rakhein? Hum ads khud nahi badalte.",
+ "inputs": [
+  "out/finance/2026-12-money.md"
+ ],
+ "outputs": [],
+ "needs_owner": {
+  "type": "yesno",
+  "question": "Dec mein ad spend lagbhag dugna hua par ROAS 1.75 se 1.13 aaya (GST ke saath 0.96). Kya Jan mein ad spend kam karne ka plan banayein? (Ads hum khud nahi badalenge.)",
+  "options": [
+   "Haan, kam karne ka plan banao",
+   "Nahi, abhi same rakho"
+  ]
+ },
+ "due": null,
+ "ref": null,
+ "created": "2027-01-01T10:02:27+05:30",
+ "updated": "2027-01-01T10:02:27+05:30",
+ "history": [
+  {
+   "at": "2027-01-01T10:02:27+05:30",
+   "by": "chief-of-staff",
+   "event": "created",
+   "note": "status needs-owner"
+  }
+ ]
+}
