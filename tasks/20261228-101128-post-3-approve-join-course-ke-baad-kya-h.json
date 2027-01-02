@@ -3,7 +3,7 @@
  "title": "Post 3 approve? Join Course ke baad kya hota hai (Wed 30 Dec)",
  "from": "chief-of-staff",
  "to": "owner",
- "status": "needs-owner",
+ "status": "done",
  "priority": "normal",
  "brief": "Voice-over reel (cedar) script, test. Payment/refund facts missing, isliye kuch nahi likha. Render local session mein.",
  "inputs": [
@@ -21,13 +21,19 @@
  "due": null,
  "ref": null,
  "created": "2026-12-28T10:11:28+05:30",
- "updated": "2026-12-28T10:11:28+05:30",
+ "updated": "2027-01-02T19:17:15+05:30",
  "history": [
   {
    "at": "2026-12-28T10:11:28+05:30",
    "by": "chief-of-staff",
    "event": "created",
    "note": "status needs-owner"
+  },
+  {
+   "at": "2027-01-02T19:17:15+05:30",
+   "by": "chief-of-staff",
+   "event": "move",
+   "note": "needs-owner -> done. Tidy 2 Jan: post date already passed, so approval no longer needed. Not published by cloud; new content plan will replace it."
   }
  ]
 }
