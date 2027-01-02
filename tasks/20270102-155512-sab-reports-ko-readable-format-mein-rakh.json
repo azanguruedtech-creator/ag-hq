@@ -1,0 +1,24 @@
+{
+ "id": "20270102-155512-sab-reports-ko-readable-format-mein-rakh",
+ "title": "Sab reports ko readable format mein rakhein",
+ "from": "owner",
+ "to": "chief-of-staff",
+ "status": "open",
+ "priority": "normal",
+ "brief": "Founder chahte hain Chief aur sabhi desks ki reports chhote sections, saaf headings, spacing aur alag-alag khaano (sales, ads, alerts, agla kadam) mein hon. Reporting style sabko batayein, aage ki reports mein lagu karein. Data ya nateeja na badlein.",
+ "inputs": [],
+ "outputs": [],
+ "needs_owner": null,
+ "due": null,
+ "ref": "20270102-155357-b3705820",
+ "created": "2027-01-02T15:55:12+05:30",
+ "updated": "2027-01-02T15:55:12+05:30",
+ "history": [
+  {
+   "at": "2027-01-02T15:55:12+05:30",
+   "by": "owner",
+   "event": "created",
+   "note": "status open"
+  }
+ ]
+}
