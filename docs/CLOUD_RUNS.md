@@ -24,6 +24,9 @@ to `main` of `ag-hq`. The server pulls `main` every 10 minutes and rebuilds http
   - `inbox/tasks/*.json`: new work from his phone: `{id, at, to (desk), title, text, priority, file?}`.
     A `file` (voice note, photo, video) stays on the server: write "attachment on server: <name>,
     needs a local session" in the task. Do not guess its content.
+  - `data/pulse.json`: the last business report (09:00, 13:00, 17:00, 21:00, 23:55 IST): sales so far today against earlier days at the
+    same time, ads of today per ad, ad sets that are on but not running, login codes, SMS balance, server errors and limits, posts. The server already posts
+    it in the team chat: use the numbers, do not repeat the message.
 - `logs/inbox-processed.txt` (this repo): one inbox id per line that has already been handled.
   Handle only ids not listed there, then append them.
 
@@ -53,6 +56,10 @@ Video EDITS are not Mac work: video-studio re-edits in the cloud with `tools/vid
 Server, database, app, website, video files, connections: make ONE task for chief-of-staff with a title starting `MAC: ` and a complete
 brief (what, why, what finished means), status open. Cloud runs never work on, close or repeat `MAC:` tasks. Never tell the founder to
 find or write to a developer.
+
+## Posts
+Approved videos go out by themselves from the server (`server/publisher.py`: Instagram and the Facebook Page, a fixed queue). Only Claude on the Mac adds to
+that queue, on the founder's word. Cloud desks plan and write captions; for a new post make a `MAC:` task with the file, caption, time and his approval.
 
 ## Claim first (two runs can be awake at the same time)
 Before doing any work: append the new inbox ids to `logs/inbox-processed.txt`, create/move the tasks, set the desks that will

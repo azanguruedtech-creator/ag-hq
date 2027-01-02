@@ -13,3 +13,8 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 10 * * * * root nice -n 10 /usr/local/lib/ag-hq/data_push.sh >>/var/log/ag-hq.log 2>&1
 # Meta ads (read-only) hourly at :05 IST; off switch: rm /etc/ag-hq/meta.token and this line
 5 * * * * root test -f /etc/ag-hq/meta.token && flock -n /run/ag-hq-ads.lock nice -n 10 python3 /usr/local/lib/ag-hq/meta_ads.py >>/var/log/ag-hq.log 2>&1
+# Approved posts (Instagram, Facebook) at their set time; off switch: rm /etc/ag-hq/publish.enabled
+*/5 * * * * root flock -n /run/ag-hq-publish.lock nice -n 10 python3 -I /usr/local/lib/ag-hq/publisher.py >>/var/log/ag-hq.log 2>&1
+# Business report in the team chat (sales, ads, OTP, server, posts); off switch: rm /etc/ag-hq/pulse.enabled
+0 9,13,17,21 * * * root flock -n /run/ag-hq-pulse.lock nice -n 10 python3 -I /usr/local/lib/ag-hq/pulse.py >>/var/log/ag-hq.log 2>&1
+55 23 * * * root flock -n /run/ag-hq-pulse.lock nice -n 10 python3 -I /usr/local/lib/ag-hq/pulse.py >>/var/log/ag-hq.log 2>&1

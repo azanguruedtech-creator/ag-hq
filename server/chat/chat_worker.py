@@ -20,6 +20,7 @@ LIVE = os.environ.get("AGHQ_LIVE", "/var/www/ag_hq/htdocs/data")
 LIB = "/usr/local/lib/ag-hq"
 TEST = bool(os.environ.get("AGHQ_TEST"))
 CHAT, INBOX = BASE + "/chat", BASE + "/inbox"
+SAY = BASE + "/say"
 UP = os.environ.get("AGHQ_UP", "/var/www/ag_hq/htdocs/data/up")   # the founder's attachments; served at /data/up/ behind the HQ login
 KINDS = {"jpg": "image", "jpeg": "image", "png": "image", "webp": "image", "gif": "image", "heic": "image", "mp4": "video", "mov": "video", "m4v": "video", "webm": "video",
          "mp3": "audio", "m4a": "audio", "wav": "audio", "ogg": "audio", "opus": "audio", "aac": "audio", "pdf": "file"}
@@ -438,8 +439,8 @@ class Chat:
         o = {"live_at": l.get("generated_at"), "today": l.get("today"), "yesterday": l.get("yesterday"), "last_paid": l.get("last_paid"),
              "last7days_incl_today": add(sorted(s, key=lambda r: r["day"])[-7:], K), "last30days_incl_today": add(sorted(s, key=lambda r: r["day"])[-30:], K), "sales_note": "new_* = new sales; rec_* = monthly fees of old learners; orders/revenue = both together. For sales, cost per purchase and ROAS use new_* only and name recurring apart." if split else None,
              "quran_plus_and_practice": {"as_of": u.get("generated_at"), "note": "people per day (IST) by plan; paid = course + teacher_reply + live; null = 1 to 9", "days": qp}, "free_pass": m.get("free_pass"), "periods": m.get("periods"), "alerts": m.get("alerts"),
-             "meta_ads": {"as_of": a.get("generated_at"), "note": a.get("note"), "last8days": sorted(ad, key=lambda r: r["day"])[-8:], "campaigns": [c for c in a.get("campaigns", []) if c.get("status") == "ACTIVE" or c.get("spend_30d")][:10]}}
-        return cut(json.dumps(o, ensure_ascii=False), 9000)
+             "today_at_the_last_report": read_json("%s/pulse.json" % LIVE), "meta_ads": {"as_of": a.get("generated_at"), "note": a.get("note"), "last8days": sorted(ad, key=lambda r: r["day"])[-8:], "campaigns": [c for c in a.get("campaigns", []) if c.get("status") == "ACTIVE" or c.get("spend_30d")][:10]}}
+        return cut(json.dumps(o, ensure_ascii=False), 12000)
 
     def take_files(self, m):
         """move the founder's attachments to UP (served behind the login), look at each one, and describe them for the AI"""
@@ -724,7 +725,15 @@ RULES: never use the word lifetime; call to action is "Join Course"; no Quran re
                     if x:
                         with as_web(), contextlib.suppress(FileNotFoundError): os.unlink(CHAT + "/in/" + os.path.basename(str(x)))
         with lock: self.scan_inbox()
+        with lock: self.scan_say()
         with lock: self.scan_repo()
+
+    def scan_say(self):
+        """Lines from the server's own jobs (publisher.py, pulse.py). Only root can write in this folder."""
+        for f in sorted(glob.glob(SAY + "/*.json")):
+            j = read_json(f) or {}
+            os.unlink(f)  # first, so a crash can never repeat a line
+            if j.get("from") in NAMES and str(j.get("text", "")).strip(): self.add(j["from"], text=cut(str(j["text"]).strip(), 3000))
 
     def hello(self):
         if self.items: return
