@@ -55,7 +55,7 @@ def logs(bad):
             except ValueError: continue
             m = re.search(r"pool (azanguru\S*)\]", l)
             if at >= since and m: hit[m.group(1)] = hit.get(m.group(1), 0) + 1
-    if hit: bad["limit"] = "Server ki limit hit hui: %s. Log line mein lag rahe hain." % ", ".join("%s %d baar" % x for x in hit.items())
+    if hit: bad["limit"] = "%s. Log line mein lag rahe hain." % ", ".join("%s ki limit %d baar hit hui" % ({"azanguru_com": "Website aur app", "azanguru_pay": "Checkout"}.get(k, k), n) for k, n in hit.items())
     return {"requests_10m": n, "errors_10m": err}
 
 

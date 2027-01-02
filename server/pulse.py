@@ -13,6 +13,8 @@ IST = timezone(timedelta(hours=5, minutes=30))
 OUT = "/var/www/ag_hq/htdocs/data/pulse.json"
 HOURS = 5          # server and login codes: since the last report, so an old problem does not show all day
 GOAL_ROAS = 1.5   # owner's break-even
+POOLS = {"azanguru_com": "Website aur app", "azanguru_pay": "Checkout", "ag-hq": "HQ dashboard", "ag_dashboard": "Staff dashboard", "mewat_times": "Mewat Times", "ag_staging": "Test website"}
+LEARNER = ("azanguru_com", "azanguru_pay")   # only these touch learners, so only these are a warning
 GST = 1.18        # Meta adds 18% on top of "amount spent"; the dashboard shows it the same way
 
 
@@ -70,6 +72,14 @@ def posts():
     return {"today": sum(x.get("posted_at", "")[:10] == day for x in q), "next": "%s, %s" % (w[0]["title"], datetime.fromisoformat(w[0]["at"]).strftime("%-d %b %-I:%M %p")) if w else None, "stuck": [x["title"] for x in q if x["state"] in ("failed", "check", "late")]}
 
 
+def limits(hit):
+    """Says whose limit was hit, and whether learners could feel it."""
+    own = [k for k in hit if k in LEARNER]; other = [k for k in hit if k not in LEARNER]
+    f = lambda ks: ", ".join("%s %d baar (aakhri %s)" % (POOLS.get(k, k), hit[k]["n"], hit[k]["last"]) for k in ks)
+    t = "Limit hit: %s." % f(own) if own else "Website, app aur checkout ki limit hit nahi hui."
+    return t + (" Sirf andar ke hisse mein hit hui, learners par asar nahi: %s." % f(other) if other else "")
+
+
 def message(d, now):
     warn, L = [], []
     if d.get("shop"):
@@ -90,9 +100,10 @@ def message(d, now):
         if o["asked"] >= 30 and o["login"] < 0.7 * o["asked"]: warn.append("OTP maangne walon mein se sirf %s login hue." % pc(o))
     if d.get("server"):
         v = d["server"]
-        L.append("**Server (5 ghante):** %s request, error %d, memory %s GB khaali, disk %d%%. Limit %s." % (format(v["requests"], ","), v["errors"], v["memory_free_gb"], v["disk_used_pct"], "hit nahi hui" if not v["limit_hits"] else "hit: " + ", ".join("%s %d baar (aakhri %s)" % (k, x["n"], x["last"]) for k, x in v["limit_hits"].items())))
+        L.append("**Server (5 ghante):** %s request, error %d, memory %s GB khaali, disk %d%%. %s" % (format(v["requests"], ","), v["errors"], v["memory_free_gb"], v["disk_used_pct"], limits(v["limit_hits"])))
         if v["errors"] > max(20, v["requests"] / 1000): warn.append("Server error zyada hain: " + ", ".join("%s %d" % tuple(x) for x in v["error_pages"]))
-        if v["limit_hits"]: warn.append("Server ki limit hit hui.")
+        for k in LEARNER:
+            if k in v["limit_hits"]: x = v["limit_hits"][k]; warn.append("%s ki limit hit hui: %d baar, aakhri %s. Is waqt learners ko page der se khul sakta tha." % (POOLS[k], x["n"], x["last"]))
         if v["memory_free_gb"] < 2: warn.append("Memory kam bachi hai.")
         if v["disk_used_pct"] > 85: warn.append("Disk bhar rahi hai.")
         if v["load"] > v["cpus"]: warn.append("Processor par bojh zyada hai (%s)." % v["load"])
