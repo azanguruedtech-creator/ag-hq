@@ -18,3 +18,5 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 # Business report in the team chat (sales, ads, OTP, server, posts); off switch: rm /etc/ag-hq/pulse.enabled
 0 9,13,17,21 * * * root flock -n /run/ag-hq-pulse.lock nice -n 10 python3 -I /usr/local/lib/ag-hq/pulse.py >>/var/log/ag-hq.log 2>&1
 55 23 * * * root flock -n /run/ag-hq-pulse.lock nice -n 10 python3 -I /usr/local/lib/ag-hq/pulse.py >>/var/log/ag-hq.log 2>&1
+# Guard: site, errors, limits, payments against orders, every 5 minutes; tells only when something is wrong; off switch: rm /etc/ag-hq/guard.enabled
+*/5 * * * * root flock -n /run/ag-hq-guard.lock nice -n 10 python3 -I /usr/local/lib/ag-hq/guard.py >>/var/log/ag-hq.log 2>&1
