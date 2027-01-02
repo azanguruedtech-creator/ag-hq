@@ -13,6 +13,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 OUT = "/var/www/ag_hq/htdocs/data/pulse.json"
 HOURS = 5          # server and login codes: since the last report, so an old problem does not show all day
 GOAL_ROAS = 1.5   # owner's break-even
+GST = 1.18        # Meta adds 18% on top of "amount spent"; the dashboard shows it the same way
 
 
 def rs(n): # Indian commas
@@ -76,10 +77,10 @@ def message(d, now):
         L.append("**Sale:** %d nayi, %s (app %d, website %d). Kal isi waqt tak %d, 7 din ka average %.0f." % (t["new"], rs(t["new_rs"]), t["app"], t["web"], y["new"], avg) + (" Recurring alag: %d, %s." % (t["rec"], rs(t["rec_rs"])) if t["rec"] else ""))
         if avg >= 4 and t["new"] < avg / 2: warn.append("Sale is waqt ke average se aadhi se kam hai.")
     if d.get("ads"):
-        a = d["ads"]; roas = d["shop"]["sales"][0]["new_rs"] / a["spend"] if d.get("shop") and a["spend"] else None
-        L.append("**Ads:** kharch %s" % rs(a["spend"]) + (", ROAS %.2f (barabari %.1f par)." % (roas, GOAL_ROAS) if roas is not None else "."))
+        a = d["ads"]; roas = d["shop"]["sales"][0]["new_rs"] / (a["spend"] * GST) if d.get("shop") and a["spend"] else None
+        L.append("**Ads:** kharch %s GST ke saath" % rs(a["spend"] * GST) + (", ROAS %.2f (barabari %.1f par)." % (roas, GOAL_ROAS) if roas is not None else "."))
         top = [x for x in a["ads"] if x["sales"]][:4]
-        if top: L.append("Meta ke hisaab se sale: " + "; ".join("%s %d (%s)" % (x["name"], x["sales"], rs(x["spend"])) for x in top) + ".")
+        if top: L.append("Meta ke hisaab se sale: " + "; ".join("%s %d (%s)" % (x["name"], x["sales"], rs(x["spend"] * GST)) for x in top) + ".")
         for n in a["not_running"]: warn.append("Ad set on hai par chal nahi raha: %s." % n)
     if d.get("shop"):
         o, oy = d["shop"]["otp"], d["shop"]["otp_yesterday"]; pc = lambda x: "%d%%" % round(100 * x["login"] / x["asked"]) if x["asked"] else "-"
